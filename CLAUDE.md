@@ -16,7 +16,7 @@ npm run dev        # local server
 npm run build      # must pass before any "done"
 npm run lint
 npx prisma migrate dev
-npx prisma db seed
+npm run seed         # idempotent; needs local DB (npx prisma dev -d -n voltacrest) and .env
 ```
 
 ## Non-negotiables

@@ -18,7 +18,7 @@ Legend: ☐ todo · ◐ in progress · ☑ done · Update this file at the end o
 - ☑ `scripts/crawl.mjs` → `data/*.json`, images to `public/media/`, screenshots to `docs/reference/` (see `data/crawl-report.md`)
 - ☐ Design tokens in globals.css, Open Sans
 - ☑ Announcement bar, header, footer, mobile nav — parity ✔ 390/768/1440 (header, bar, dropdown, drawer, footer; measured vs live 2026-12-15)
-- ☐ Home page, all sections
+- ◐ Home page: all sections built and matched at 1440; 768/390 matched down to the video block; Lighthouse mobile target not reliably met (see parity log)
 
 ## Day 2 · Wednesday
 - ☐ Product listing/series pages, product detail page
@@ -44,6 +44,15 @@ Legend: ☐ todo · ◐ in progress · ☑ done · Update this file at the end o
 ## Parity log (a page is done only when it has a ✔ line)
 Format: `/path/ — parity ✔ 390/768/1440 — date`. 
 - Global chrome (announcement bar, sticky header + Shop/Accessories dropdowns, mobile drawer, footer incl. blue financing band) — parity ✔ 390/768/1440 — 2026-12-15
+
+- / (home) — parity ◐ — 2026-12-15 (NOT ✔). Matched: 1440 all anchors within ±2px of live (page height 11744 vs 11724); 768 and 390 match through hero, lineup, tabs/list and rebate structure; footer is 3-column at 768. Remaining differences: (1) 768/390 vertical offsets after the rebate card could not be measured reliably (live iframe numbers at 390 had a constant ~102px offset), 390 total height 17618 vs live 17287; (2) banner overlay is bg-black/45, not measured against live; (3) footer bottom ~20px taller than live at 1440; (4) footer at 390, hover and open states not compared; (5) pill text wrapping at 390 not compared. Lighthouse: desktop 0.98–1.0; mobile 0.85 / 0.81 / 0.90 after content-visibility on lower sections (earlier runs 0.79–0.98). TBT 380–560 ms, from react-dom hydration plus ~97KB RSC payload (all six tabs' cards are serialized). Target ≥ 90 is NOT reliably met. Next idea: send only the active tab's cards in the RSC payload.
+
+## Decisions
+- Home content comes from `Setting` key `home`, falling back to `data/home.json`; card name and bullet lines come from `Product` when the row exists. Nothing is seeded yet.
+- FAQ answers render as plain text (`answerText`), so no HTML is injected. The crawled answers contain no links.
+- Banner photos and the rebate photo (`public/media/home/banners/*.jpg`, `rebate/cta-img.jpg`) were missing from the crawl and were fetched from the live site (read-only).
+- "Shop Now" goes to `/shop-golf-carts/` (the crawl has it without a trailing slash).
+- Duplicate "The Beast" card kept as on the live site (question 6).
 
 ## Open questions for client
 1. Who holds the domain and DNS?
@@ -81,3 +90,14 @@ Format: `/path/ — parity ✔ 390/768/1440 — date`.
 - 2026-12-15 chrome: nav/dropdown text measured at **14px** on the live site (doc 05 said 18); header 88px desktop / 63px mobile + tablet (desktop layout from `lg`=1024, switch point between 768 and 1280 not yet verified); announcement bar 57px / 200px.
 - Announcement text lives in Setting `announcement` = `{title, offer, buttonLabel, href}` (default in `src/lib/settings.ts`; empty title hides the bar). Button links to `/coupon/` (live uses a popup, `href="#"`). Dismiss is per browser session (sessionStorage).
 - Live bar title/offer rotate/animate; ours is static text. Cart count is a constant 0 until V2. Pin/cart/Facebook/TikTok icons are inline SVGs (Font Awesome glyph paths) to avoid a dependency. Footer year is a constant (2026) to keep the layout static under `cacheComponents`.
+
+
+## V1·4 readiness (analyst notes, 2026-12-15)
+- Setup done: local DB (`npx prisma dev -d -n voltacrest`, port 51214), `.env` (git-ignored), migrations `init` + `inventory_kind` applied with `migrate deploy` (`migrate dev` fails on the shadow DB; write migrations by hand), `npm run seed` is idempotent. Seeded: 16 carts, 61 inventory units, 22 accessories, 15 categories, Settings `home` and `announcement`.
+- Cart prices are parsed from the displayed price block (source of truth; JSON-LD and `prices.msrp` disagree). 14/16 carts parse fully; `the-beast-le` and `pro-stretch-6-seats` have non-standard blocks (no factory/monthly/coupon) and also lack options and gallery images.
+- Crawl gap: `/product/the-beast-4x4/` is 200 on live and linked from the home grid, but has no record in `data/products.json`. Crawl it before building the product page.
+- The crawl's "accessory" kind includes 61 inventory units; modelled with `CategoryKind.INVENTORY`. There is no year or VIN field; year is in the name.
+- Accessory categories 248, 249, 250, 255, 423, 471 are unnamed WP term ids and are not mapped. Seats are unknown for beast, security-cart and utility-cart (client to confirm). 8 crawled images failed (FF6 colours, ff4/w7 product images).
+- Seed stores raw HTML descriptions: sanitize at render in V1·4.
+- Not yet existing: `src/lib/redirects.ts`. Live measurements: container is 1280px (not 1200), FAQ column 1140px with #e8e8e8 rows, correct `docs/05` when next edited.
+- Nothing is committed.

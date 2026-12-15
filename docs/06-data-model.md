@@ -14,7 +14,7 @@ model Category {
   id       String    @id @default(cuid())
   slug     String    @unique   // performance-series, baskets ...
   name     String
-  kind     CategoryKind        // SERIES | ACCESSORY | SEATING
+  kind     CategoryKind        // SERIES | ACCESSORY | SEATING | INVENTORY
   sort     Int       @default(0)
   products Product[]
 }
@@ -114,7 +114,7 @@ model Setting {
   value Json
 }
 
-enum CategoryKind { SERIES ACCESSORY SEATING }
+enum CategoryKind { SERIES ACCESSORY SEATING INVENTORY }
 enum SubmissionType { CONTACT QUOTE FINANCE APPOINTMENT REGISTRATION }
 enum SubmissionStatus { NEW CONTACTED CLOSED SPAM }
 ```

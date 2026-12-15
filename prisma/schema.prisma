@@ -1,6 +1,7 @@
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
+  importFileExtension = "ts"
 }
 
 datasource db {
@@ -18,7 +19,7 @@ model Category {
   id       String    @id @default(cuid())
   slug     String    @unique   // performance-series, baskets ...
   name     String
-  kind     CategoryKind        // SERIES | ACCESSORY | SEATING
+  kind     CategoryKind        // SERIES | ACCESSORY | SEATING | INVENTORY
   sort     Int       @default(0)
   products Product[]
 }
@@ -128,6 +129,7 @@ enum CategoryKind {
   SERIES
   ACCESSORY
   SEATING
+  INVENTORY
 }
 
 enum SubmissionType {
