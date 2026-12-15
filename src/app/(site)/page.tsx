@@ -1,7 +1,170 @@
-export default function Home() {
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { Banner } from "@/components/home/banner";
+import { FaqAccordion } from "@/components/home/faq-accordion";
+import { Pill } from "@/components/home/pill";
+import { ProductCard } from "@/components/home/product-card";
+import { SeriesTabs } from "@/components/home/series-tabs";
+import { VideoLoader } from "@/components/home/video-loader";
+import { getHome, getTabs } from "@/lib/home";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo } = await getHome();
+  return { title: seo.title, description: seo.description, alternates: { canonical: "/" } };
+}
+
+const heroLine = "font-black uppercase text-paper";
+// Side padding measured on the live site: 20 (390), 38 (768), container (1280) at lg.
+const wrap = "mx-auto max-w-[1280px] px-5 md:px-[38px] lg:px-0";
+
+const BANNER_FILES: Record<string, string> = {
+  halo: "whisper-halo",
+  w3: "w3-banner-1",
+  w5: "w5-banner-1",
+  w7: "w7-banner-1",
+  ff4: "ff4-banner-1",
+  ff6: "ff6-banner",
+};
+
+export default async function Home() {
+  const [home, tabs] = await Promise.all([getHome(), getTabs()]);
+  const videoId = new URL(home.video.youtube[0]).searchParams.get("v") ?? "";
+  const cta = home.hero.cta.href.endsWith("/") ? home.hero.cta.href : `${home.hero.cta.href}/`;
+
   return (
-    <div className="mx-auto max-w-[1200px] p-8">
-      <h1 className="text-h2 font-bold">Golfcarts.com</h1>
-    </div>
+    <>
+      {/* 1 · Hero */}
+      <section aria-label="Offer" className="relative flex h-[500px] items-center md:h-[600px] lg:h-[819px]">
+        <Image src={home.hero.image} alt="" fill priority sizes="100vw" className="object-cover" />
+        <div className="relative ml-10 w-[218px] md:ml-0 md:w-full md:max-w-[653px] md:p-10 md:pt-16 lg:ml-10 lg:pt-10 lg:pb-[62px]">
+          <p className={`${heroLine} text-[32px] leading-[45px] md:mb-[35px] md:text-hero-1`}>60 Months 0% APR</p>
+          <p className={`${heroLine} text-hero-2`}>For a limited time</p>
+          <p className={`${heroLine} max-w-[262px] text-hero-2`}>90+ Stores Nationwide</p>
+          <Pill href={cta} variant="outline" className="mt-[60px] min-h-[62px] w-[200px]">
+            {home.hero.cta.text}
+          </Pill>
+        </div>
+      </section>
+
+      {/* 2 · Lineup */}
+      <section aria-labelledby="lineup-heading" className="pt-8">
+        <h1
+          id="lineup-heading"
+          className={`${wrap} text-center text-[38px] leading-[57px] font-bold md:text-[48px] md:leading-[72px] lg:text-h2 lg:leading-[90px]`}
+        >
+          {home.intro.heading}
+        </h1>
+        <p className={`${wrap} mt-8 text-center`}>{home.intro.sub}</p>
+        <ul className={`${wrap} mt-[52px] flex flex-col items-center gap-5 lg:flex-row lg:flex-wrap lg:justify-center`}>
+          {home.pills.map((p) => (
+            <li key={p.text} className="w-full max-w-[318px] md:max-w-[221px]">
+              <Pill href={p.href} className="w-full uppercase lg:min-h-[66px]">
+                {p.text}
+              </Pill>
+            </li>
+          ))}
+        </ul>
+        <SeriesTabs
+          tabs={tabs.map((t) => ({
+            label: t.tab,
+            content: (
+              <ul className="relative mx-auto grid max-w-[256px] grid-cols-1 md:max-w-[1100px] gap-y-[22px] md:w-[min(80vw,1100px)] md:gap-y-[35px] lg:gap-y-[41px] md:grid-cols-4 lg:-left-[7px]">
+                {t.cards.map((c, i) => (
+                  <ProductCard key={`${c.slug}-${i}`} {...c} />
+                ))}
+              </ul>
+            ),
+          }))}
+        />
+      </section>
+
+      {/* 3 · Rebate + About */}
+      <section className={`${wrap} mt-[60px] grid md:mt-[42px] lg:mt-[106px] gap-10 lg:grid-cols-[854px_1fr] lg:gap-0`}>
+        <div className="grid overflow-hidden rounded-[20px] bg-footer-black text-paper min-h-[369px] md:min-h-[428px] md:grid-cols-[338px_1fr] lg:min-h-[446px] lg:grid-cols-[427px_1fr]">
+          <Image src="/media/home/rebate/cta-img.jpg" alt="" width={427} height={446} className="hidden h-full w-full object-cover md:block" />
+          <div className="flex flex-col items-start justify-center p-10 text-left md:items-center md:text-center lg:pb-14">
+            <p className="font-semibold uppercase">{home.rebate.eyebrow}</p>
+            <h2 className="mt-5 text-[30px] leading-[33px] font-bold md:text-[32px] md:leading-[35px] lg:text-[40px] lg:leading-11">{home.rebate.heading}</h2>
+            <Pill href="/coupon/" large variant="outline" className="mt-[54px] min-h-[74px] w-full max-w-[316px]">
+              {home.rebate.cta.text}
+            </Pill>
+          </div>
+        </div>
+        <div className="flex flex-col items-start text-left md:px-14 lg:px-0 lg:pt-[15px] lg:pl-[73px]">
+          <h2 className="text-[17px] leading-5 font-semibold tracking-[0.12em] text-brand-blue uppercase">{home.about.heading}</h2>
+          <Image src={home.about.badge} alt="Made in Tennessee" width={110} height={116} className="h-[116px] w-[110px]" />
+          <p className="mt-[17px] md:max-w-[564px] lg:max-w-[284px]">{home.about.paragraph}</p>
+          <Pill href={home.about.cta.href} className="mt-10 min-h-[62px] w-[259px]">
+            {home.about.cta.text}
+          </Pill>
+        </div>
+      </section>
+
+      {/* 4 · Video */}
+      <section
+        aria-labelledby="video-heading"
+        className={`${wrap} mt-[70px] grid items-center lg:mt-[51px] gap-6 md:grid-cols-[1fr_386px] lg:grid-cols-[522px_748px]`}
+      >
+        <h2 id="video-heading" className="ml-[10px] text-xl leading-[26px] font-normal md:ml-[10px] lg:ml-3 lg:w-[492px]">
+          {home.video.heading}
+        </h2>
+        <div className="mx-[10px] md:mx-0">
+          <VideoLoader videoId={videoId} title="Whisper Carts on MotorHead Garage" />
+        </div>
+      </section>
+
+      {/* 5 · Model banners */}
+      <div className="mt-[47px]">
+        {home.banners.map((b) => (
+          <Banner
+            key={b.slug}
+            name={b.name.toUpperCase()}
+            tagline={b.tagline}
+            image={`/media/home/banners/${BANNER_FILES[b.slug]}.jpg`}
+            logo={b.logo}
+            href={b.cta.href}
+            cta={b.cta.text}
+          />
+        ))}
+      </div>
+
+      {/* 6 · Outlet finder */}
+      <section aria-labelledby="outlet-heading" className="mt-3 bg-outlet-bg pt-12 pb-12 [contain-intrinsic-size:auto_812px] [content-visibility:auto] lg:min-h-[520px] lg:[contain-intrinsic-size:auto_520px]">
+        <div className={`${wrap} grid gap-10 lg:grid-cols-[640px_1fr]`}>
+          <div>
+            <p className="text-[17px] leading-5 font-semibold tracking-wide text-brand-blue uppercase">{home.outletFinder.eyebrow}</p>
+            <h2 id="outlet-heading" className="mt-6 text-[34px] leading-[37px] font-bold md:text-[41px] md:leading-[45px] lg:text-[50px] lg:leading-[55px]">
+              {home.outletFinder.heading}
+            </h2>
+            <p className="mt-4 max-w-[571px]">{home.outletFinder.text[2]}</p>
+            <p className="mt-5 text-lg leading-7 text-card-muted">{home.outletFinder.text[3]}</p>
+            <Pill href="/locations/" className="mt-4">{home.outletFinder.text[4]}</Pill>
+          </div>
+          <div className="rounded-[14px] bg-footer-black p-5 text-paper md:mx-4 md:p-10 lg:mx-0 lg:mt-7 lg:w-[540px] lg:justify-self-end">
+            <h3 className="text-center text-[26px] leading-[39px] font-bold md:text-[30px] md:leading-[45px]">{home.outletFinder.text[5]}</h3>
+            <ul className="grid grid-cols-2 gap-x-10 gap-y-8 py-4 lg:px-8">
+              {home.outletFinder.links.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="flex min-h-[89px] items-center justify-center rounded-2xl border border-paper px-4 py-[31px] text-center text-base leading-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper"
+                  >
+                    {l.text}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 7 · FAQ */}
+      <section aria-labelledby="faq-heading" className="[contain-intrinsic-size:auto_1000px] [content-visibility:auto] mx-auto max-w-[1140px] px-7 pt-14 pb-[42px] md:px-12 lg:px-0">
+        <h2 id="faq-heading" className="mb-[25px] text-center text-4xl leading-[46px] font-extrabold lg:text-[40px] lg:leading-[50px]">FAQs</h2>
+        <FaqAccordion items={home.faqs.map((f) => ({ question: f.question, answer: f.answerText }))} />
+      </section>
+      {/* 8 · Blue financing band and 9 · footer render in the site layout. */}
+    </>
   );
 }
