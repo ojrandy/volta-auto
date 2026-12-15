@@ -9,6 +9,7 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-open-sans), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
+  --font-price: var(--font-archivo), Arial, sans-serif;
   --font-tab: var(--font-roboto), ui-sans-serif, system-ui, sans-serif;
 
   /* golfcarts.com brand tokens (docs/05, measured on live site) */
@@ -25,13 +26,23 @@
   --color-footer-blue: #1d7db9;
   --color-footer-black: #1a1a1a;
   --color-tab-muted: #929292;
-  --color-faq-row: #e6e6e6;
+  --color-card-muted: #7a7a7a;
+  --color-outlet-bg: #f1f1f1;
+  --color-faq-row: #e8e8e8;
+  --color-faq-rule: #d5d8dc;
   --color-clearance-green: #1d7a4a;
   --color-nav-ink: #1a1a1a;
   --color-menu-bg: #f6f6f6;
   --color-link-blue: #3b82f6;
   --color-footer-muted: #b5b5b5;
   --color-footer-rule: #333333;
+  --color-price-muted: #aaaaaa;
+  --color-price-ink: #111111;
+  --color-label-muted: #888888;
+  --color-coupon-green: #4a7c59;
+  --color-option-border: #c4c4c4;
+  --color-compare-navy: #0a1f6e;
+  --color-compare-row: #f3f3f3;
   --shadow-header: 0 3px 10px 0 rgba(0, 0, 0, 0.12);
   --shadow-menu: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
 
