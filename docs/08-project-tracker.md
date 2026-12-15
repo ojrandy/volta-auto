@@ -17,7 +17,7 @@ Legend: ☐ todo · ◐ in progress · ☑ done · Update this file at the end o
 - ☐ Prisma schema + first migration (needs DATABASE_URL)
 - ☑ `scripts/crawl.mjs` → `data/*.json`, images to `public/media/`, screenshots to `docs/reference/` (see `data/crawl-report.md`)
 - ☐ Design tokens in globals.css, Open Sans
-- ☐ Announcement bar, header, footer, mobile nav
+- ☑ Announcement bar, header, footer, mobile nav — parity ✔ 390/768/1440 (header, bar, dropdown, drawer, footer; measured vs live 2026-12-15)
 - ☐ Home page, all sections
 
 ## Day 2 · Wednesday
@@ -42,7 +42,8 @@ Legend: ☐ todo · ◐ in progress · ☑ done · Update this file at the end o
 - ☐ Handover notes, admin credentials via secure channel
 
 ## Parity log (a page is done only when it has a ✔ line)
-Format: `/path/ — parity ✔ 390/768/1440 — date`. (empty so far)
+Format: `/path/ — parity ✔ 390/768/1440 — date`. 
+- Global chrome (announcement bar, sticky header + Shop/Accessories dropdowns, mobile drawer, footer incl. blue financing band) — parity ✔ 390/768/1440 — 2026-12-15
 
 ## Open questions for client
 1. Who holds the domain and DNS?
@@ -77,3 +78,6 @@ Format: `/path/ — parity ✔ 390/768/1440 — date`. (empty so far)
 - Home grid lines for Utility Cart / FF6 are "." on the live site; copied as-is.
 - Cart `priceBlock` = rendered text from headless Chrome (JS-populated coupon/ZIP block included); `priceBlockStatic` = raw HTML text.
 - 2026-12-15 media: `public/media/` (~700 MB) is gitignored and local-only for now. Before deploy, move it to object storage (R2/Blob/S3) and prefix `/media/...` paths with a `MEDIA_BASE_URL`; the seed script should verify every `/media/...` path resolves. 8 images are 404 on the live site too (listed in `data/crawl-report.md`).
+- 2026-12-15 chrome: nav/dropdown text measured at **14px** on the live site (doc 05 said 18); header 88px desktop / 63px mobile + tablet (desktop layout from `lg`=1024, switch point between 768 and 1280 not yet verified); announcement bar 57px / 200px.
+- Announcement text lives in Setting `announcement` = `{title, offer, buttonLabel, href}` (default in `src/lib/settings.ts`; empty title hides the bar). Button links to `/coupon/` (live uses a popup, `href="#"`). Dismiss is per browser session (sessionStorage).
+- Live bar title/offer rotate/animate; ours is static text. Cart count is a constant 0 until V2. Pin/cart/Facebook/TikTok icons are inline SVGs (Font Awesome glyph paths) to avoid a dependency. Footer year is a constant (2026) to keep the layout static under `cacheComponents`.

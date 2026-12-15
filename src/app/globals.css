@@ -27,6 +27,13 @@
   --color-tab-muted: #929292;
   --color-faq-row: #e6e6e6;
   --color-clearance-green: #1d7a4a;
+  --color-nav-ink: #1a1a1a;
+  --color-menu-bg: #f6f6f6;
+  --color-link-blue: #3b82f6;
+  --color-footer-muted: #b5b5b5;
+  --color-footer-rule: #333333;
+  --shadow-header: 0 3px 10px 0 rgba(0, 0, 0, 0.12);
+  --shadow-menu: 0 2px 4px 0 rgba(0, 0, 0, 0.5);
 
   /* type scale (size / line-height) */
   --text-body: 16px;
@@ -48,6 +55,7 @@
   /* gradients */
   --background-image-pill: linear-gradient(18.62deg, #ababab -20.65%, #000000 89.41%);
   --background-image-promo-btn: linear-gradient(to right, #ffffff, #aa6f0a);
+  --background-image-promo-btn-inner: linear-gradient(12.48deg, #a76a02 19.8%, #ffe1ae 92.38%);
   --shadow-promo-btn: 0 1px 9px #b8a568;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
