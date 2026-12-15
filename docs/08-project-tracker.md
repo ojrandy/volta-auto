@@ -21,13 +21,13 @@ Legend: ☐ todo · ◐ in progress · ☑ done · Update this file at the end o
 - ◐ Home page: all sections built and matched at 1440; 768/390 matched down to the video block; Lighthouse mobile target not reliably met (see parity log)
 
 ## Day 2 · Wednesday
-- ☐ Product listing/series pages, product detail page
-- ☐ Accessories pages, compare page
-- ☐ Locations index (map + search), state and city pages
-- ☐ Blog index + post page
-- ☐ Content pages (about, financing, help, legal, wells-fargo)
-- ☐ Forms: contact, quote, finance, appointment → Submission + email
-- ☐ Cart/checkout stubs that route to quote form
+- ☑ Product listing/series pages, product detail page (V1·4; parity ◐, see log)
+- ☑ Accessories pages, compare page (V1·4; parity ◐)
+- ☑ Locations index (Leaflet/OSM map + search + use my location), state and city pages with LocalBusiness JSON-LD (V1·5; parity ◐)
+- ☑ Blog index (paginated /blog/, /blog/page/N/) + flat post pages /<slug>/ (V1·5; parity ◐)
+- ☑ Content pages from the Page table via /<slug>/ (V1·5); form pages (contact-us, request-appointment, product-registration, help, coupon-form) show text only until the Forms task
+- ☑ Forms (V1·6): contact, help, quote, finance, appointment, registration → Zod, honeypot, in-memory rate limit, Submission row, Resend to MAIL_TO + sender confirmation, emailSent flag (`src/server/actions/forms.ts`). Parity ◐: field labels are a Gravity-Forms-style guess because the live forms are iframes; compare with live and adjust `src/lib/form-defs.ts`. coupon-form still text only.
+- ☑ /cart/ and /checkout/ show a friendly message with the quote form inline (no new URL)
 - ☐ Auth + admin layout
 - ☐ Admin: Leads, Products, Posts, Locations, Pages, Settings
 
@@ -47,12 +47,28 @@ Format: `/path/ — parity ✔ 390/768/1440 — date`.
 
 - / (home) — parity ◐ — 2026-12-15 (NOT ✔). Matched: 1440 all anchors within ±2px of live (page height 11744 vs 11724); 768 and 390 match through hero, lineup, tabs/list and rebate structure; footer is 3-column at 768. Remaining differences: (1) 768/390 vertical offsets after the rebate card could not be measured reliably (live iframe numbers at 390 had a constant ~102px offset), 390 total height 17618 vs live 17287; (2) banner overlay is bg-black/45, not measured against live; (3) footer bottom ~20px taller than live at 1440; (4) footer at 390, hover and open states not compared; (5) pill text wrapping at 390 not compared. Lighthouse: desktop 0.98–1.0; mobile 0.85 / 0.81 / 0.90 after content-visibility on lower sections (earlier runs 0.79–0.98). TBT 380–560 ms, from react-dom hydration plus ~97KB RSC payload (all six tabs' cards are serialized). Target ≥ 90 is NOT reliably met. Next idea: send only the active tab's cards in the RSC payload.
 
+- /product/w5/ — parity ◐ — 2026-12-16: configurator logic verified (live W5: Electric reveals Suspension + Lithium Battery Upgrade; Gas reveals Gas Powertrain Exterior Upgrades; Lifted/Non-Lifted reveal their exterior group; totals = base + visible selections, tested $11,699 + $699 + $299 = $12,697 and server recompute). Layout compared with `docs/reference/product-cart-*.png` at 1440 by eye; no horizontal overflow at 390/768/1440 on all 19 catalog pages checked. NOT done: pixel measurements of the promo/coupon block, 390/768 side by side, colour-swatch → gallery image swap (live behaviour not verified), Testimonial block (text not in the crawl), card-logo images in the Secure Checkout bar (text badges), Salesperson names (question 7).
+- Catalog pages (/shop-all/, /specialty-carts/, 2-4 / 6 seater, vision, beast-series, performance, cloud, compare-beast, compare-golf, compare-carts, 3 inventory pages, accessory hub + 8 categories) — parity ◐: content and structure from the crawl, overflow-checked at three widths, not yet side by side with live. Missing on purpose: inventory filters (price slider, year, condition…), "Quick View", Add-to-cart on accessory tiles.
+
 ## Decisions
+- V1·5 routing: `(site)/[slug]` serves Page then Post rows; every explicit folder wins over it, unknown slugs call `notFound()` (HTTP 200 + noindex under Cache Components, same as products). `(site)/locations/[...path]` is one catch-all for state, city and the live oddities `/locations/north-charleston/` and `/locations/new-york/albany-ny/latham-ny/`. Blog pagination is `/blog/page/N/` (server links, no client JS).
+- Content loaders `src/lib/content.ts`: DB first, crawl JSON fallback (same as catalog/home). All crawled HTML goes through `src/lib/sanitize.ts` (sanitize-html allow-list) before render. Added deps: `leaflet` (+types; map, per docs/03), `sanitize-html` and `cheerio` moved to runtime deps.
+- `terms-of-use`, `privacy-policy`, `termsandprivacy`, `sitemap` were missing from the crawl; read once from the live site in the browser (read-only) and merged into `data/pages.json` (source: "browser"). Seed still does not load Page/Post/Location (V1·8).
+- Known gaps: city-page Testimonial (not in the crawl), blog search + topic filter, state-page map is ours (live shows a grey block), `/locations/minnesota/minneapolis/` is linked from the index but has no page in the sitemap, `/blog/` seo title is not verified against live.
+- V1·4 catalog: `src/lib/catalog.ts` reads Product rows (DB) and falls back to `data/products.json`; both go through one `build()` so the seed only has to keep the raw crawl fields. `prisma/seed.ts` now also stores `specs = {body, related, seo, categories}` (needed for the description tabs, related products, SEO). Re-run `npm run seed` after pulling.
+- Listing pages parse the stored Page body (`src/lib/listings.ts`, cheerio, now a runtime dependency because it parses crawl HTML during prerender). /shop-all/ and /specialty-carts/ have no crawled page: built from home tabs. /tires/ has none either: built from the tire products. Their <title> is "<name> | Golfcarts.com" (live titles unreadable: Cloudflare blocks fetch).
+- `trailingSlash: true` added in next.config.ts (doc 02 rule 1).
+- Unknown/unpublished /product/<slug>/ → `notFound()`; under Cache Components the HTTP status stays 200 with `noindex` for slugs not in generateStaticParams (framework behaviour). A real 404 would need a Proxy check.
+- ZIP → nearest store is approximated by closest ZIP number among the 110 stores (no geocoder); "Use my location" uses real distance. Replace when a ZIP geocoder is chosen.
+- Configurator: ADD TO CART and GET MY LOCAL COUPON both open a name/email/phone dialog, then `submitConfiguration` (Zod, total recomputed on the server, DB write then Resend email) → QUOTE Submission.
+- Known live gaps copied as-is: `ff4-product-img.jpg` and `w7-product-img.jpg` on /2-4-seater-golf-carts/ are 404 on the live site too; links to /product/the-beast-4x4/ and /product/beast-48/ point at products that do not exist in the sitemap (404 for now, question 6).
 - Home content comes from `Setting` key `home`, falling back to `data/home.json`; card name and bullet lines come from `Product` when the row exists. Nothing is seeded yet.
 - FAQ answers render as plain text (`answerText`), so no HTML is injected. The crawled answers contain no links.
 - Banner photos and the rebate photo (`public/media/home/banners/*.jpg`, `rebate/cta-img.jpg`) were missing from the crawl and were fetched from the live site (read-only).
 - "Shop Now" goes to `/shop-golf-carts/` (the crawl has it without a trailing slash).
 - Duplicate "The Beast" card kept as on the live site (question 6).
+
+- /locations/, /locations/<state>/, /locations/<state>/<city>/, /blog/, post and content pages — parity ◐ — 2026-12-15: structure compared with `docs/reference/` at 1440 by eye (locations index, city page); 390/768 not compared side by side. 5 random URLs per type (state, city, post, content page) resolve with the same path and the crawled <title>.
 
 ## Open questions for client
 1. Who holds the domain and DNS?
@@ -101,3 +117,4 @@ Format: `/path/ — parity ✔ 390/768/1440 — date`.
 - Seed stores raw HTML descriptions: sanitize at render in V1·4.
 - Not yet existing: `src/lib/redirects.ts`. Live measurements: container is 1280px (not 1200), FAQ column 1140px with #e8e8e8 rows, correct `docs/05` when next edited.
 - Nothing is committed.
+- 2026-12-15: Quote form lives inline on /cart/ and /checkout/ (no extra route). Finance form collects no SSN, income or card data; a full application is V2/handled by the lender.
