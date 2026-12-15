@@ -1,0 +1,1578 @@
+{
+  "hero": {
+    "text": [
+      "60 Months 0% APR FOR A LIMITED Time 90+ Stores Nationwide",
+      "Shop Now"
+    ],
+    "image": "/media/home/hero/whisper-new-banner.jpg",
+    "cta": {
+      "text": "Shop Now",
+      "href": "/shop-golf-carts"
+    }
+  },
+  "intro": {
+    "heading": "Premium Golf Carts for Every Lifestyle",
+    "sub": "We have electric and gas models available. Shop our lineup below."
+  },
+  "pills": [
+    {
+      "text": "Build Your Own",
+      "href": "/shop-golf-carts/"
+    },
+    {
+      "text": "New Inventory",
+      "href": "/inventory-golf-carts/inventory/please_select_condition:New/"
+    },
+    {
+      "text": "Pre-owned/Used",
+      "href": "/inventory-golf-carts/inventory/please_select_condition:Pre-Owned//"
+    },
+    {
+      "text": "Compare ALL",
+      "href": "/compare-golf-carts/"
+    }
+  ],
+  "tabs": [
+    "All Carts",
+    "Performance Series",
+    "Cloud Series",
+    "Vision Series",
+    "Beast",
+    "Specialty Carts"
+  ],
+  "tabCards": [
+    {
+      "tab": "All Carts",
+      "cards": [
+        {
+          "name": "W3",
+          "slug": "w3",
+          "href": "/product/w3/",
+          "lines": [
+            "Digital Display",
+            "USB Charging"
+          ],
+          "image": "/media/home/cards/w3-right-front-45-1200.webp",
+          "alt": "",
+          "cta": "W3 Details"
+        },
+        {
+          "name": "W5",
+          "slug": "w5",
+          "href": "/product/w5/",
+          "lines": [
+            "9″ LCD Touchscreen",
+            "Custom Colors"
+          ],
+          "image": "/media/home/cards/whisper-w5-golf-cart-08.webp",
+          "alt": "Whisper W5 golf cart passenger-side front three-quarter view",
+          "cta": "W5 Details"
+        },
+        {
+          "name": "W7",
+          "slug": "w7",
+          "href": "/product/w7/",
+          "lines": [
+            "9″ LCD Touchscreen",
+            "Custom Colors"
+          ],
+          "image": "/media/home/cards/w7-grey-front-right-45-1200.webp",
+          "alt": "",
+          "cta": "w7 Details"
+        },
+        {
+          "name": "W5 XL",
+          "slug": "w5-xl",
+          "href": "/product/w5-xl/",
+          "lines": [
+            "9″ LCD Touchscreen",
+            "USB Charging"
+          ],
+          "image": "/media/home/cards/W5XL-white-front-right-45-1200-1.webp",
+          "alt": "",
+          "cta": "W5 XL Details"
+        },
+        {
+          "name": "W7 XL",
+          "slug": "w7-xl",
+          "href": "/product/w7-xl/",
+          "lines": [
+            "Long Range Lithium Battery",
+            "Custom Colors"
+          ],
+          "image": "/media/home/cards/w7xl-ruby-front-45-right-1200.webp",
+          "alt": "Ruby Front Golf Cart Price",
+          "cta": "W7 XL Details"
+        },
+        {
+          "name": "Halo",
+          "slug": "halo",
+          "href": "/product/halo/",
+          "lines": [
+            "9″ LCD Touchscreen",
+            "USB Charging"
+          ],
+          "image": "/media/home/cards/halo-orange-45-front-right-1200.webp",
+          "alt": "",
+          "cta": "HALO Details"
+        },
+        {
+          "name": "Halo XL",
+          "slug": "halo-xl",
+          "href": "/product/halo-xl/",
+          "lines": [
+            "Long Range Lithium Battery",
+            "Custom Colors"
+          ],
+          "image": "/media/home/cards/haloxl-white-front-45-roght.webp",
+          "alt": "",
+          "cta": "Halo XL Details"
+        },
+        {
+          "name": "G2",
+          "slug": "g2",
+          "href": "/product/g2/",
+          "lines": [
+            "Two-Seater Ride",
+            "Premium Powder-Coated Frame"
+          ],
+          "image": "/media/home/cards/G2-green-45-front-right.webp",
+          "alt": "",
+          "cta": "G2 Details"
+        },
+        {
+          "name": "G4",
+          "slug": "g4",
+          "href": "/product/g4/",
+          "lines": [
+            "Four-Seater Electric Cart",
+            "Boasts High Performance"
+          ],
+          "image": "/media/home/cards/g4-shadow-900-1.webp",
+          "alt": "",
+          "cta": "G4 Details"
+        },
+        {
+          "name": "FF4",
+          "slug": "ff4",
+          "href": "/product/ff4/",
+          "lines": [
+            "9″ LCD Touchscreen",
+            "USB Charging"
+          ],
+          "image": "/media/home/cards/ff4-orange-45-front-right-wheel.webp",
+          "alt": "Orange Electric Golf Cart Front Wheel Detail",
+          "cta": "FF4 Details"
+        },
+        {
+          "name": "FF6",
+          "slug": "ff6",
+          "href": "/product/ff6/",
+          "lines": [
+            ".",
+            "."
+          ],
+          "image": "/media/home/cards/FF6-matte-black-45-front-right-removebg-preview.webp",
+          "alt": "",
+          "cta": "FF6 Details"
+        },
+        {
+          "name": "The Beast",
+          "slug": "beast",
+          "href": "/product/beast/",
+          "lines": [
+            "HD Front Clay Basket",
+            "USB Charging"
+          ],
+          "image": "/media/home/cards/Whisper-Beast-4x4-Front-Left.webp",
+          "alt": "",
+          "cta": "The Beast Details"
+        },
+        {
+          "name": "The Beast",
+          "slug": "beast",
+          "href": "/product/beast/",
+          "lines": [
+            "HD Front Clay Basket",
+            "USB Charging"
+          ],
+          "image": "/media/home/cards/Whisper-Beast-4x4-Front-Left.webp",
+          "alt": "",
+          "cta": "The Beast Details"
+        },
+        {
+          "name": "The Beast 4×4",
+          "slug": "the-beast-4x4",
+          "href": "/product/the-beast-4x4/",
+          "lines": [
+            "Heavy Duty Camo Body",
+            "Double Gun Racks"
+          ],
+          "image": "/media/home/cards/Whisper-Beast-Front-Left.webp",
+          "alt": "",
+          "cta": "Beast 4×4 Details"
+        },
+        {
+          "name": "Security Cart",
+          "slug": "security-cart",
+          "href": "/product/security-cart/",
+          "lines": [
+            ".",
+            "."
+          ],
+          "image": "/media/home/cards/Security-Cart-Thumbnail-Pic.webp",
+          "alt": "",
+          "cta": "Security Cart Details"
+        },
+        {
+          "name": "Utility Cart",
+          "slug": "utility-cart",
+          "href": "/product/utility-cart/",
+          "lines": [
+            ".",
+            "."
+          ],
+          "image": "/media/home/cards/Utility-Lifted-Bed-Left-Facing-2048x1536-1.webp",
+          "alt": "",
+          "cta": "Utility Cart Details"
+        }
+      ]
+    },
+    {
+      "tab": "Performance Series",
+      "cards": [
+        {
+          "name": "FF4",
+          "slug": "ff4",
+          "href": "/product/ff4/",
+          "lines": [
+            "9″ LCD Touchscreen",
+            "USB Charging"
+          ],
+          "image": "/media/home/cards/ff4-orange-45-front-right-wheel-b679f3.webp",
+          "alt": "",
+          "cta": "FF4 Details"
+        },
+        {
+          "name": "FF6",
+          "slug": "ff6",
+          "href": "/product/ff6/",
+          "lines": [
+            ".",
+            "."
+          ],
+          "image": "/media/home/cards/FF6-matte-black-45-front-right-removebg-preview-08b63c.webp",
+          "alt": "",
+          "cta": "FF6 Details"
+        },
+        {
+          "name": "W3",
+          "slug": "w3",
+          "href": "/product/w3/",
+          "lines": [
+            "Digital Display",
+            "USB Charging"
+          ],
+          "image": "/media/home/cards/w3-right-front-45-1200.webp",
+          "alt": "",
+          "cta": "W3 Details"
+        },
+        {
+          "name": "W5",
+          "slug": "w5",
+          "href": "/product/w5/",
+          "lines": [
+            "9″ LCD Touchscreen",
+            "Custom Colors"
+          ],
+          "image": "/media/home/cards/whisper-w5-golf-cart-08.webp",
+          "alt": "Whisper W5 golf cart passenger-side front three-quarter view",
+          "cta": "W5 Details"
+        },
+        {
+          "name": "W7",
+          "slug": "w7",
+          "href": "/product/w7/",
+          "lines": [
+            "9″ LCD Touchscreen",
+            "Custom Colors"
+          ],
+          "image": "/media/home/cards/w7-grey-front-right-45-1200.webp",
+          "alt": "",
+          "cta": "w7 Details"
+        },
+        {
+          "name": "W5 XL",
+          "slug": "w5-xl",
+          "href": "/product/w5-xl/",
+          "lines": [
+            "9″ LCD Touchscreen",
+            "USB Charging"
+          ],
+          "image": "/media/home/cards/W5XL-white-front-right-45-1200-1.webp",
+          "alt": "",
+          "cta": "W5 XL Details"
+        },
+        {
+          "name": "W7 XL",
+          "slug": "w7-xl",
+          "href": "/product/w7-xl/",
+          "lines": [
+            "Long Range Lithium Battery",
+            "Custom Colors"
+          ],
+          "image": "/media/home/cards/w7xl-ruby-front-45-right-1200.webp",
+          "alt": "Ruby Front Golf Cart Price",
+          "cta": "W7 XL Details"
+        }
+      ]
+    },
+    {
+      "tab": "Cloud Series",
+      "cards": [
+        {
+          "name": "Halo",
+          "slug": "halo",
+          "href": "/product/halo/",
+          "lines": [
+            "9″ LCD Touchscreen",
+            "USB Charging"
+          ],
+          "image": "/media/home/cards/halo-orange-45-front-right-1200.webp",
+          "alt": "",
+          "cta": "HALO Details"
+        },
+        {
+          "name": "Halo XL",
+          "slug": "halo-xl",
+          "href": "/product/halo-xl/",
+          "lines": [
+            "Long Range Lithium Battery",
+            "Custom Colors"
+          ],
+          "image": "/media/home/cards/haloxl-white-front-45-roght.webp",
+          "alt": "",
+          "cta": "Halo XL Details"
+        }
+      ]
+    },
+    {
+      "tab": "Vision Series",
+      "cards": [
+        {
+          "name": "G2",
+          "slug": "g2",
+          "href": "/product/g2/",
+          "lines": [
+            "Two-Seater Ride",
+            "Premium Powder-Coated Frame"
+          ],
+          "image": "/media/home/cards/g2-short-top-shadow-900-768x585-1.webp",
+          "alt": "",
+          "cta": "G2 Details"
+        },
+        {
+          "name": "G4",
+          "slug": "g4",
+          "href": "/product/g4/",
+          "lines": [
+            "Four-Seater Electric Cart",
+            "Boasts High Performance"
+          ],
+          "image": "/media/home/cards/g2-short-top-shadow-900-768x585-1.webp",
+          "alt": "",
+          "cta": "G4 Details"
+        }
+      ]
+    },
+    {
+      "tab": "Beast",
+      "cards": [
+        {
+          "name": "The Beast",
+          "slug": "beast",
+          "href": "/product/beast/",
+          "lines": [
+            "HD Front Clay Basket",
+            "USB Charging"
+          ],
+          "image": "/media/home/cards/Whisper-Beast-4x4-Front-Left.webp",
+          "alt": "",
+          "cta": "The Beast Details"
+        },
+        {
+          "name": "The Beast 4×4",
+          "slug": "the-beast-4x4",
+          "href": "/product/the-beast-4x4/",
+          "lines": [
+            "Heavy Duty Camo Body",
+            "Double Gun Racks"
+          ],
+          "image": "/media/home/cards/Whisper-Beast-Front-Left.webp",
+          "alt": "",
+          "cta": "Beast 4×4 Details"
+        }
+      ]
+    },
+    {
+      "tab": "Specialty Carts",
+      "cards": [
+        {
+          "name": "Security Cart",
+          "slug": "security-cart",
+          "href": "/product/security-cart/",
+          "lines": [
+            ".",
+            "."
+          ],
+          "image": "/media/home/cards/Security-Cart-Thumbnail-Pic.webp",
+          "alt": "",
+          "cta": "Security Cart Details"
+        },
+        {
+          "name": "Utility Cart",
+          "slug": "utility-cart",
+          "href": "/product/utility-cart/",
+          "lines": [
+            ".",
+            "."
+          ],
+          "image": "/media/home/cards/Utility-Lifted-Bed-Left-Facing-2048x1536-1.webp",
+          "alt": "",
+          "cta": "Utility Cart Details"
+        }
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "name": "W3",
+      "slug": "w3",
+      "href": "/product/w3/",
+      "lines": [
+        "Digital Display",
+        "USB Charging"
+      ],
+      "image": "/media/home/cards/w3-right-front-45-1200.webp",
+      "alt": "",
+      "cta": "W3 Details"
+    },
+    {
+      "name": "W5",
+      "slug": "w5",
+      "href": "/product/w5/",
+      "lines": [
+        "9″ LCD Touchscreen",
+        "Custom Colors"
+      ],
+      "image": "/media/home/cards/whisper-w5-golf-cart-08.webp",
+      "alt": "Whisper W5 golf cart passenger-side front three-quarter view",
+      "cta": "W5 Details"
+    },
+    {
+      "name": "W7",
+      "slug": "w7",
+      "href": "/product/w7/",
+      "lines": [
+        "9″ LCD Touchscreen",
+        "Custom Colors"
+      ],
+      "image": "/media/home/cards/w7-grey-front-right-45-1200.webp",
+      "alt": "",
+      "cta": "w7 Details"
+    },
+    {
+      "name": "W5 XL",
+      "slug": "w5-xl",
+      "href": "/product/w5-xl/",
+      "lines": [
+        "9″ LCD Touchscreen",
+        "USB Charging"
+      ],
+      "image": "/media/home/cards/W5XL-white-front-right-45-1200-1.webp",
+      "alt": "",
+      "cta": "W5 XL Details"
+    },
+    {
+      "name": "W7 XL",
+      "slug": "w7-xl",
+      "href": "/product/w7-xl/",
+      "lines": [
+        "Long Range Lithium Battery",
+        "Custom Colors"
+      ],
+      "image": "/media/home/cards/w7xl-ruby-front-45-right-1200.webp",
+      "alt": "Ruby Front Golf Cart Price",
+      "cta": "W7 XL Details"
+    },
+    {
+      "name": "Halo",
+      "slug": "halo",
+      "href": "/product/halo/",
+      "lines": [
+        "9″ LCD Touchscreen",
+        "USB Charging"
+      ],
+      "image": "/media/home/cards/halo-orange-45-front-right-1200.webp",
+      "alt": "",
+      "cta": "HALO Details"
+    },
+    {
+      "name": "Halo XL",
+      "slug": "halo-xl",
+      "href": "/product/halo-xl/",
+      "lines": [
+        "Long Range Lithium Battery",
+        "Custom Colors"
+      ],
+      "image": "/media/home/cards/haloxl-white-front-45-roght.webp",
+      "alt": "",
+      "cta": "Halo XL Details"
+    },
+    {
+      "name": "G2",
+      "slug": "g2",
+      "href": "/product/g2/",
+      "lines": [
+        "Two-Seater Ride",
+        "Premium Powder-Coated Frame"
+      ],
+      "image": "/media/home/cards/G2-green-45-front-right.webp",
+      "alt": "",
+      "cta": "G2 Details"
+    },
+    {
+      "name": "G4",
+      "slug": "g4",
+      "href": "/product/g4/",
+      "lines": [
+        "Four-Seater Electric Cart",
+        "Boasts High Performance"
+      ],
+      "image": "/media/home/cards/g4-shadow-900-1.webp",
+      "alt": "",
+      "cta": "G4 Details"
+    },
+    {
+      "name": "FF4",
+      "slug": "ff4",
+      "href": "/product/ff4/",
+      "lines": [
+        "9″ LCD Touchscreen",
+        "USB Charging"
+      ],
+      "image": "/media/home/cards/ff4-orange-45-front-right-wheel.webp",
+      "alt": "Orange Electric Golf Cart Front Wheel Detail",
+      "cta": "FF4 Details"
+    },
+    {
+      "name": "FF6",
+      "slug": "ff6",
+      "href": "/product/ff6/",
+      "lines": [
+        ".",
+        "."
+      ],
+      "image": "/media/home/cards/FF6-matte-black-45-front-right-removebg-preview.webp",
+      "alt": "",
+      "cta": "FF6 Details"
+    },
+    {
+      "name": "The Beast",
+      "slug": "beast",
+      "href": "/product/beast/",
+      "lines": [
+        "HD Front Clay Basket",
+        "USB Charging"
+      ],
+      "image": "/media/home/cards/Whisper-Beast-4x4-Front-Left.webp",
+      "alt": "",
+      "cta": "The Beast Details"
+    },
+    {
+      "name": "The Beast",
+      "slug": "beast",
+      "href": "/product/beast/",
+      "lines": [
+        "HD Front Clay Basket",
+        "USB Charging"
+      ],
+      "image": "/media/home/cards/Whisper-Beast-4x4-Front-Left.webp",
+      "alt": "",
+      "cta": "The Beast Details"
+    },
+    {
+      "name": "The Beast 4×4",
+      "slug": "the-beast-4x4",
+      "href": "/product/the-beast-4x4/",
+      "lines": [
+        "Heavy Duty Camo Body",
+        "Double Gun Racks"
+      ],
+      "image": "/media/home/cards/Whisper-Beast-Front-Left.webp",
+      "alt": "",
+      "cta": "Beast 4×4 Details"
+    },
+    {
+      "name": "Security Cart",
+      "slug": "security-cart",
+      "href": "/product/security-cart/",
+      "lines": [
+        ".",
+        "."
+      ],
+      "image": "/media/home/cards/Security-Cart-Thumbnail-Pic.webp",
+      "alt": "",
+      "cta": "Security Cart Details"
+    },
+    {
+      "name": "Utility Cart",
+      "slug": "utility-cart",
+      "href": "/product/utility-cart/",
+      "lines": [
+        ".",
+        "."
+      ],
+      "image": "/media/home/cards/Utility-Lifted-Bed-Left-Facing-2048x1536-1.webp",
+      "alt": "",
+      "cta": "Utility Cart Details"
+    }
+  ],
+  "rebate": {
+    "eyebrow": "Get an exclusive offer when you buy a cart today.",
+    "heading": "Download Your Instant Rebate!",
+    "cta": {
+      "text": "Get Your $1300 Instant Rebate",
+      "href": "#"
+    },
+    "text": [
+      "Get an exclusive offer when you buy a cart today.",
+      "Download Your Instant Rebate!",
+      "Get Your $1300 Instant Rebate"
+    ]
+  },
+  "about": {
+    "heading": "About GOLFCARTS.COM",
+    "paragraph": "At GOLFCARTS.COM, you can find premium golf carts designed for ultimate leisure at an affordable price. Whether you’re interested in off-road, hunting, or family carts, we’ve got you covered.",
+    "badge": "/media/home/about/MIT-LOGO_3C.png",
+    "badgeAlt": "",
+    "cta": {
+      "text": "Learn more about us",
+      "href": "/about-us/"
+    },
+    "background": "/media/home/about/MIT-LOGO_3C.png",
+    "text": [
+      "Get an exclusive offer when you buy a cart today.",
+      "Download Your Instant Rebate!",
+      "Get Your $1300 Instant Rebate",
+      "About GOLFCARTS.COM",
+      "At GOLFCARTS.COM, you can find premium golf carts designed for ultimate leisure at an affordable price. Whether you’re interested in off-road, hunting, or family carts, we’ve got you covered.",
+      "Learn more about us"
+    ]
+  },
+  "video": {
+    "heading": "Check out our latest WHISPER Carts video, as featured on MotorHead Garage on MotorTrend TV!",
+    "youtube": [
+      "https://www.youtube.com/watch?v=n2qxi0pzOGA"
+    ]
+  },
+  "banners": [
+    {
+      "name": "Halo",
+      "by": "By Whisper",
+      "tagline": "Ride In Style",
+      "cta": {
+        "text": "Halo Details",
+        "href": "/product/halo/"
+      },
+      "slug": "halo",
+      "image": "/media/home/banners/White-logo-on-transparent-CMYK-2106x778-39df5b6.png",
+      "logo": "/media/home/banners/White-logo-on-transparent-CMYK-2106x778-39df5b6.png"
+    },
+    {
+      "name": "W3",
+      "by": "By Whisper",
+      "tagline": "The life of leisure welcomes you.",
+      "cta": {
+        "text": "W3 Details",
+        "href": "/product/w3/"
+      },
+      "slug": "w3",
+      "image": "/media/home/banners/White-logo-on-transparent-CMYK-2106x778-39df5b6.png",
+      "logo": "/media/home/banners/White-logo-on-transparent-CMYK-2106x778-39df5b6.png"
+    },
+    {
+      "name": "W5",
+      "by": "By Whisper",
+      "tagline": "Go farther. Live bigger.",
+      "cta": {
+        "text": "W5 Details",
+        "href": "/product/w5/"
+      },
+      "slug": "w5",
+      "image": "/media/home/banners/White-logo-on-transparent-CMYK-2106x778-39df5b6.png",
+      "logo": "/media/home/banners/White-logo-on-transparent-CMYK-2106x778-39df5b6.png"
+    },
+    {
+      "name": "W7",
+      "by": "By Whisper",
+      "tagline": "Sleek, stylish, high-performance W7 Cart!",
+      "cta": {
+        "text": "W7 Details",
+        "href": "/product/w7/"
+      },
+      "slug": "w7",
+      "image": "/media/home/banners/White-logo-on-transparent-CMYK-2106x778-39df5b6.png",
+      "logo": "/media/home/banners/White-logo-on-transparent-CMYK-2106x778-39df5b6.png"
+    },
+    {
+      "name": "FF4",
+      "by": "By Whisper",
+      "tagline": "Ride In Style With 4 Forward Facing Seats",
+      "cta": {
+        "text": "FF4 DETAILS",
+        "href": "/product/ff4/"
+      },
+      "slug": "ff4",
+      "image": "/media/home/banners/White-logo-on-transparent-CMYK-2106x778-39df5b6.png",
+      "logo": "/media/home/banners/White-logo-on-transparent-CMYK-2106x778-39df5b6.png"
+    },
+    {
+      "name": "FF6",
+      "by": "By Whisper",
+      "tagline": "Build For Comfort With 6 Forward Facing Seats",
+      "cta": {
+        "text": "FF6 DETAILS",
+        "href": "/product/ff6/"
+      },
+      "slug": "ff6",
+      "image": "/media/home/banners/White-logo-on-transparent-CMYK-2106x778-39df5b6.png",
+      "logo": "/media/home/banners/White-logo-on-transparent-CMYK-2106x778-39df5b6.png"
+    }
+  ],
+  "outletFinder": {
+    "eyebrow": "LOCATIONS NATIONWIDE",
+    "heading": "Find a Golfcarts.com Outlet Near You",
+    "text": [
+      "LOCATIONS NATIONWIDE",
+      "Find a Golfcarts.com Outlet Near You",
+      "We have whisper locations across the United States and payment plans to fit your budget.",
+      "Your Local Factory Direct Outlet",
+      "Share your Location",
+      "Want to see more?",
+      "View all locations",
+      "Payment Plans",
+      "Compare Carts",
+      "Contact Us"
+    ],
+    "links": [
+      {
+        "text": "View all locations",
+        "href": "/locations/"
+      },
+      {
+        "text": "Payment Plans",
+        "href": "/financing/"
+      },
+      {
+        "text": "Compare Carts",
+        "href": "/compare-golf-carts/"
+      },
+      {
+        "text": "Contact Us",
+        "href": "/contact-us/"
+      }
+    ],
+    "background": "/media/home/outlets/tail-spin.svg"
+  },
+  "faqs": [
+    {
+      "question": "What golf carts does Golfcarts.com sell?",
+      "answerHtml": "<p>Golfcarts.com sells a wide selection of new and pre-owned Whisper golf carts, including 2-, 4-, and 6-passenger models. We offer options for neighborhood transportation, street-legal driving, golf, work, and recreation.</p>",
+      "answerText": "Golfcarts.com sells a wide selection of new and pre-owned Whisper golf carts, including 2-, 4-, and 6-passenger models. We offer options for neighborhood transportation, street-legal driving, golf, work, and recreation."
+    },
+    {
+      "question": "Are Whisper golf carts made in the USA?",
+      "answerHtml": "<p>Yes. Whisper golf carts and UTVs are made in Tennessee. Building them here at home keeps quality and craftsmanship at the center of every cart we make, and lets us deliver them factory-direct to you.</p>",
+      "answerText": "Yes. Whisper golf carts and UTVs are made in Tennessee. Building them here at home keeps quality and craftsmanship at the center of every cart we make, and lets us deliver them factory-direct to you."
+    },
+    {
+      "question": "What does factory-direct mean and why are Golfcarts.com prices lower?",
+      "answerHtml": "Factory-direct means the company that manufactures the cart (LPI, Inc.) also operates the retail stores that sell it — there are no independent dealers adding their own markup. This is why Golfcarts.com prices are typically thousands below the manufacturer’s suggested retail price (MSRP) listed on whisperev.com. For example, a cart with an MSRP of $11,999 may be priced significantly lower on Golfcarts.com, plus you can stack additional savings with instant rebates and promotional coupons.",
+      "answerText": "Factory-direct means the company that manufactures the cart (LPI, Inc.) also operates the retail stores that sell it — there are no independent dealers adding their own markup. This is why Golfcarts.com prices are typically thousands below the manufacturer’s suggested retail price (MSRP) listed on whisperev.com. For example, a cart with an MSRP of $11,999 may be priced significantly lower on Golfcarts.com, plus you can stack additional savings with instant rebates and promotional coupons."
+    },
+    {
+      "question": "How much do golf carts cost on Golfcarts.com?",
+      "answerHtml": "Whisper golf carts on Golfcarts.com start in the mid-$7,000s for the W3 (entry-level 4-seat Performance cart) and range up to approximately $15,000 for the Beast LE 4×4. Popular mid-range models like the W5 and FF4 fall in the $9,000–$10,000 range. Six-seat models (W5 XL, W7 XL, Halo XL, FF6) generally range from $11,000 to $14,500. All prices are below manufacturer MSRP because they’re sold factory-direct. Golfcarts.com also offers instant rebates (up to $1,400 off), periodic promotional coupons, and financing including 0% APR for up to 60 months when available as part of current promotions.",
+      "answerText": "Whisper golf carts on Golfcarts.com start in the mid-$7,000s for the W3 (entry-level 4-seat Performance cart) and range up to approximately $15,000 for the Beast LE 4×4. Popular mid-range models like the W5 and FF4 fall in the $9,000–$10,000 range. Six-seat models (W5 XL, W7 XL, Halo XL, FF6) generally range from $11,000 to $14,500. All prices are below manufacturer MSRP because they’re sold factory-direct. Golfcarts.com also offers instant rebates (up to $1,400 off), periodic promotional coupons, and financing including 0% APR for up to 60 months when available as part of current promotions."
+    },
+    {
+      "question": "Does Golfcarts.com offer financing on golf carts?",
+      "answerHtml": "Yes. Golfcarts.com offers multiple financing paths: 0% APR financing for up to 60 months (when available as part of current promotions), third-party financing through partners like Wells Fargo Outdoor Solutions, and in-house payment plans with terms up to 84 months and a 12-month same-as-cash option. In-house financing is available for buyers with good, bad, or no credit history. Cash and credit card buyers may also qualify for instant factory rebates.",
+      "answerText": "Yes. Golfcarts.com offers multiple financing paths: 0% APR financing for up to 60 months (when available as part of current promotions), third-party financing through partners like Wells Fargo Outdoor Solutions, and in-house payment plans with terms up to 84 months and a 12-month same-as-cash option. In-house financing is available for buyers with good, bad, or no credit history. Cash and credit card buyers may also qualify for instant factory rebates."
+    },
+    {
+      "question": "Can I see golf carts in person before buying?",
+      "answerHtml": "Absolutely. Golfcarts.com operates over 90 factory-direct retail locations across the United States. These are company-owned showrooms (not independent dealers), so pricing and the shopping experience are consistent everywhere. You can also browse and purchase online at Golfcarts.com and have your cart delivered.",
+      "answerText": "Absolutely. Golfcarts.com operates over 90 factory-direct retail locations across the United States. These are company-owned showrooms (not independent dealers), so pricing and the shopping experience are consistent everywhere. You can also browse and purchase online at Golfcarts.com and have your cart delivered."
+    },
+    {
+      "question": "Are golf carts from Golfcarts.com street legal?",
+      "answerHtml": "Whisper golf carts are classified as off-road recreational vehicles and are not street legal by default. However, several models (including the W3 and W5) offer an available LSV (Low-Speed Vehicle) package that adds the equipment required for street-legal registration — including a VIN, reflectors, windshield wiper, and other DOT-required components. Street legality varies by state and local ordinance, so check your local regulations before driving on public roads.",
+      "answerText": "Whisper golf carts are classified as off-road recreational vehicles and are not street legal by default. However, several models (including the W3 and W5) offer an available LSV (Low-Speed Vehicle) package that adds the equipment required for street-legal registration — including a VIN, reflectors, windshield wiper, and other DOT-required components. Street legality varies by state and local ordinance, so check your local regulations before driving on public roads."
+    },
+    {
+      "question": "Are all Golfcarts.com golf carts electric?",
+      "answerHtml": "Yes. Every Whisper golf cart is 100% electric, powered by either a 48V lithium battery system or a 48V Interstate lead-acid battery system depending on the model (mostly lithium standard). Electric carts produce zero emissions, run quietly, and cost significantly less to operate than gas-powered alternatives. Charging time is typically 3–6 hours using the included onboard charger.",
+      "answerText": "Yes. Every Whisper golf cart is 100% electric, powered by either a 48V lithium battery system or a 48V Interstate lead-acid battery system depending on the model (mostly lithium standard). Electric carts produce zero emissions, run quietly, and cost significantly less to operate than gas-powered alternatives. Charging time is typically 3–6 hours using the included onboard charger."
+    },
+    {
+      "question": "How does Whisper compare to Club Car, EZGO, or Icon golf carts?",
+      "answerHtml": "Whisper golf carts are built in Tennessee and sold factory-direct, which means you get premium features — lithium batteries, touchscreen displays, Bluetooth audio, LED lighting, lifted chassis options — at prices significantly below what you’d pay for comparably equipped carts from Club Car, EZGO, Icon, or other brands sold through independent dealers. Whisper carts also come with modern design elements like 7-color LED undercarriage lighting, 9-inch LCD touchscreens (on select models), and heated/cooled seats (on the Halo) that many competitors charge thousands extra for or don’t offer at all.",
+      "answerText": "Whisper golf carts are built in Tennessee and sold factory-direct, which means you get premium features — lithium batteries, touchscreen displays, Bluetooth audio, LED lighting, lifted chassis options — at prices significantly below what you’d pay for comparably equipped carts from Club Car, EZGO, Icon, or other brands sold through independent dealers. Whisper carts also come with modern design elements like 7-color LED undercarriage lighting, 9-inch LCD touchscreens (on select models), and heated/cooled seats (on the Halo) that many competitors charge thousands extra for or don’t offer at all."
+    },
+    {
+      "question": "Does Golfcarts.com sell pre-owned or used golf carts?",
+      "answerHtml": "Yes. In addition to new Whisper carts, Golfcarts.com carries a selection of pre-owned and used golf carts. Pre-owned inventory varies by location and changes frequently. You can browse current pre-owned inventory online at golfcarts.com/inventory-golf-carts/ or contact your nearest store for availability.",
+      "answerText": "Yes. In addition to new Whisper carts, Golfcarts.com carries a selection of pre-owned and used golf carts. Pre-owned inventory varies by location and changes frequently. You can browse current pre-owned inventory online at golfcarts.com/inventory-golf-carts/ or contact your nearest store for availability."
+    }
+  ],
+  "financing": {
+    "heading": "60 Months 0% APR Financing*",
+    "legal": "*The Wells Fargo Outdoor Solutions credit card is issued by Wells Fargo Bank, N.A., an Equal Housing Lender. Special terms apply to qualifying purchases charged with approved credit. The special terms APR will continue to apply until all qualifying purchases are paid in full. The monthly payment for this purchase will be the amount that will pay for the purchase in full in equal payments during the promotional (special terms) period. The APR for Purchases will apply to certain fees such as a late payment fee or if you use the card for other transactions. For new accounts, the APR for Purchases is 28.99%. If you are charged interest in any billing cycle, the minimum interest charge will be $1.00. This information is accurate as of May 2025 and is subject to change. For current information, call us at 1-800-431-5921.",
+    "links": [
+      {
+        "text": "*",
+        "href": "/wells-fargo/"
+      }
+    ]
+  },
+  "header": {
+    "text": [
+      "December Clearance Event Up to $1300 Off! Get Coupon Now",
+      "×",
+      "Open Menu",
+      "Shop Golf Carts",
+      "Shop All",
+      "Seats:",
+      "2 – 4 Seater Golf Carts",
+      "6 Seater Golf Carts",
+      "Series:",
+      "Performance (Most Popular)",
+      "Cloud (Most Features)",
+      "Vision (Golfing)",
+      "Beast (Hunting)",
+      "Specialty Carts",
+      "Shop Inventory:",
+      "New Cart Inventory",
+      "Pre Owned / Used Cart Inventory",
+      "Compare Golf Carts",
+      "Golf Cart Accessories",
+      "Golf Cart Baskets",
+      "Golf Cart Batteries",
+      "Golf Cart Covers",
+      "Golf Cart Cup Holders",
+      "Golf Cart Mounts",
+      "Golf Cart Tires",
+      "Golf Cart Windshields",
+      "Financing",
+      "About Us",
+      "Blog",
+      "Contact Us",
+      "Locate",
+      "Your Local Factory",
+      "Direct Outlet",
+      "Share",
+      "your Location",
+      "0",
+      "Shop Golf Carts",
+      "All",
+      "Shop All",
+      "Seats:",
+      "2 – 4 Seater Golf Carts",
+      "6 Seater Golf Carts",
+      "Series:",
+      "Performance (Most Popular)",
+      "Cloud (Most Features)",
+      "Vision (Golfing)",
+      "Beast (Hunting)",
+      "Specialty Carts",
+      "Shop Inventory:",
+      "New Cart Inventory",
+      "Pre Owned / Used Cart Inventory",
+      "Compare Golf Carts",
+      "Golf Cart Accessories",
+      "All",
+      "Golf Cart Baskets",
+      "Golf Cart Batteries",
+      "Golf Cart Covers",
+      "Golf Cart Cup Holders",
+      "Golf Cart Mounts",
+      "Golf Cart Tires",
+      "Golf Cart Windshields",
+      "Financing",
+      "About Us",
+      "Blog",
+      "Contact Us"
+    ],
+    "links": [
+      {
+        "text": "December Clearance Event Up to $1300 Off! Get Coupon Now",
+        "href": "#",
+        "aria": null
+      },
+      {
+        "text": "",
+        "href": "/",
+        "aria": null
+      },
+      {
+        "text": "Shop Golf Carts",
+        "href": "/shop-golf-carts/",
+        "aria": null
+      },
+      {
+        "text": "Shop All",
+        "href": "/shop-all/",
+        "aria": null
+      },
+      {
+        "text": "Seats:",
+        "href": "#",
+        "aria": null
+      },
+      {
+        "text": "2 – 4 Seater Golf Carts",
+        "href": "/2-4-seater-golf-carts/",
+        "aria": null
+      },
+      {
+        "text": "6 Seater Golf Carts",
+        "href": "/6-seater-golf-carts/",
+        "aria": null
+      },
+      {
+        "text": "Series:",
+        "href": "#",
+        "aria": null
+      },
+      {
+        "text": "Performance (Most Popular)",
+        "href": "/performance-series/",
+        "aria": null
+      },
+      {
+        "text": "Cloud (Most Features)",
+        "href": "/cloud-series/",
+        "aria": null
+      },
+      {
+        "text": "Vision (Golfing)",
+        "href": "/vision-series/",
+        "aria": null
+      },
+      {
+        "text": "Beast (Hunting)",
+        "href": "/compare-beast-carts/",
+        "aria": null
+      },
+      {
+        "text": "Specialty Carts",
+        "href": "/specialty-carts/",
+        "aria": null
+      },
+      {
+        "text": "Shop Inventory:",
+        "href": "/inventory-golf-carts/",
+        "aria": null
+      },
+      {
+        "text": "New Cart Inventory",
+        "href": "/inventory-golf-carts/inventory/please_select_condition:New/sort/orderby%3Ameta_value_num%3Border%3AASC%3Bmeta_key%3Acashcard_filter_price/",
+        "aria": null
+      },
+      {
+        "text": "Pre Owned / Used Cart Inventory",
+        "href": "/inventory-golf-carts/inventory/please_select_condition:Pre-Owned//",
+        "aria": null
+      },
+      {
+        "text": "Compare Golf Carts",
+        "href": "/compare-carts/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Accessories",
+        "href": "/golf-cart-accessories/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Baskets",
+        "href": "/baskets/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Batteries",
+        "href": "/batteries/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Covers",
+        "href": "/covers/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Cup Holders",
+        "href": "/cupholders/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Mounts",
+        "href": "/mounts/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Tires",
+        "href": "/tires/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Windshields",
+        "href": "/windshields/",
+        "aria": null
+      },
+      {
+        "text": "Financing",
+        "href": "/financing/",
+        "aria": null
+      },
+      {
+        "text": "About Us",
+        "href": "/about-us/",
+        "aria": null
+      },
+      {
+        "text": "Blog",
+        "href": "/blog/",
+        "aria": null
+      },
+      {
+        "text": "Contact Us",
+        "href": "/contact-us/",
+        "aria": null
+      },
+      {
+        "text": "Locate",
+        "href": "/locations",
+        "aria": null
+      },
+      {
+        "text": "Share your Location",
+        "href": "/locations",
+        "aria": null
+      },
+      {
+        "text": "0",
+        "href": "/cart/",
+        "aria": null
+      },
+      {
+        "text": "Shop All",
+        "href": "/shop-all/",
+        "aria": null
+      },
+      {
+        "text": "Seats:",
+        "href": "#",
+        "aria": null
+      },
+      {
+        "text": "2 – 4 Seater Golf Carts",
+        "href": "/2-4-seater-golf-carts/",
+        "aria": null
+      },
+      {
+        "text": "6 Seater Golf Carts",
+        "href": "/6-seater-golf-carts/",
+        "aria": null
+      },
+      {
+        "text": "Series:",
+        "href": "#",
+        "aria": null
+      },
+      {
+        "text": "Performance (Most Popular)",
+        "href": "/performance-series/",
+        "aria": null
+      },
+      {
+        "text": "Cloud (Most Features)",
+        "href": "/cloud-series/",
+        "aria": null
+      },
+      {
+        "text": "Vision (Golfing)",
+        "href": "/vision-series/",
+        "aria": null
+      },
+      {
+        "text": "Beast (Hunting)",
+        "href": "/compare-beast-carts/",
+        "aria": null
+      },
+      {
+        "text": "Specialty Carts",
+        "href": "/specialty-carts/",
+        "aria": null
+      },
+      {
+        "text": "Shop Inventory:",
+        "href": "/inventory-golf-carts/",
+        "aria": null
+      },
+      {
+        "text": "New Cart Inventory",
+        "href": "/inventory-golf-carts/inventory/please_select_condition:New/sort/orderby%3Ameta_value_num%3Border%3AASC%3Bmeta_key%3Acashcard_filter_price/",
+        "aria": null
+      },
+      {
+        "text": "Pre Owned / Used Cart Inventory",
+        "href": "/inventory-golf-carts/inventory/please_select_condition:Pre-Owned//",
+        "aria": null
+      },
+      {
+        "text": "Compare Golf Carts",
+        "href": "/compare-carts/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Baskets",
+        "href": "/baskets/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Batteries",
+        "href": "/batteries/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Covers",
+        "href": "/covers/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Cup Holders",
+        "href": "/cupholders/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Mounts",
+        "href": "/mounts/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Tires",
+        "href": "/tires/",
+        "aria": null
+      },
+      {
+        "text": "Golf Cart Windshields",
+        "href": "/windshields/",
+        "aria": null
+      },
+      {
+        "text": "Financing",
+        "href": "/financing/",
+        "aria": null
+      },
+      {
+        "text": "About Us",
+        "href": "/about-us/",
+        "aria": null
+      },
+      {
+        "text": "Blog",
+        "href": "/blog/",
+        "aria": null
+      },
+      {
+        "text": "Contact Us",
+        "href": "/contact-us/",
+        "aria": null
+      }
+    ],
+    "images": [
+      {
+        "src": "/media/home/header/cropped-WO-CN-logo.png",
+        "alt": "GOLFCARTS.COM"
+      },
+      {
+        "src": "/media/home/outlets/tail-spin.svg",
+        "alt": ""
+      }
+    ],
+    "svgIcons": [],
+    "iconFonts": [
+      {
+        "cls": "fa-solid text-primary fa-location-dot",
+        "label": null,
+        "parentHref": "/locations"
+      },
+      {
+        "cls": "fa-solid fa-cart-shopping",
+        "label": null,
+        "parentHref": "/cart/"
+      },
+      {
+        "cls": "fa-light fa-chevron-right",
+        "label": null,
+        "parentHref": null
+      },
+      {
+        "cls": "fa-light fa-chevron-left",
+        "label": null,
+        "parentHref": null
+      },
+      {
+        "cls": "fa-light fa-chevron-right",
+        "label": null,
+        "parentHref": null
+      },
+      {
+        "cls": "fa-light fa-chevron-left",
+        "label": null,
+        "parentHref": null
+      }
+    ]
+  },
+  "footer": {
+    "text": [
+      "Main Menu",
+      "Main Menu",
+      "Home",
+      "Financing",
+      "Locations",
+      "Sitemap",
+      "Customer Service",
+      "Customer Service",
+      "Contact Us",
+      "Returns and Refunds",
+      "Facebook",
+      "Opens a new window",
+      "TikTok",
+      "Opens a new window",
+      "© 2026 Whisper Carts, LLC, All Rights Reserved | 2026 Terms of Use | Privacy Policy We take great pride in being an employee-owned company. This unique business model fuels our commitment to excellence and underscores every decision. As employee owners, we are deeply invested in the quality of our products. We strive to provide the same level of quality that we would want for ourselves, ensuring that you can trust every product from us. We are more than just a business; we are a community, a family that truly belongs to those who build it daily.",
+      "Managed by Digital Engage"
+    ],
+    "links": [
+      {
+        "text": "",
+        "href": "/",
+        "aria": null
+      },
+      {
+        "text": "",
+        "href": "/",
+        "aria": null
+      },
+      {
+        "text": "Home",
+        "href": "/",
+        "aria": null
+      },
+      {
+        "text": "Financing",
+        "href": "/financing/",
+        "aria": null
+      },
+      {
+        "text": "Locations",
+        "href": "/locations/",
+        "aria": null
+      },
+      {
+        "text": "Sitemap",
+        "href": "/sitemap/",
+        "aria": null
+      },
+      {
+        "text": "Contact Us",
+        "href": "/contact-us/",
+        "aria": null
+      },
+      {
+        "text": "Returns and Refunds",
+        "href": "/returns-and-refunds/",
+        "aria": null
+      },
+      {
+        "text": "Facebook Opens a new window",
+        "href": "https://www.facebook.com/golfcartscom/",
+        "aria": null
+      },
+      {
+        "text": "TikTok Opens a new window",
+        "href": "https://www.tiktok.com/@golfcartsdotcom",
+        "aria": null
+      },
+      {
+        "text": "Terms of Use",
+        "href": "/terms-of-use/",
+        "aria": null
+      },
+      {
+        "text": "Privacy Policy",
+        "href": "/privacy-policy/",
+        "aria": null
+      },
+      {
+        "text": "Digital Engage",
+        "href": "https://digitalengage.net/",
+        "aria": null
+      }
+    ],
+    "images": [
+      {
+        "src": "/media/home/footer/2-1.png",
+        "alt": "GOLFCARTS.COM Logo White"
+      },
+      {
+        "src": "/media/home/footer/made-in-tennessee.png",
+        "alt": "Made In Tennessee Golf Carts"
+      }
+    ],
+    "svgIcons": [],
+    "iconFonts": [
+      {
+        "cls": "fa-light fa-plus",
+        "label": null,
+        "parentHref": null
+      },
+      {
+        "cls": "fa-light fa-plus",
+        "label": null,
+        "parentHref": null
+      },
+      {
+        "cls": "fa-brands fa-facebook-f",
+        "label": "Facebook",
+        "parentHref": "https://www.facebook.com/golfcartscom/"
+      },
+      {
+        "cls": "fa-brands fa-tiktok",
+        "label": "TikTok",
+        "parentHref": "https://www.tiktok.com/@golfcartsdotcom"
+      }
+    ],
+    "copyright": "© 2026 Whisper Carts, LLC, All Rights Reserved | 2026 Terms of Use | Privacy Policy"
+  },
+  "announcement": {
+    "text": "Inventory Reduction Sale Get Coupon",
+    "links": [
+      {
+        "text": "Get Coupon",
+        "href": null
+      }
+    ]
+  },
+  "popups": [
+    {
+      "id": "pum-795007",
+      "heading": "",
+      "text": [
+        "First Name(Required)Last Name(Required)Email(Required)",
+        "Zip code(Required)Phone(Required)When do you plan on purchasing?Now1-3 months6-12 monthsNot surePreferred Date",
+        "Preferred Time",
+        "Hours",
+        ":",
+        "Minutes",
+        "AM",
+        "PM",
+        "AM/PM",
+        "Requested Appointment MethodIn PersonVirtualPhoneTracking IDClient IDUser IDGCLID",
+        "×"
+      ],
+      "hasForm": true
+    },
+    {
+      "id": "pum-775961",
+      "heading": "Save up to $1300 during our December Clearance Event Save up to $1300 during our December Clearance Event",
+      "text": [
+        "Save up to $1300 during our December Clearance Event",
+        "Save up to $1300 during our December Clearance Event",
+        "\"*\" indicates required fields",
+        "X/TwitterThis field is for validation purposes and should be left unchanged.First Name*Last Name*Phone*Email*",
+        "When do you plan on purchasing?*Now1-3 months6-12 monthsNot SureZip Code*Opt-in",
+        "By selecting the checkbox, you consent to receive discount & other information by text message from GolfCarts.com. Message and Data rates may apply. Carriers are not liable for delayed or undelivered messages. Message frequency varies per user. Text help for help & stop to unsubscribe anytime. Click for our Privacy Policy and Terms & Conditions.",
+        "\"*\" indicates required fieldsSource URL*Have you ever served?",
+        "Active",
+        "Retired Military",
+        "ModelSerial NumberSkuClient IDTracking IDUser IDGCLID",
+        "×"
+      ],
+      "hasForm": true
+    }
+  ],
+  "seo": {
+    "title": "New & Pre-owned Electric and Gas Golf Carts for Sale",
+    "description": "Premium electric golf carts made to fit all your needs with factory direct pricing that saves you thousands of dollars."
+  },
+  "productPageAssets": [
+    {
+      "src": "/media/home/product-ui/whisper-logo-black.png",
+      "alt": "",
+      "context": "lpi-tl-img"
+    },
+    {
+      "src": "/media/home/product-ui/lpi-icon-three.png.webp",
+      "alt": "",
+      "context": "custom_card_img"
+    },
+    {
+      "src": "/media/home/product-ui/made-in-tennessee-1.png",
+      "alt": "",
+      "context": "custom_card_img made_in"
+    },
+    {
+      "src": "/media/home/product-ui/lpi-icon-two.png.webp",
+      "alt": "",
+      "context": "custom_card_img"
+    },
+    {
+      "src": "/media/home/product-ui/whisper-logo-black.png",
+      "alt": "",
+      "context": "lpi-tl-img"
+    },
+    {
+      "src": "/media/home/product-ui/lpi-icon-three.png.webp",
+      "alt": "",
+      "context": "custom_card_img"
+    },
+    {
+      "src": "/media/home/product-ui/made-in-tennessee-1.png",
+      "alt": "",
+      "context": "custom_card_img made_in"
+    },
+    {
+      "src": "/media/home/product-ui/lpi-icon-two.png.webp",
+      "alt": "",
+      "context": "custom_card_img"
+    },
+    {
+      "src": "/media/home/product-ui/lock.png",
+      "alt": "",
+      "context": "secure-checkout-text-w-icon"
+    },
+    {
+      "src": "/media/home/product-ui/visa-card.png",
+      "alt": "",
+      "context": "secure-checkout-img"
+    },
+    {
+      "src": "/media/home/product-ui/master-card.png",
+      "alt": "",
+      "context": "secure-checkout-img"
+    },
+    {
+      "src": "/media/home/product-ui/american-card.png",
+      "alt": "",
+      "context": "secure-checkout-img"
+    },
+    {
+      "src": "/media/home/product-ui/discover-card.png",
+      "alt": "",
+      "context": "secure-checkout-img"
+    },
+    {
+      "src": "/media/home/product-ui/White.webp",
+      "alt": "White",
+      "context": "tc-label-wrap tmhexcolor_0-0-16b2117d6e046c"
+    },
+    {
+      "src": "/media/home/product-ui/Ruby.png",
+      "alt": "Ruby Metallic",
+      "context": "tc-label-wrap tmhexcolor_0-1-26b2117d6e0851"
+    },
+    {
+      "src": "/media/home/product-ui/Ash-Grey-Metallic-1.webp",
+      "alt": "Ash Grey",
+      "context": "tc-label-wrap tmhexcolor_0-2-36b2117d6e0a4c"
+    },
+    {
+      "src": "/media/home/product-ui/Navy-Blue.webp",
+      "alt": "Navy Blue Metallic",
+      "context": "tc-label-wrap tmhexcolor_0-3-46b2117d6e0c1c"
+    },
+    {
+      "src": "/media/home/product-ui/Black-Metallic.webp",
+      "alt": "Black Metallic",
+      "context": "tc-label-wrap tmhexcolor_0-4-56b2117d6e0dbc"
+    },
+    {
+      "src": "/media/home/product-ui/Dark-Green.png",
+      "alt": "Dark Green Metallic Upgrade $299",
+      "context": "tc-label-wrap tmhexcolor_0-5-66b2117d6e0f5f"
+    },
+    {
+      "src": "/media/home/product-ui/Matte-Black.webp",
+      "alt": "Matte Black Upgrade $299",
+      "context": "tc-label-wrap tmhexcolor_0-6-76b2117d6e1113"
+    },
+    {
+      "src": "/media/home/product-ui/Orange.webp",
+      "alt": "Orange Metallic Upgrade $299",
+      "context": "tc-label-wrap tmhexcolor_0-7-86b2117d6e12a5"
+    },
+    {
+      "src": "/media/home/product-ui/Bronze.png",
+      "alt": "Bronze Metallic Upgrade $299",
+      "context": "tc-label-wrap tmhexcolor_0-8-96b2117d6e141e"
+    },
+    {
+      "src": "/media/home/product-ui/Pink.png",
+      "alt": "Pink Metallic Upgrade $299",
+      "context": "tc-label-wrap tmhexcolor_0-9-106b2117d6e158f"
+    },
+    {
+      "src": "/media/home/product-ui/purple.png",
+      "alt": "Purple Metallic Upgrade $299",
+      "context": "tc-label-wrap tmhexcolor_0-10-116b2117d6e171e"
+    },
+    {
+      "src": "/media/home/product-ui/Yellow.png",
+      "alt": "Yellow Metallic Upgrade $299",
+      "context": "tc-label-wrap tmhexcolor_0-11-126b2117d6e1897"
+    },
+    {
+      "src": "/media/home/product-ui/Matt-silver.webp",
+      "alt": "Matte Silver  Upgrade $299",
+      "context": "tc-label-wrap tmhexcolor_0-12-136b2117d6e1a39"
+    },
+    {
+      "src": "/media/home/product-ui/Dusk-blue-146.webp",
+      "alt": "Dusk Blue Upgrade $299",
+      "context": "tc-label-wrap tmhexcolor_0-13-146b2117d6e1bb6"
+    },
+    {
+      "src": "/media/home/product-ui/Mint-green-146.webp",
+      "alt": "Mint Green Upgrade $299",
+      "context": "tc-label-wrap tmhexcolor_0-14-156b2117d6e1d90"
+    },
+    {
+      "src": "/media/home/product-ui/Shadow-grey-146.webp",
+      "alt": "Shadow Gray Upgrade $299",
+      "context": "tc-label-wrap tmhexcolor_0-15-166b2117d6e1f59"
+    },
+    {
+      "src": "/media/home/product-ui/Hydro-Blue-146.webp",
+      "alt": "Hydro Blue Upgrade $299",
+      "context": "tc-label-wrap tmhexcolor_0-16-176b2117d6e20e0"
+    },
+    {
+      "src": "/media/home/outlets/tail-spin.svg",
+      "alt": "",
+      "context": ""
+    }
+  ]
+}

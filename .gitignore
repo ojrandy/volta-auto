@@ -41,3 +41,9 @@ yarn-error.log*
 next-env.d.ts
 /src/generated
 !.env.example
+
+# crawler cache
+/data/.cache/
+
+# crawled media (~700 MB): local only until object storage is chosen
+/public/media/
