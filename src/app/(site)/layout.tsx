@@ -6,7 +6,7 @@ import { getAnnouncement } from "@/lib/settings";
 
 async function Announcement() {
   const a = await getAnnouncement();
-  if (!a.title.trim()) return null;
+  if (a.enabled === false || !a.title.trim()) return null;
   return <AnnouncementBar {...a} />;
 }
 
@@ -17,7 +17,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
         <Announcement />
       </Suspense>
       <SiteHeader />
-      <main className="flex-1">{children}</main>
+      <main id="main" className="flex-1">{children}</main>
       <SiteFooter />
     </>
   );

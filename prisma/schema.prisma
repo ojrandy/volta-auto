@@ -130,6 +130,7 @@ enum CategoryKind {
   ACCESSORY
   SEATING
   INVENTORY
+  SHOP // multi-category shop (bikes, quads, cars, parts)
 }
 
 enum SubmissionType {

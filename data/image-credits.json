@@ -1,0 +1,82 @@
+{
+ "slide-electric": {
+  "source": "https://unsplash.com/photos/a-person-riding-a-motorcycle-Wv-1GlYP2Uw",
+  "photographer": "Nick van der Vegt",
+  "license": "Unsplash License"
+ },
+ "slide-cars": {
+  "source": "https://unsplash.com/photos/black-sports-car-tck12YHwl2Q",
+  "photographer": "Chelsea fern",
+  "license": "Unsplash License"
+ },
+ "shop-hero": {
+  "source": "https://unsplash.com/photos/man-on-black-cruiser-motorcycle-in-highway-zGzXsJUBQfs",
+  "photographer": "Harley-Davidson",
+  "license": "Unsplash License"
+ },
+ "golf-carts": {
+  "source": "https://unsplash.com/photos/white-and-black-golf-cart-on-green-grass-field-during-daytime-jLEX2-83COI",
+  "photographer": "Cristina Anne Costello",
+  "license": "Unsplash License"
+ },
+ "golf-cart-parts": {
+  "source": "https://unsplash.com/photos/a-golf-cart-with-a-golf-bag-dKyxz8eozlE",
+  "photographer": "Reiley Costa",
+  "license": "Unsplash License"
+ },
+ "electric-bikes": {
+  "source": "https://unsplash.com/photos/selective-focus-photography-of-two-white-and-black-dual-sport-motorcycles-O9rstxDiCts",
+  "photographer": "Taras Chernus",
+  "license": "Unsplash License"
+ },
+ "banshees": {
+  "source": "https://unsplash.com/photos/person-riding-an-atv-on-a-snowy-road-FowsnC0M26I",
+  "photographer": "Vladut Anton",
+  "license": "Unsplash License"
+ },
+ "atvs-utvs": {
+  "source": "https://unsplash.com/photos/a-white-four-wheeler-parked-on-the-side-of-the-road-WHiXRafPVXY",
+  "photographer": "Tyler Delgado",
+  "license": "Unsplash License"
+ },
+ "dirt-bikes": {
+  "source": "https://unsplash.com/photos/a-man-riding-a-dirt-bike-on-top-of-a-dirt-field-HShi0iFaNBY",
+  "photographer": "Jordan Andrews",
+  "license": "Unsplash License"
+ },
+ "mini-bikes-go-karts": {
+  "source": "https://unsplash.com/photos/a-person-riding-a-go-kart-on-a-race-track-nCrQ8sMa0c8",
+  "photographer": "Appic",
+  "license": "Unsplash License"
+ },
+ "powersports-parts": {
+  "source": "https://unsplash.com/photos/man-wiping-motorcycle-helmet-by-motorcycle-g2N5xvtS1s8",
+  "photographer": "Garin Chadwick",
+  "license": "Unsplash License"
+ },
+ "cars": {
+  "source": "https://unsplash.com/photos/grey-porsche-sports-car-parked-outside-ZdLFPE0AZBU",
+  "photographer": "Kahl Orr",
+  "license": "Unsplash License"
+ },
+ "car-parts": {
+  "source": "https://unsplash.com/photos/car-engine-with-carbon-fiber-intake-7iOGhZCVdNI",
+  "photographer": "Camilo Ayala",
+  "license": "Unsplash License"
+ },
+ "cars-hero": {
+  "source": "https://unsplash.com/photos/red-ferrari-458-italia-parked-near-gray-building-Wl6OeSGyOf4",
+  "photographer": "Lance Asper",
+  "license": "Unsplash License"
+ },
+ "ebikes-hero": {
+  "source": "https://unsplash.com/photos/man-in-black-and-red-motorcycle-suit-riding-on-red-and-white-motocross-dirt-bike--_1U2XG7tEY",
+  "photographer": "Rafael Hoyos Weht",
+  "license": "Unsplash License"
+ },
+ "motorcycles-hero": {
+  "source": "https://unsplash.com/photos/person-riding-motorcycle-on-concrete-road-02tt7EvQKhw",
+  "photographer": "Harley-Davidson",
+  "license": "Unsplash License"
+ }
+}

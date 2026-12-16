@@ -28,17 +28,18 @@ Legend: ☐ todo · ◐ in progress · ☑ done · Update this file at the end o
 - ☑ Content pages from the Page table via /<slug>/ (V1·5); form pages (contact-us, request-appointment, product-registration, help, coupon-form) show text only until the Forms task
 - ☑ Forms (V1·6): contact, help, quote, finance, appointment, registration → Zod, honeypot, in-memory rate limit, Submission row, Resend to MAIL_TO + sender confirmation, emailSent flag (`src/server/actions/forms.ts`). Parity ◐: field labels are a Gravity-Forms-style guess because the live forms are iframes; compare with live and adjust `src/lib/form-defs.ts`. coupon-form still text only.
 - ☑ /cart/ and /checkout/ show a friendly message with the quote form inline (no new URL)
-- ☐ Auth + admin layout
-- ☐ Admin: Leads, Products, Posts, Locations, Pages, Settings
+- ☑ Auth + admin layout (V1·7): Auth.js credentials, bcrypt, JWT 8 h, login rate limit (8 / 15 min / IP), generic error. `requireAdmin()` (`src/server/admin.ts`) is the first line of every admin page, route handler and Server Action; `src/proxy.ts` only redirects cookie-less visitors.
+- ☑ Admin (V1·7): Overview, Leads (filters, drawer, status, note, CSV), Products (+ options editor, multi-image upload), Posts, Pages, Locations, Settings. Acceptance 1–5 of docs/07 run by hand 2026-12-15 on a dev server: 1 login ✔; 2 contact form → lead listed at once ✔ (email NOT verified, no Resend key locally; lead shows "Email failed"); 3 W5 price edit → public page shows it ✔; 4 unpublish post → 404, republish → 200 ✔; 5 logged-out `/admin/**` and actions rejected (also with a forged cookie) ✔.
+- ☐ Admin not built (not in the V1·7 brief): `/admin/home` (hero, banners, rebate, About, video, FAQ). Home content is still editable only in the `home` Setting.
 
 ## Day 3 · Thursday
-- ☐ Seed production data from crawl
+- ◐ Seed production data from crawl — seed script complete and idempotent (99 products, 59 posts, 110 locations, 40 pages, admin user, settings; local DB verified). NOT run against production: no Neon database yet.
 - ☐ Visual QA vs live site at 390/768/1440
-- ☐ Metadata, sitemap.xml, robots.txt, JSON-LD (Product, LocalBusiness, Article)
-- ☐ 301 redirect map checked against 02-site-map.md
-- ☐ Lighthouse pass on home + product
-- ☐ Security checklist (09)
-- ☐ Deploy to Vercel, env vars, SPF/DKIM
+- ☑ Metadata, sitemap.xml, robots.txt, JSON-LD (Product, LocalBusiness, Article) — V1·8; BreadcrumbList not built
+- ☑ 301 redirect map — `src/lib/redirects.ts`: /shop/, /shop-golf-carts/, /my-account/ (verified 308 on a production build; Next sends 308 for permanent redirects). Every other path in 02 keeps its URL.
+- ◐ Lighthouse pass on home + product — see V1·8 log below; mobile performance target NOT met
+- ☑ Security checklist (09) — 12 of 13 ticked; session cookie `Secure` flag left for the preview URL (reason in docs/09)
+- ☐ Deploy to Vercel, env vars, SPF/DKIM — BLOCKED, see V1·8 log below
 - ☐ Handover notes, admin credentials via secure channel
 
 ## Parity log (a page is done only when it has a ✔ line)
@@ -88,6 +89,18 @@ Format: `/path/ — parity ✔ 390/768/1440 — date`.
 | Email lands in spam | Verify domain early on Wednesday |
 | Scope creep into checkout | V1 stubs only |
 
+## V1·7 admin redesign (2026-12-16)
+- Client asked for a full SaaS dashboard UI (reference screenshot), which supersedes "no charts" in docs/07. Charts are dependency-free server-rendered SVG (`src/components/admin/charts.tsx`); theme tokens are scoped to `.admin` in `globals.css`, so the public site is unaffected.
+- Checked at 390 px (no horizontal overflow) and ~1570 px; 768 px not checked. Known: `next dev` shows a `crypto.getRandomValues()` prerender warning on admin routes (present before the redesign; production build passes).
+
+## V1·7 decisions (2026-12-15)
+- Public prices: the numeric Product columns (msrp, factoryPrice, cashPrice, monthly, couponValue, couponPrice) now override the number parsed from `priceBlock` when set (`src/lib/catalog.ts`). Verified equal for all 16 carts before the change. The "SAVE $…" labels still come from `priceBlock`.
+- Seed no longer overwrites existing rows (dashboard edits survive); `SEED_RESET=1` restores the old behaviour. Seed now also loads pages (40), posts (59), city locations (110) and the admin user from `ADMIN_EMAIL` + `ADMIN_PASSWORD_HASH`.
+- Post/page bodies are edited as HTML (sanitized on save with the same allow-list as render), not markdown: the crawled bodies are HTML.
+- Slugs (product, post, location) are fixed after creation to keep URLs stable. Hard delete (product, post, location) asks in a dialog; pages cannot be deleted.
+- Settings: announcement has an on/off flag (`enabled`); phones, hours, legal text and social links are stored in Setting `site` but the public footer does not read them yet. `site.notifyEmail` is used for lead emails before `MAIL_TO`.
+- Off Vercel, Auth.js needs `AUTH_TRUST_HOST=true`. In `.env` the bcrypt hash must be single-quoted (it contains `$`).
+
 ## Decisions log
 - 2026-12-15: Single Next.js app, Postgres + Prisma, Auth.js, Resend, Vercel.
 - 2026-12-15: V1 has no payments; cart and checkout route to a quote form.
@@ -118,3 +131,26 @@ Format: `/path/ — parity ✔ 390/768/1440 — date`.
 - Not yet existing: `src/lib/redirects.ts`. Live measurements: container is 1280px (not 1200), FAQ column 1140px with #e8e8e8 rows, correct `docs/05` when next edited.
 - Nothing is committed.
 - 2026-12-15: Quote form lives inline on /cart/ and /checkout/ (no extra route). Finance form collects no SSN, income or card data; a full application is V2/handled by the lender.
+
+
+## V1·8 log (release engineer, 2026-12-15/16)
+Done (fixes only):
+- `src/lib/redirects.ts` + `redirects()` and `headers()` in `next.config.ts` (CSP, nosniff, Referrer-Policy, Permissions-Policy, X-Frame-Options, HSTS; `upgrade-insecure-requests` only on Vercel so a local `next start` over http still works). `src/app/sitemap.ts` (354 URLs from the same loaders as the pages), `src/app/robots.ts` (blocks /admin/, /api/, /cart/, /checkout/), `/api/health/` (DB check, 200/503).
+- Root metadata still said "Create Next App" and had no `metadataBase`: fixed.
+- `submitConfiguration` (product page ADD TO CART / coupon dialog) had no honeypot and no rate limit: added both.
+- `npm audit`: 7 high → 0 via `overrides` (effect, zod) in package.json.
+- Build failure from the admin shell (`usePathname` in Sidebar/MobileNav outside Suspense, introduced by the V1·7 session working in parallel): wrapped both in `<Suspense>` in `src/app/admin/(panel)/layout.tsx`.
+- Home: each card element is built once and reused by every tab (page HTML 220 → 200 KB).
+Verified on a production build (`next start`): headers, redirects, robots, sitemap, health, `/admin/**` redirects to login without a cookie, contact form → Submission row (test row deleted).
+
+Lighthouse (mobile, local production build, machine under load, runs vary a lot):
+- Home: performance 76 / 82 / 85, LCP 1.6–3.1 s, TBT 470–690 ms, CLS 0; accessibility 87; best-practices 100; SEO 100.
+- /product/w5/: performance 74–88, LCP 2.0 s, TBT 470–1350 ms, CLS 0; accessibility 93; SEO 100.
+- NOT met: performance ≥ 90 on mobile and home JS < 150 KB gzipped (home loads ~218 KB gzipped script, about half is React + Next runtime; no single oversized library found, Leaflet is a separate lazy chunk). Further work means splitting client components or dropping Radix from the header, which is refactoring, not a fix, so it is left open for a decision.
+- Accessibility below 100 is colour contrast and heading order on pixel-matched live styles; changing them would break parity, so left as is (client decision).
+
+Blockers for the deploy (need the client or the user, not code):
+1. `public/media/` (~700 MB) is gitignored; a Vercel build from git has no images. Decide object storage (Blob/R2/S3), upload, add the `MEDIA_BASE_URL` prefix (planned in the 2026-12-15 media decision) and make the seed verify `/media/...` paths. This is the one real ship blocker.
+2. No Vercel project, git remote, Neon database or Resend account in this environment (questions 1–2: domain/DNS owner, email samples). So steps 1, 3, 4, 5, 6, 7 of docs/09 Deployment were not run and the form → dashboard → email test on a preview URL is NOT done. Locally the form → dashboard half works; email is untested because `RESEND_API_KEY` is not set (lead shows emailSent=false).
+3. Env vars for Vercel: DATABASE_URL, AUTH_SECRET (new), ADMIN_EMAIL, ADMIN_PASSWORD_HASH (single-quoted only in .env files, not in the Vercel UI), RESEND_API_KEY, MAIL_FROM, MAIL_TO, BLOB_READ_WRITE_TOKEN, NEXT_PUBLIC_SITE_URL (sitemap/canonical use it; locally it is localhost).
+4. Seed in production: `npx prisma migrate deploy && npx prisma db seed` (the package.json `seed` script is `node --no-warnings prisma/seed.ts`; add `prisma.seed` config or run `npm run seed` against the Neon URL).

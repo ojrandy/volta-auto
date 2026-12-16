@@ -1,10 +1,12 @@
 /**
- * Seeds categories, products and the `home` / `announcement` settings from data/*.json.
- * Idempotent (upsert by slug / key). Run: `npm run seed` (Node strips the types, no extra tooling).
- * Locations, posts and pages are seeded in V1·5 / V1·8.
+ * Seeds the admin user, categories, products, content pages, posts, locations and the `home` / `announcement`
+ * settings from data/*.json. Safe to run again: rows that already exist are left alone, so dashboard edits survive.
+ * Set SEED_RESET=1 to overwrite products, pages, posts and locations with the crawl again.
+ * Run: `npm run seed` (Node strips the types, no extra tooling).
  */
 import { readFileSync } from "node:fs";
 import { PrismaPg } from "@prisma/adapter-pg";
+import { SHOP_CATEGORIES } from "../src/lib/shop-categories.ts";
 import { PrismaClient } from "../src/generated/prisma/client.ts";
 import type { Prisma } from "../src/generated/prisma/client.ts";
 
@@ -14,6 +16,7 @@ try {
   // DATABASE_URL may come from the shell
 }
 if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
+const reset = process.env.SEED_RESET === "1";
 const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
 
 type Json = Prisma.InputJsonValue;
@@ -41,6 +44,8 @@ type RawProduct = {
 type RawHome = { cards: { slug: string; lines?: string[] }[]; banners: { slug: string; tagline: string }[] };
 
 const read = <T>(f: string): T => JSON.parse(readFileSync(`data/${f}`, "utf8"));
+/** Existing rows are only rewritten on SEED_RESET=1. */
+const keep = <T>(data: T): T | Record<string, never> => (reset ? data : {});
 const products = read<RawProduct[]>("products.json");
 const home = read<RawHome>("home.json");
 
@@ -179,7 +184,7 @@ async function main() {
       reviewCount: p.reviewCount ?? null,
       published: true,
     };
-    await db.product.upsert({ where: { slug: p.slug }, update: data, create: { slug: p.slug, ...data } });
+    await db.product.upsert({ where: { slug: p.slug }, update: keep(data), create: { slug: p.slug, ...data } });
     if (kind === "cart") carts++;
     else if (kind === "inventory") inventory++;
     else accessories++;
@@ -187,15 +192,87 @@ async function main() {
   report.push(`products: ${carts} carts, ${inventory} inventory units, ${accessories} accessories`);
   report.push(priceGaps.length ? `price fields missing after parsing the displayed block:\n  ${priceGaps.join("\n  ")}` : "price fields: all carts parsed");
 
+  // ── multi-category shop (data/shop-products.json, built by scripts/import-shop.mjs)
+  type RawShop = { slug: string; name: string; category: string; brand: string; price: number | null; was: number | null; summary: string; body: string; featured: boolean; date: string; images: { url: string; alt: string }[] };
+  const shopId = new Map<string, string>();
+  for (const [sort, c] of SHOP_CATEGORIES.entries()) {
+    const slug = c.slug;
+    const row = await db.category.upsert({ where: { slug }, update: { name: c.name, kind: "SHOP", sort: 100 + sort }, create: { slug, name: c.name, kind: "SHOP", sort: 100 + sort } });
+    shopId.set(slug, row.id);
+  }
+  const shopRows = read<RawShop[]>("shop-products.json").map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    brand: p.brand,
+    categoryId: shopId.get(p.category)!,
+    factoryPrice: p.price,
+    msrp: p.was,
+    description: p.body,
+    specs: { shop: { summary: p.summary, featured: p.featured, date: p.date }, categories: [p.category] },
+    images: p.images,
+    published: true,
+  }));
+  if (reset) for (const data of shopRows) await db.product.upsert({ where: { slug: data.slug }, update: data, create: data });
+  else await db.product.createMany({ data: shopRows, skipDuplicates: true });
+  report.push(`shop products: ${shopRows.length}`);
+
   // ── home links that point at a product we do not have
   const have = new Set(products.map((p) => p.slug));
   const dangling = [...card.keys()].filter((s) => !have.has(s));
   if (dangling.length) report.push(`home cards without a product record: ${dangling.join(", ")}`);
 
+  // ── content pages (home, the 404 template and /locations/ are not editable pages)
+  type RawPage = { slug: string; title: string; seoTitle?: string; seoDescription?: string; body: string };
+  const pages = read<RawPage[]>("pages.json").filter((p) => !["home", "all-404-pages", "locations"].includes(p.slug));
+  for (const p of pages) {
+    const data = { title: p.title, body: p.body, seoTitle: p.seoTitle || null, seoDesc: p.seoDescription || null };
+    await db.page.upsert({ where: { slug: p.slug }, update: keep(data), create: { slug: p.slug, ...data } });
+  }
+  report.push(`pages: ${pages.length}`);
+
+  // ── posts
+  type RawPost = { slug: string; title: string; excerpt?: string; body: string; cover?: string | null; category?: string | null; date: string };
+  const posts = read<RawPost[]>("posts.json");
+  for (const p of posts) {
+    const data = { title: p.title, excerpt: p.excerpt || null, body: p.body, cover: p.cover ?? null, category: p.category ?? null, publishedAt: new Date(/Z|[+-]\d\d:\d\d$/.test(p.date) ? p.date : `${p.date}Z`) };
+    await db.post.upsert({ where: { slug: p.slug }, update: keep(data), create: { slug: p.slug, ...data } });
+  }
+  report.push(`posts: ${posts.length}`);
+
+  // ── locations (city stores only; state pages are generated from them)
+  type RawLocation = { kind: string; slug: string; name?: string; state?: string; city?: string; address?: string; zip?: string; phone?: string; hours?: Json; lat?: number | string | null; lng?: number | string | null };
+  const stores = read<RawLocation[]>("locations.json").filter((l) => l.kind === "city");
+  for (const l of stores) {
+    const data = {
+      name: l.name ?? l.city ?? l.slug,
+      state: l.state ?? "",
+      city: l.city ?? "",
+      address: l.address ?? "",
+      zip: l.zip || null,
+      phone: l.phone || null,
+      hours: l.hours,
+      lat: l.lat != null ? Number(l.lat) : null,
+      lng: l.lng != null ? Number(l.lng) : null,
+      active: true,
+    };
+    await db.location.upsert({ where: { slug: l.slug }, update: keep(data), create: { slug: l.slug, ...data } });
+  }
+  report.push(`locations: ${stores.length}`);
+
+  // ── admin user: the env hash is the source of truth, so changing ADMIN_PASSWORD_HASH and re-seeding rotates the password
+  const { ADMIN_EMAIL, ADMIN_PASSWORD_HASH } = process.env;
+  if (ADMIN_EMAIL && ADMIN_PASSWORD_HASH) {
+    const email = ADMIN_EMAIL.trim().toLowerCase();
+    await db.adminUser.upsert({ where: { email }, update: { passwordHash: ADMIN_PASSWORD_HASH }, create: { email, passwordHash: ADMIN_PASSWORD_HASH } });
+    report.push("admin user: ready");
+  } else {
+    report.push("admin user: SKIPPED, set ADMIN_EMAIL and ADMIN_PASSWORD_HASH");
+  }
+
   // ── settings
-  await db.setting.upsert({ where: { key: "home" }, update: { value: home as unknown as Json }, create: { key: "home", value: home as unknown as Json } });
+  await db.setting.upsert({ where: { key: "home" }, update: keep({ value: home as unknown as Json }), create: { key: "home", value: home as unknown as Json } });
   const announcement = { title: "December Clearance Event", offer: "Up to $1300 Off!", buttonLabel: "Get Coupon Now", href: "/coupon/" };
-  await db.setting.upsert({ where: { key: "announcement" }, update: { value: announcement }, create: { key: "announcement", value: announcement } });
+  await db.setting.upsert({ where: { key: "announcement" }, update: keep({ value: announcement }), create: { key: "announcement", value: announcement } });
   report.push("settings: home, announcement");
 
   console.log(report.join("\n"));

@@ -186,3 +186,108 @@
     @apply font-sans;
   }
 }
+/* Rendered HTML from the crawl / editor (posts, content pages, state pages). Tailwind preflight strips these. */
+.rich { font-size: 16px; line-height: 24px; }
+.rich > * + * { margin-top: 1em; }
+.rich h1, .rich h2, .rich h3, .rich h4 { font-weight: 700; line-height: 1.2; }
+.rich h1 { font-size: 40px; }
+.rich h2 { font-size: 32px; margin-top: 1.5em; }
+.rich h3 { font-size: 24px; margin-top: 1.25em; }
+.rich h4 { font-size: 20px; margin-top: 1.25em; }
+.rich a { color: var(--color-brand-blue); text-decoration: underline; }
+.rich ul { list-style: disc; padding-left: 1.5em; }
+.rich ol { list-style: decimal; padding-left: 1.5em; }
+.rich img { max-width: 100%; height: auto; }
+.rich figcaption { color: var(--color-card-muted); font-size: 14px; }
+.rich table { width: 100%; border-collapse: collapse; }
+.rich td, .rich th { border: 1px solid var(--color-option-border); padding: 8px; text-align: left; }
+
+/* Leaflet store marker (live site: solid black dots) */
+.store-dot { background: var(--color-ink); border: 2px solid var(--color-paper); border-radius: 9999px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
+
+/* ───────── Motion: hero slider and scroll parallax ───────── */
+.hero-slide { opacity: 0; visibility: hidden; transition: opacity 0.9s ease, visibility 0s 0.9s; }
+.hero-slide[data-active="true"] { opacity: 1; visibility: visible; transition: opacity 0.9s ease; }
+.hero-zoom { transform: scale(1.12); transition: transform 8s cubic-bezier(0.2, 0.6, 0.2, 1); }
+.hero-slide[data-active="true"] .hero-zoom { transform: scale(1); }
+.hero-copy > * { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.hero-slide[data-active="true"] .hero-copy > * { opacity: 1; transform: none; }
+.hero-slide[data-active="true"] .hero-copy > :nth-child(2) { transition-delay: 0.12s; }
+.hero-slide[data-active="true"] .hero-copy > :nth-child(3) { transition-delay: 0.24s; }
+.hero-slide[data-active="true"] .hero-copy > :nth-child(4) { transition-delay: 0.36s; }
+.hero-progress { animation: hero-progress linear forwards; transform-origin: left; }
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Scroll-driven, so it runs on the compositor with no JavaScript. Browsers without it show a still image.
+   Parents must use overflow: clip (not hidden), or they become the scroll container. */
+@keyframes parallax-hero { to { transform: translate3d(0, 22%, 0); } }
+@keyframes parallax-band { from { transform: translate3d(0, -9%, 0); } to { transform: translate3d(0, 9%, 0); } }
+@keyframes reveal { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .parallax-hero { animation: parallax-hero linear both; animation-timeline: scroll(root); animation-range: 0 900px; }
+    /* the layer is taller than its box so the movement never shows an edge */
+    .parallax-band { top: -12%; bottom: -12%; animation: parallax-band linear both; animation-timeline: view(); }
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide, .hero-slide *, .hero-copy > * { transition: none !important; }
+  .hero-zoom { transform: none; }
+}
+
+/* ───────── Admin dashboard theme (scoped: only inside <div class="admin">) ───────── */
+@theme inline {
+  --color-admin-nav: var(--admin-nav);
+  --color-admin-nav-hover: var(--admin-nav-hover);
+  --color-admin-nav-ink: var(--admin-nav-ink);
+  --color-admin-nav-muted: var(--admin-nav-muted);
+  --color-admin-canvas: var(--admin-canvas);
+  --color-success: var(--admin-success);
+  --color-warning: var(--admin-warning);
+  --color-info: var(--admin-info);
+  --color-chart-1: var(--admin-chart-1);
+  --color-chart-2: var(--admin-chart-2);
+  --color-chart-3: var(--admin-chart-3);
+  --color-chart-4: var(--admin-chart-4);
+}
+
+/* body:has(.admin) too: dialogs and drawers are portalled to <body>, outside the .admin wrapper. */
+.admin,
+body:has(.admin) {
+  --admin-canvas: oklch(0.972 0.006 255);
+  --admin-nav: oklch(0.21 0.045 262);
+  --admin-nav-hover: oklch(0.27 0.05 262);
+  --admin-nav-ink: oklch(0.97 0.01 255);
+  --admin-nav-muted: oklch(0.72 0.03 258);
+  --admin-success: oklch(0.6 0.14 160);
+  --admin-warning: oklch(0.72 0.15 75);
+  --admin-info: oklch(0.58 0.17 255);
+  --admin-chart-1: oklch(0.58 0.19 260);
+  --admin-chart-2: oklch(0.7 0.13 200);
+  --admin-chart-3: oklch(0.75 0.15 75);
+  --admin-chart-4: oklch(0.68 0.02 255);
+
+  --background: var(--admin-canvas);
+  --foreground: oklch(0.22 0.03 262);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.03 262);
+  --primary: oklch(0.52 0.2 262);
+  --primary-foreground: oklch(0.99 0 0);
+  --secondary: oklch(0.955 0.01 255);
+  --secondary-foreground: oklch(0.3 0.04 262);
+  --muted: oklch(0.955 0.008 255);
+  --muted-foreground: oklch(0.5 0.025 258);
+  --accent: oklch(0.95 0.015 255);
+  --accent-foreground: oklch(0.3 0.06 262);
+  --destructive: oklch(0.577 0.225 27);
+  --border: oklch(0.91 0.01 255);
+  --input: oklch(0.88 0.012 255);
+  --ring: oklch(0.62 0.17 262);
+  --radius: 0.75rem;
+  font-family: var(--font-open-sans), system-ui, sans-serif;
+}
+@layer base {
+  .admin { background: var(--admin-canvas); color: var(--foreground); }
+}
+.admin ::selection { background: oklch(0.52 0.2 262 / 0.2); }

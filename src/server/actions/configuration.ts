@@ -4,6 +4,7 @@ import { getProduct } from "@/lib/catalog";
 import { optionsTotal, visibleGroups } from "@/lib/catalog-types";
 import { configurationSchema, coordsSchema, zipSchema } from "@/lib/validators";
 import { notify } from "@/server/mail";
+import { limited } from "@/server/rate-limit";
 import { nearestByCoords, nearestByZip, type Store } from "@/server/stores";
 
 export type SubmitResult = { ok: true } | { ok: false; error: string; fields?: Record<string, string> };
@@ -26,6 +27,9 @@ export async function findStoreByCoords(lat: number, lng: number): Promise<Store
 
 /** ADD TO CART / GET MY LOCAL COUPON: validate, recompute the total on the server, DB write first, email second. */
 export async function submitConfiguration(raw: unknown): Promise<SubmitResult> {
+  // Bots fill the hidden field: pretend it worked, store nothing.
+  if (typeof raw === "object" && raw !== null && "website" in raw && raw.website) return { ok: true };
+  if (await limited("configuration")) return { ok: false, error: "Too many requests. Please try again in a few minutes." };
   const parsed = configurationSchema.safeParse(raw);
   if (!parsed.success) {
     const fields: Record<string, string> = {};

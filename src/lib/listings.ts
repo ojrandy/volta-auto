@@ -172,7 +172,10 @@ export function parseColumnsB(html: string): { h1: string; columns: Column[] } {
       const raw = n.type === "text" ? n.data : "";
       for (const line of raw.split("\n").map(norm).filter(Boolean)) {
         if (/^From\b/i.test(line)) cur.from = line.replace(/^From\s*/i, "");
-        else if (HEADINGS.has(line)) (sec = { title: line, rows: [] }), cur.sections.push(sec);
+        else if (HEADINGS.has(line)) {
+          sec = { title: line, rows: [] };
+          cur.sections.push(sec);
+        }
         else if (sec) {
           // "Height – 80 “Width – 53 “Length – 116 “Clearance – 16″" keeps its quote marks; split before each label
           sec.rows.push(...line.split(/(?<=[“”″"])\s*(?=[A-Z][a-z]+ –)/).map(norm));
@@ -209,7 +212,10 @@ export function parseModels(html: string): { h1: string; intro: string; models: 
       if (/^Starting/i.test(t)) mode = "price";
       else if (/^SEATS/i.test(t)) mode = "seats";
       else if (/^MOTOR/i.test(t)) mode = "motor";
-      else (m.name = t), (m.slug = slugOf($(n).find("a").attr("href")));
+      else {
+        m.name = t;
+        m.slug = slugOf($(n).find("a").attr("href"));
+      }
     } else if (n.type === "text") {
       const t = norm(n.data);
       if (!t) continue;
@@ -218,8 +224,14 @@ export function parseModels(html: string): { h1: string; intro: string; models: 
         m.from = nums[0] ? `$${nums[0]}` : null;
         m.to = nums[1] ? `$${nums[1]}` : null;
         mode = "";
-      } else if (mode === "seats") (m.seats = t), (mode = "");
-    } else if (n.type === "tag" && n.name === "ul" && mode === "motor") (m.motor = norm($(n).text())), (mode = "");
+      } else if (mode === "seats") {
+        m.seats = t;
+        mode = "";
+      }
+    } else if (n.type === "tag" && n.name === "ul" && mode === "motor") {
+      m.motor = norm($(n).text());
+      mode = "";
+    }
   }
   return { h1, intro, models: models.filter((x) => x.name) };
 }
@@ -242,8 +254,13 @@ export function parseAccessory(html: string): { h1: string; heroImage: string | 
     const name = nodes[i].type === "tag" ? nodes[i].name : "";
     if (name === "h2") {
       const t = norm($n.text());
-      if (/Shop (Our )?(Other|by) Categor/i.test(t)) (mode = "others"), (otherHeading = t);
-      else if (!mode && !items.length) (mode = "items"), (heading = t);
+      if (/Shop (Our )?(Other|by) Categor/i.test(t)) {
+        mode = "others";
+        otherHeading = t;
+      } else if (!mode && !items.length) {
+        mode = "items";
+        heading = t;
+      }
       else if (mode === "items" && $n.find("a").length) {
         const a = $n.find("a").first();
         const img = $n.prevAll("a").filter((_, x) => $(x).find("img").length > 0).first().find("img").first();

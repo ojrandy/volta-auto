@@ -15,7 +15,16 @@ async function send(to: string[], subject: string, text: string, replyTo?: strin
 
 /** Notification to MAIL_TO; the sender's address becomes Reply-To so staff can answer directly. */
 export async function notify(subject: string, text: string, replyTo?: string): Promise<boolean> {
-  const to = (process.env.MAIL_TO ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+  let configured = "";
+  try {
+    const { db } = await import("@/lib/db");
+    const row = await db.setting.findUnique({ where: { key: "site" } });
+    const v = (row?.value as { notifyEmail?: unknown } | null)?.notifyEmail;
+    if (typeof v === "string") configured = v;
+  } catch {
+    // DB unavailable: MAIL_TO below
+  }
+  const to = (configured || process.env.MAIL_TO || "").split(",").map((s) => s.trim()).filter(Boolean);
   return send(to, subject, text, replyTo);
 }
 

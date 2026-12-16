@@ -1,10 +1,49 @@
 import type { NextConfig } from "next";
+import { REDIRECTS } from "./src/lib/redirects";
+
+const isDev = process.env.NODE_ENV !== "production";
+
+/**
+ * CSP. Next inlines small hydration scripts, so script-src needs 'unsafe-inline' (a nonce would make every page dynamic,
+ * which cacheComponents prerendering rules out). 'unsafe-eval' is dev only (React refresh).
+ * YouTube is the only third-party embed; OSM tiles feed the Leaflet map; Vercel Blob serves uploaded images.
+ */
+const csp = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://*.public.blob.vercel-storage.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com",
+  "font-src 'self' data:",
+  "connect-src 'self'" + (isDev ? " ws:" : ""),
+  "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
+  "media-src 'self' https://*.public.blob.vercel-storage.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(process.env.VERCEL ? ["upgrade-insecure-requests"] : []),
+].join("; ");
+
+const securityHeaders = [
+  { key: "Content-Security-Policy", value: csp },
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self), payment=(), usb=()" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+];
 
 const nextConfig: NextConfig = {
-  /* config options here */
   trailingSlash: true,
+  images: { remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }] },
   cacheComponents: true,
   partialPrefetching: true,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  async redirects() {
+    return REDIRECTS.map((r) => ({ source: r.from, destination: r.to, permanent: true }));
+  },
   turbopack: {
     rules: {
       "*.css": {

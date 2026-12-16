@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
 import { Banner } from "@/components/home/banner";
+import { HeroSlider } from "@/components/home/hero-slider";
+import { CategoryGrid } from "@/components/shop/category-grid";
 import { FaqAccordion } from "@/components/home/faq-accordion";
 import { Pill } from "@/components/home/pill";
 import { ProductCard } from "@/components/home/product-card";
@@ -18,6 +21,27 @@ const heroLine = "font-black uppercase text-paper";
 // Side padding measured on the live site: 20 (390), 38 (768), container (1280) at lg.
 const wrap = "mx-auto max-w-[1280px] px-5 md:px-[38px] lg:px-0";
 
+const SLIDES = [
+  {
+    eyebrow: "Electric & dirt bikes",
+    title: "Ride beyond the pavement",
+    text: "Sur-Ron, Talaria and E-Ride electric bikes, plus motocross bikes for every level.",
+    image: "/images/shop/slide-electric.jpg",
+    focus: "object-[60%_center]",
+    href: "/shop/electric-bikes/",
+    cta: "Shop bikes",
+  },
+  {
+    eyebrow: "Cars · Parts · Powersports",
+    title: "Everything that moves",
+    text: "Car parts, Banshees, ATVs, go-karts and golf carts, all in one place.",
+    image: "/images/shop/slide-cars.jpg",
+    focus: "object-[65%_center]",
+    href: "/shop/",
+    cta: "Shop all",
+  },
+];
+
 const BANNER_FILES: Record<string, string> = {
   halo: "whisper-halo",
   w3: "w3-banner-1",
@@ -30,25 +54,66 @@ const BANNER_FILES: Record<string, string> = {
 export default async function Home() {
   const [home, tabs] = await Promise.all([getHome(), getTabs()]);
   const videoId = new URL(home.video.youtube[0]).searchParams.get("v") ?? "";
+  // One element per card, reused by every tab that lists it: React serializes a repeated element once, which keeps the page payload small.
+  const cards = new Map<string, React.ReactNode>();
+  const cardFor = (c: (typeof tabs)[number]["cards"][number]) => {
+    const k = `${c.slug}|${c.name}`;
+    if (!cards.has(k)) cards.set(k, <ProductCard {...c} />);
+    return cards.get(k);
+  };
   const cta = home.hero.cta.href.endsWith("/") ? home.hero.cta.href : `${home.hero.cta.href}/`;
 
   return (
     <>
-      {/* 1 · Hero */}
-      <section aria-label="Offer" className="relative flex h-[500px] items-center md:h-[600px] lg:h-[819px]">
-        <Image src={home.hero.image} alt="" fill priority sizes="100vw" className="object-cover" />
-        <div className="relative ml-10 w-[218px] md:ml-0 md:w-full md:max-w-[653px] md:p-10 md:pt-16 lg:ml-10 lg:pt-10 lg:pb-[62px]">
-          <p className={`${heroLine} text-[32px] leading-[45px] md:mb-[35px] md:text-hero-1`}>60 Months 0% APR</p>
-          <p className={`${heroLine} text-hero-2`}>For a limited time</p>
-          <p className={`${heroLine} max-w-[262px] text-hero-2`}>90+ Stores Nationwide</p>
-          <Pill href={cta} variant="outline" className="mt-[60px] min-h-[62px] w-[200px]">
-            {home.hero.cta.text}
-          </Pill>
+      {/* 1 · Hero slider: the original offer first, then the two multi-category slides */}
+      <HeroSlider labels={["0% APR golf cart offer", ...SLIDES.map((x) => x.title)]}>
+        <div className="relative flex h-full items-center">
+          <div className="parallax-hero absolute inset-0">
+            <div className="hero-zoom relative h-full w-full">
+              <Image src={home.hero.image} alt="" fill priority sizes="100vw" className="object-cover" />
+            </div>
+          </div>
+          <div className="hero-copy relative ml-10 w-[218px] md:ml-0 md:w-full md:max-w-[653px] md:p-10 md:pt-16 lg:ml-10 lg:pt-10 lg:pb-[62px]">
+            <p className={`${heroLine} text-[32px] leading-[45px] md:mb-[35px] md:text-hero-1`}>60 Months 0% APR</p>
+            <p className={`${heroLine} text-hero-2`}>For a limited time</p>
+            <p className={`${heroLine} max-w-[262px] text-hero-2`}>90+ Stores Nationwide</p>
+            <div className="mt-[60px]">
+              <Pill href={cta} variant="outline" className="min-h-[62px] w-[200px]">
+                {home.hero.cta.text}
+              </Pill>
+            </div>
+          </div>
         </div>
+        {SLIDES.map((x) => (
+          <div key={x.title} className="relative flex h-full items-center">
+            <div className="parallax-hero absolute inset-0">
+              <div className="hero-zoom relative h-full w-full">
+                <Image src={x.image} alt="" fill sizes="100vw" className={`object-cover ${x.focus}`} />
+              </div>
+            </div>
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/40 to-transparent" />
+            <div className="hero-copy relative mx-auto w-full max-w-[1280px] px-10 text-paper">
+              <p className="text-sm font-bold tracking-[0.2em] uppercase md:text-base">{x.eyebrow}</p>
+              <p className="mt-3 max-w-[640px] text-[36px] leading-[1.1] font-black uppercase md:text-[56px] lg:text-[68px]">{x.title}</p>
+              <p className="mt-4 max-w-[500px] text-base leading-6 md:text-xl md:leading-8">{x.text}</p>
+              <div className="mt-8">
+                <Pill href={x.href} large variant="outline" className="min-h-[62px] w-[230px]">
+                  {x.cta}
+                </Pill>
+              </div>
+            </div>
+          </div>
+        ))}
+      </HeroSlider>
+
+      {/* Shop by category */}
+      <section aria-labelledby="categories-heading" className={`${wrap} pt-14`}>
+        <h2 id="categories-heading" className="mb-8 text-center text-[32px] leading-[1.2] font-bold md:text-[48px]">Shop Everything</h2>
+        <CategoryGrid />
       </section>
 
       {/* 2 · Lineup */}
-      <section aria-labelledby="lineup-heading" className="pt-8">
+      <section aria-labelledby="lineup-heading" className="pt-14">
         <h1
           id="lineup-heading"
           className={`${wrap} text-center text-[38px] leading-[57px] font-bold md:text-[48px] md:leading-[72px] lg:text-h2 lg:leading-[90px]`}
@@ -71,7 +136,7 @@ export default async function Home() {
             content: (
               <ul className="relative mx-auto grid max-w-[256px] grid-cols-1 md:max-w-[1100px] gap-y-[22px] md:w-[min(80vw,1100px)] md:gap-y-[35px] lg:gap-y-[41px] md:grid-cols-4 lg:-left-[7px]">
                 {t.cards.map((c, i) => (
-                  <ProductCard key={`${c.slug}-${i}`} {...c} />
+                  <Fragment key={`${c.slug}-${i}`}>{cardFor(c)}</Fragment>
                 ))}
               </ul>
             ),

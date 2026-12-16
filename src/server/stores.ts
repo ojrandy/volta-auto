@@ -41,7 +41,10 @@ export async function nearestByCoords(lat: number, lng: number): Promise<Store |
   let bestD = Infinity;
   for (const s of stores) {
     const d = km({ lat, lng }, { lat: s.lat as number, lng: s.lng as number });
-    if (d < bestD) (best = s), (bestD = d);
+    if (d < bestD) {
+      best = s;
+      bestD = d;
+    }
   }
   return best;
 }
@@ -57,7 +60,10 @@ export async function nearestByZip(zip: string): Promise<Store | null> {
   let bestD = Infinity;
   for (const s of stores) {
     const d = Math.abs(Number(s.zip) - z);
-    if (d < bestD) (best = s), (bestD = d);
+    if (d < bestD) {
+      best = s;
+      bestD = d;
+    }
   }
   return best;
 }

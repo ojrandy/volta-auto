@@ -8,7 +8,7 @@ const input = "h-11 w-full border border-option-border bg-paper px-3 text-base f
 const pill =
   "inline-flex min-h-[48px] items-center justify-center rounded-full border border-paper bg-pill px-8 font-bold text-paper uppercase shadow-[0_4px_10px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue disabled:opacity-60";
 
-export function SubmissionForm({ id, action, fields, submit }: { id: string; action: (prev: FormState, data: FormData) => Promise<FormState>; fields: readonly Field[]; submit: string }) {
+export function SubmissionForm({ id, action, fields, submit, defaults }: { defaults?: Record<string, string>; id: string; action: (prev: FormState, data: FormData) => Promise<FormState>; fields: readonly Field[]; submit: string }) {
   const [state, formAction, pending] = useActionState(action, idle);
 
   if (state.status === "success") {
@@ -25,7 +25,7 @@ export function SubmissionForm({ id, action, fields, submit }: { id: string; act
       {fields.map((f) => {
         const msg = err?.fields?.[f.name];
         const fid = `${id}-${f.name}`;
-        const common = { id: fid, name: f.name, defaultValue: err?.values?.[f.name] ?? "", required: f.required, autoComplete: f.autoComplete, "aria-invalid": Boolean(msg), "aria-describedby": msg ? `${fid}-err` : undefined };
+        const common = { id: fid, name: f.name, defaultValue: err?.values?.[f.name] ?? defaults?.[f.name] ?? "", required: f.required, autoComplete: f.autoComplete, "aria-invalid": Boolean(msg), "aria-describedby": msg ? `${fid}-err` : undefined };
         return (
           <div key={f.name} className={f.half ? "" : "md:col-span-2"}>
             <label htmlFor={fid} className="mb-1 block text-sm font-bold">

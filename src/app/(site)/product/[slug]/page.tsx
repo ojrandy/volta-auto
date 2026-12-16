@@ -7,11 +7,14 @@ import { Pill } from "@/components/home/pill";
 import { Configurator } from "@/components/product/configurator";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductTabs } from "@/components/product/product-tabs";
+import { ShopProduct } from "@/components/shop/shop-product";
 import { getProduct, getProducts } from "@/lib/catalog";
 import type { CatalogProduct } from "@/lib/catalog-types";
+import { getShopCards, getShopItem } from "@/lib/shop";
 
 export async function generateStaticParams() {
-  return (await getProducts()).map((p) => ({ slug: p.slug }));
+  const [carts, shop] = await Promise.all([getProducts(), getShopCards()]);
+  return [...carts, ...shop].map((p) => ({ slug: p.slug }));
 }
 
 const stripHtml = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
@@ -26,7 +29,12 @@ const videoId = (u: string) => {
 export async function generateMetadata({ params }: PageProps<"/product/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const p = await getProduct(slug);
-  if (!p) return {};
+  if (!p) {
+    const item = await getShopItem(slug);
+    if (!item) return {};
+    const description = item.summary.slice(0, 160) || undefined;
+    return { title: item.name, description, alternates: { canonical: `/product/${item.slug}/` }, openGraph: { title: item.name, description, images: item.image ? [item.image] : undefined } };
+  }
   return {
     title: p.seo.title,
     description: p.seo.description || undefined,
@@ -54,7 +62,11 @@ function jsonLd(p: CatalogProduct) {
 export default async function ProductPage({ params }: PageProps<"/product/[slug]">) {
   const { slug } = await params;
   const [p, all] = await Promise.all([getProduct(slug), getProducts()]);
-  if (!p) notFound();
+  if (!p) {
+    const item = await getShopItem(slug);
+    if (!item) notFound();
+    return <ShopProduct item={item} />;
+  }
 
   const related = p.related.map((s) => all.find((x) => x.slug === s)).filter((x): x is CatalogProduct => Boolean(x));
   const [first, ...moreVideos] = p.videos;
@@ -70,13 +82,6 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_550px] lg:gap-8">
         <div className="min-w-0">
           <ProductGallery images={p.images} name={p.name} />
-          {moreVideos.length > 0 && (
-            <div className="mt-6 grid gap-4">
-              {moreVideos.map((v) => (
-                <VideoLoader key={v} videoId={videoId(v)} title={`${p.name} video`} />
-              ))}
-            </div>
-          )}
           {p.shortHtml && <div className="mt-6 text-base leading-6 [&_a]:underline [&_p]:mb-4" dangerouslySetInnerHTML={{ __html: p.shortHtml }} />}
         </div>
         <Configurator
@@ -95,6 +100,13 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
         <section aria-labelledby="video-h" className="mx-auto mt-16 max-w-[1000px]">
           <h2 id="video-h" className="mb-4 text-center text-[32px] leading-[48px] font-bold">Check Out This Detailed Video</h2>
           <VideoLoader videoId={videoId(first)} title={`${p.name} detailed video`} />
+          {moreVideos.length > 0 && (
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {moreVideos.map((v) => (
+                <VideoLoader key={v} videoId={videoId(v)} title={`${p.name} video`} />
+              ))}
+            </div>
+          )}
         </section>
       )}
 

@@ -1,4 +1,5 @@
-// Header / footer links. Labels and hrefs copied from the live site (docs/02, data/home.json).
+// Header / footer links. Labels and hrefs copied from the live site (docs/02, data/home.json), plus the multi-category shop.
+import { SHOP_CATEGORIES } from "./shop-categories";
 
 export type NavLink = { label: string; href: string };
 export type NavGroup = { heading: string; href?: string; links: NavLink[] };
@@ -10,7 +11,18 @@ export type NavItem = {
   groups?: NavGroup[];
 };
 
+const shopLinks = (group: "vehicles" | "parts") => SHOP_CATEGORIES.filter((c) => c.group === group).map((c) => ({ label: c.name, href: `/shop/${c.slug}/` }));
+
 export const NAV: NavItem[] = [
+  {
+    label: "Shop All",
+    href: "/shop/",
+    shopAll: { label: "All categories", href: "/shop/" },
+    groups: [
+      { heading: "Vehicles:", links: shopLinks("vehicles") },
+      { heading: "Parts:", links: shopLinks("parts") },
+    ],
+  },
   {
     label: "Shop Golf Carts",
     href: "/shop-golf-carts/",
@@ -76,6 +88,7 @@ export const NAV: NavItem[] = [
 
 export const FOOTER_MENU: NavLink[] = [
   { label: "Home", href: "/" },
+  { label: "Shop All Categories", href: "/shop/" },
   { label: "Financing", href: "/financing/" },
   { label: "Locations", href: "/locations/" },
   { label: "Sitemap", href: "/sitemap/" },

@@ -5,12 +5,12 @@ import { submitAppointment, submitContact, submitFinance, submitQuote, submitReg
 const ACTIONS = { contact: submitContact, help: submitContact, quote: submitQuote, finance: submitFinance, appointment: submitAppointment, registration: submitRegistration };
 
 /** Server wrapper: picks the field list and Server Action for a form key. */
-export function SiteForm({ kind }: { kind: FormKey }) {
+export function SiteForm({ kind, defaults }: { kind: FormKey; defaults?: Record<string, string> }) {
   const def = FORMS[kind];
   return (
     <div className="relative mt-8">
       <p className="mb-4 text-sm">&quot;*&quot; indicates required fields</p>
-      <SubmissionForm id={`form-${kind}`} action={ACTIONS[kind]} fields={def.fields} submit={def.submit} />
+      <SubmissionForm id={`form-${kind}`} action={ACTIONS[kind]} fields={def.fields} submit={def.submit} defaults={defaults} />
     </div>
   );
 }

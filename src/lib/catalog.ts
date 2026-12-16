@@ -23,6 +23,8 @@ type Raw = {
   condition: CatalogProduct["condition"];
   priceBlock: string[];
   singlePrice: number | null;
+  /** Price columns edited in the dashboard; a non-null value wins over the number parsed from `priceBlock`. */
+  priceOverride?: Partial<Pick<PriceInfo, "msrp" | "price" | "monthly" | "cash" | "couponValue" | "couponPrice">>;
   images: { url: string; alt: string }[];
   videos: string[];
   rating: number | null;
@@ -182,7 +184,9 @@ export function parseBodyTabs(body: string): BodyTab[] {
 function build(r: Raw): CatalogProduct {
   const kind = r.kind;
   const single = kind === "cart" ? null : r.singlePrice;
-  const base = kind === "cart" ? parsePrice(r.priceBlock) : parseInventoryPrice(r.priceBlock);
+  const parsed = kind === "cart" ? parsePrice(r.priceBlock) : parseInventoryPrice(r.priceBlock);
+  const base = { ...parsed };
+  for (const [k, v] of Object.entries(r.priceOverride ?? {})) if (v != null) (base as Record<string, unknown>)[k] = v;
   return {
     slug: r.slug,
     name: r.name,
@@ -244,6 +248,7 @@ function fromRow(r: any): CatalogProduct {
     condition: kind === "inventory" ? (r.condition === "Pre-Owned" ? "Pre-Owned" : "New") : kind === "cart" ? "New" : null,
     priceBlock: (r.priceBlock as string[]) ?? [],
     singlePrice: r.factoryPrice ?? null,
+    priceOverride: { msrp: r.msrp, price: r.factoryPrice, monthly: r.monthly, cash: r.cashPrice, couponValue: r.couponValue, couponPrice: r.couponPrice },
     images: ((r.images as { url: string; alt?: string }[]) ?? []).map((i) => ({ url: i.url, alt: i.alt ?? "" })),
     videos: (r.videos as string[]) ?? [],
     rating: r.rating,
@@ -265,7 +270,7 @@ export async function getProducts(): Promise<CatalogProduct[]> {
   cacheLife("hours");
   try {
     const { db } = await import("@/lib/db");
-    const rows = await db.product.findMany({ where: { published: true }, include: { category: true }, orderBy: { name: "asc" } });
+    const rows = await db.product.findMany({ where: { published: true, category: { kind: { not: "SHOP" } } }, include: { category: true }, orderBy: { name: "asc" } });
     if (rows.length > 0) return rows.map(fromRow);
   } catch {
     // DB not reachable or empty: use the crawled catalog.

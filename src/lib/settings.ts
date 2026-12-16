@@ -6,6 +6,8 @@ export type Announcement = {
   offer: string;
   buttonLabel: string;
   href: string;
+  /** Dashboard on/off switch; absent (seeded row) means on. */
+  enabled?: boolean;
 };
 
 export const DEFAULT_ANNOUNCEMENT: Announcement = {

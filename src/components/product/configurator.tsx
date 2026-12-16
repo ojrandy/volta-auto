@@ -47,8 +47,10 @@ export function Configurator({ slug, name, isCart, price, options, rating, revie
     });
 
   const applyStore = (r: StoreResult) => {
-    if (r.ok) (setStore(r.store), setZipError(""));
-    else setZipError(r.error);
+    if (r.ok) {
+      setStore(r.store);
+      setZipError("");
+    } else setZipError(r.error);
   };
   const findZip = () => startLocate(async () => applyStore(await findStoreByZip(zip)));
   const useLocation = () => {
@@ -363,9 +365,13 @@ function ConfirmDialog({ intent, slug, name, qty, sel, salesperson, zip, total, 
                 name: String(f.get("name") ?? ""),
                 email: String(f.get("email") ?? ""),
                 phone: String(f.get("phone") ?? "") || undefined,
+                website: String(f.get("website") ?? ""),
               });
               if (r.ok) setDone(true);
-              else (setError(r.error), setFields(r.fields ?? {}));
+              else {
+                setError(r.error);
+                setFields(r.fields ?? {});
+              }
             });
           }}
         >
@@ -383,6 +389,13 @@ function ConfirmDialog({ intent, slug, name, qty, sel, salesperson, zip, total, 
               {fields[k] && <span role="alert" className="text-xs text-destructive">{fields[k]}</span>}
             </label>
           ))}
+          {/* Honeypot: hidden from people and assistive tech, bots fill it. */}
+          <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+            <label>
+              Website
+              <input name="website" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+            </label>
+          </div>
           {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
           <button type="submit" disabled={pending} className={`${pillBase} min-h-[48px] disabled:opacity-60`}>
             {pending ? "Sending…" : coupon ? "Get my coupon" : "Add to cart"}
