@@ -185,6 +185,12 @@ const out = products.map(({ sources, ...p }) => ({
   ...p,
   images: sources.map((_, i) => results.get(`${p.slug}|${i}`)).filter(Boolean).map((url, n) => ({ url, alt: n ? `${p.name}, photo ${n + 1}` : p.name })),
 }));
+// Listings whose other photos show another business's name and phone number: keep only these, in this order.
+const picks = JSON.parse(readFileSync("data/shop-photo-picks.json", "utf8"));
+for (const p of out) {
+  if (!picks[p.slug]) continue;
+  p.images = picks[p.slug].flatMap((n) => p.images.find((i) => i.url.endsWith(`/${n}.webp`)) ?? []).map((i, n) => ({ url: i.url, alt: n ? `${p.name}, photo ${n + 1}` : p.name }));
+}
 writeFileSync("data/shop-products.json", JSON.stringify(out));
 
 const counts = {};

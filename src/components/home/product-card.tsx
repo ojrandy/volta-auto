@@ -12,14 +12,14 @@ type Props = {
 
 export function ProductCard({ name, href, lines, image, alt, cta }: Props) {
   return (
-    <li className="flex flex-col items-center text-center">
+    <li data-reveal="" className="group flex flex-col items-center text-center">
       <Image
         src={image}
         alt={alt || `Whisper ${name} golf cart`}
         width={260}
         height={195}
         sizes="(min-width: 1024px) 260px, (min-width: 640px) 33vw, 50vw"
-        className="h-[170px] w-full max-w-[260px] object-contain"
+        className="h-[170px] w-full max-w-[260px] object-contain transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none"
       />
       <h3 className="mt-[15px] mb-[3px] text-2xl leading-[33px] font-semibold">{name}</h3>
       <p className="text-body leading-6 font-bold text-card-muted">{lines[0]}</p>

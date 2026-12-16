@@ -66,7 +66,7 @@ export function MobileDrawer({ nav }: { nav: NavItem[] }) {
       <SheetContent
         side="right"
         showCloseButton={false}
-        className="w-[280px] gap-0 border-0 bg-ink p-6 text-paper ring-0 sm:max-w-[280px]"
+        className="w-[280px] gap-0 overflow-y-auto border-0 bg-ink p-6 text-paper ring-0 sm:max-w-[280px]"
       >
         <SheetClose
           aria-label="Close menu"

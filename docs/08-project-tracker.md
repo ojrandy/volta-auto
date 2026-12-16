@@ -154,3 +154,29 @@ Blockers for the deploy (need the client or the user, not code):
 2. No Vercel project, git remote, Neon database or Resend account in this environment (questions 1–2: domain/DNS owner, email samples). So steps 1, 3, 4, 5, 6, 7 of docs/09 Deployment were not run and the form → dashboard → email test on a preview URL is NOT done. Locally the form → dashboard half works; email is untested because `RESEND_API_KEY` is not set (lead shows emailSent=false).
 3. Env vars for Vercel: DATABASE_URL, AUTH_SECRET (new), ADMIN_EMAIL, ADMIN_PASSWORD_HASH (single-quoted only in .env files, not in the Vercel UI), RESEND_API_KEY, MAIL_FROM, MAIL_TO, BLOB_READ_WRITE_TOKEN, NEXT_PUBLIC_SITE_URL (sitemap/canonical use it; locally it is localhost).
 4. Seed in production: `npx prisma migrate deploy && npx prisma db seed` (the package.json `seed` script is `node --no-warnings prisma/seed.ts`; add `prisma.seed` config or run `npm run seed` against the Neon URL).
+
+## Multi-category shop (2026-12-16)
+
+Client decisions: the site sells everything (golf carts, e-bikes, Banshees, ATVs, dirt bikes, cars, parts); the client has rights to the exported listings and photos; car listings will come later. This overrides the pixel-parity rule (CLAUDE.md #2) for the home page, header and `/shop/`.
+
+Built:
+- ✔ `scripts/import-shop.mjs`: `products/*.csv` → `data/shop-products.json` (693 products) + `public/media/shop/` (4,095 WebP, ~470 MB). Source stores' emails, phones and names stripped from text. Report: `data/shop-import-report.md`.
+- ✔ Category kind `SHOP` (migration `20261216120000_shop_kind`), seeded; editable in `/admin/products`.
+- ✔ `/shop/`, `/shop/<category>/` (search, brand, sort, pages), shop product pages under `/product/<slug>/` with quote form.
+- ✔ Home hero slider (original offer + 2 slides), scroll parallax (CSS only; Firefox shows still images), category grid. Free photos credited in `data/image-credits.json`.
+- ✔ `/shop/` no longer redirects to `/shop-all/`. Header uses the slide-out menu below 1280px. Footer sideways scroll at 1024px fixed.
+
+Open:
+- ☐ Some supplier photos show another business's sign or phone number (e.g. FEMOTORSPORT stand, "Robinson Golf Car Supply"). Needs a photo review.
+- ☐ Car parts copy quotes euro retail prices and the listings look written for Europe: confirm the prices are USD.
+- ☐ Items with no usable price show "Call for price" (see import report).
+- ☐ Cars category has no listings yet (enquiry form shown).
+- ☐ Image storage for deployment (existing blocker) now also covers `public/media/shop/`.
+
+## Home page additions (2026-12-16, requested by the project owner)
+These depart from live-site parity on `/` on purpose.
+- Product bands after the golf cart lineup: e-bikes, dirt bikes, Banshees, ATVs & UTVs, mini bikes & go-karts, parts. Products are picked by slug in `src/app/(site)/page.tsx`.
+- The MotorHead Garage video section on the home page is replaced by a brand band with `public/images/home/brand-lineup.png` (composed from our own cart cut-outs). The new copy ("Built for every ride" ...) needs client approval.
+- Scroll-triggered entrance animations (`src/components/home/scroll-reveal.tsx`); off with "reduce motion".
+- Replaced 2026-12-16: on 10 dirt bike listings, photos showing another business's name and phone number were dropped (`data/shop-photo-picks.json`, also applied to the local DB; run the same on production if it was seeded before). OPEN, client decision: the kept shots come from the same source, so confirm the right to use them, or supply own photos. Several of these listings now have only close-up or top-down views.
+- Checked at 390 / 768 / 1440: no sideways scroll, all animations fire; build and lint pass.

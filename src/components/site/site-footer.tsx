@@ -30,7 +30,7 @@ export function SiteFooter() {
 
       <div className="bg-footer-black text-paper">
         <div className="mx-auto max-w-[1200px] px-4 pt-12 md:px-[38px] lg:px-0">
-          <div className="grid gap-10 md:min-h-[244px] md:grid-cols-[289px_241px_1fr] md:gap-0 lg:grid-cols-[600px_440px_160px]">
+          <div className="grid gap-10 md:min-h-[244px] md:grid-cols-[289px_241px_1fr] md:gap-0 lg:grid-cols-[minmax(0,600fr)_minmax(0,440fr)_160px]">
             <div className="flex flex-col items-center md:items-start md:pl-[15px] lg:pl-[14px]">
               <Link href="/">
                 <Image src="/media/home/footer/2-1.png" alt="GOLFCARTS.COM" width={300} height={37} className="h-auto w-[270px] md:w-[258px] lg:w-[270px]" />
@@ -46,7 +46,7 @@ export function SiteFooter() {
 
             <nav aria-labelledby="footer-main-menu" className="text-center md:text-left">
               <h3 id="footer-main-menu" className="text-[17px] leading-[25.5px] font-bold">Main Menu</h3>
-              <ul className="mt-[14px] grid grid-cols-2 md:w-[200px] md:grid-cols-[100px_100px] lg:w-[400px] lg:grid-cols-[196px_196px]">
+              <ul className="mt-[14px] grid grid-cols-2 md:w-[200px] md:grid-cols-[100px_100px] lg:w-auto lg:grid-cols-2 xl:w-[400px] xl:grid-cols-[196px_196px]">
                 {FOOTER_MENU.map((l) => (
                   <li key={l.href} className="leading-8">
                     <Link href={l.href} className={link}>{l.label}</Link>
@@ -66,7 +66,7 @@ export function SiteFooter() {
                   ))}
                 </ul>
               </nav>
-              <ul className="mt-[55px] flex justify-center gap-[15px] md:mt-[113px] md:justify-end lg:mt-[70px] lg:ml-[-41px] lg:w-[244px]">
+              <ul className="mt-[55px] flex justify-center gap-[15px] md:mt-[113px] md:justify-end lg:mt-[70px] xl:ml-[-41px] xl:w-[244px]">
                 <li>
                   <a href="https://www.facebook.com/golfcartscom/" target="_blank" rel="noopener noreferrer" aria-label="Facebook (opens in a new window)" className="flex size-[35px] items-center justify-center rounded-full border border-paper text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-paper">
                     <FacebookIcon className="h-4 w-[10px]" />
@@ -81,7 +81,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="mt-[18px] border-t border-footer-rule pb-[21px] pt-4 lg:-mx-10 lg:pb-0 md:mt-0 md:grid md:grid-cols-[1fr_240px] md:px-3 lg:grid-cols-[600px_1fr]">
+          <div className="mt-[18px] border-t border-footer-rule pb-[21px] pt-4 lg:pb-0 xl:-mx-10 md:mt-0 md:grid md:grid-cols-[1fr_240px] md:px-3 lg:grid-cols-[minmax(0,600px)_1fr]">
             <div>
               <p className="text-base leading-6 text-footer-muted">
                 © {year} Whisper Carts, LLC, All Rights Reserved | {year}{" "}

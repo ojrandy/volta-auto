@@ -49,7 +49,7 @@ export function HeroSlider({ labels, children }: { labels: string[]; children: R
     <section
       aria-roledescription="carousel"
       aria-label="Featured offers"
-      className="relative h-[560px] touch-pan-y overflow-clip bg-ink md:h-[640px] lg:h-[819px]"
+      className="relative h-[560px] touch-pan-y overflow-clip bg-ink md:h-[640px] lg:h-[clamp(560px,calc(100svh-142px),819px)]"
       onMouseEnter={() => setHeld(true)}
       onMouseLeave={() => setHeld(false)}
       onFocus={(e) => setHeld(e.target.matches(":focus-visible"))}

@@ -13,7 +13,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 bg-paper shadow-header">
       <div className="relative flex h-[63px] items-center px-[15px] lg:h-[88px]">
-        <div className="mr-4 lg:hidden">
+        <div className="mr-4 xl:hidden">
           <MobileDrawer nav={NAV} />
         </div>
 
@@ -28,7 +28,7 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav aria-label="Main" className="hidden flex-1 lg:block">
+        <nav aria-label="Main" className="hidden flex-1 xl:block">
           <ul className="flex items-center justify-center gap-3">
             {NAV.map((item) =>
               item.groups ? (
@@ -47,7 +47,7 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-[10px] lg:ml-0 lg:gap-5">
+        <div className="ml-auto flex items-center gap-[10px] lg:gap-5 xl:ml-0">
           <Link
             href="/locations/"
             className="flex items-center gap-[10px] text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"

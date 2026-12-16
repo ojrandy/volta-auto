@@ -26,7 +26,7 @@ export function SeriesTabs({ tabs }: Props) {
         ))}
       </Tabs.List>
       {tabs.map((t, i) => (
-        <Tabs.Content key={t.label} value={t.label} style={{ order: i * 2 + 1 }} className="py-6 md:mx-auto md:mt-[41px] md:max-w-[1280px] md:px-4 md:py-0">
+        <Tabs.Content key={t.label} value={t.label} style={{ order: i * 2 + 1 }} className="tab-panel py-6 md:mx-auto md:mt-[41px] md:max-w-[1280px] md:px-4 md:py-0">
           {t.content}
         </Tabs.Content>
       ))}

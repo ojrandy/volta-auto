@@ -3,12 +3,12 @@ import Link from "next/link";
 import { money } from "@/lib/catalog-types";
 import type { ShopCardData } from "@/lib/shop";
 
-export function ShopCard({ item }: { item: ShopCardData }) {
+export function ShopCard({ item, reveal }: { item: ShopCardData; reveal?: boolean }) {
   return (
-    <li className="group relative flex flex-col overflow-clip rounded-[14px] border border-faq-rule bg-paper transition-shadow hover:shadow-header focus-within:outline-2 focus-within:outline-brand-blue">
-      <div className="relative aspect-[4/3] bg-outlet-bg">
+    <li data-reveal={reveal ? "" : undefined} className="group relative flex flex-col overflow-clip rounded-[14px] border border-faq-rule bg-paper transition-[box-shadow,translate] duration-300 hover:-translate-y-1 motion-reduce:translate-none hover:shadow-header focus-within:outline-2 focus-within:outline-brand-blue">
+      <div className="relative aspect-square overflow-clip bg-outlet-bg">
         {item.image ? (
-          <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-contain transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
+          <Image src={item.image} alt="" fill sizes="(min-width: 1024px) 25vw, 50vw" className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
         ) : (
           <span className="absolute inset-0 flex items-center justify-center text-sm text-card-muted">Photo coming soon</span>
         )}

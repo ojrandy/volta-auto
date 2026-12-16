@@ -101,7 +101,7 @@ export default async function CategoryPage({ params, searchParams }: PageProps<"
       <PageHero image={c.hero} title={c.name} text={c.blurb} />
       <div className="mx-auto max-w-[1280px] px-5 py-8 md:px-[38px] lg:px-0">
         <nav aria-label="Categories" className="mb-6 overflow-x-auto pb-2">
-          <ul className="flex gap-2">
+          <ul className="flex gap-2 lg:flex-wrap lg:justify-center">
             {[ALL, ...SHOP_CATEGORIES].map((x) => (
               <li key={x.slug} className="flex shrink-0">
                 <Link href={`/shop/${x.slug}/`} aria-current={x.slug === c.slug ? "page" : undefined} className={`${chip} ${x.slug === c.slug ? "border-ink bg-ink text-paper" : "border-option-border hover:bg-outlet-bg"}`}>
