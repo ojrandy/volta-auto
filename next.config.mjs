@@ -1,5 +1,5 @@
-import type { NextConfig } from "next";
-import { REDIRECTS } from "./src/lib/redirects";
+// Plain JS on purpose: the cPanel host cannot compile TypeScript configs. Node strips the types from redirects.ts.
+import { REDIRECTS } from "./src/lib/redirects.ts";
 
 const isDev = process.env.NODE_ENV !== "production";
 
@@ -33,7 +33,8 @@ const securityHeaders = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   compress: true,

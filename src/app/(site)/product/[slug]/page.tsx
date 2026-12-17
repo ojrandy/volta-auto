@@ -13,8 +13,9 @@ import type { CatalogProduct } from "@/lib/catalog-types";
 import { getShopCards, getShopItem } from "@/lib/shop";
 
 export async function generateStaticParams() {
-  const [carts, shop] = await Promise.all([getProducts(), getShopCards()]);
-  return [...carts, ...shop].map((p) => ({ slug: p.slug }));
+  // Only the golf carts are prerendered; the ~800 shop items render on first visit and are then cached (keeps the deploy small).
+  const carts = await getProducts();
+  return carts.map((p) => ({ slug: p.slug }));
 }
 
 const stripHtml = (s: string) => s.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
