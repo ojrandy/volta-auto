@@ -12,7 +12,7 @@ import { mailCustomer } from "@/server/orders";
 
 /** A refusal whose message is safe to show the admin. */
 class Refused extends Error {}
-const explain = (e: unknown) => failed(e instanceof Refused ? e.message : "Could not save the change.");
+const explain = (e: unknown, values?: Record<string, string>) => failed(e instanceof Refused ? e.message : "Could not save the change.", values);
 
 /** Product pages read availability live (see liveAvailability), so only the admin views refresh. */
 function expire(id: string) {
@@ -56,7 +56,7 @@ export async function confirmOrder(_prev: FormState, formData: FormData): Promis
       });
     });
   } catch (e) {
-    return explain(e);
+    return explain(e, raw);
   }
   const sent = await mailCustomer(order, "payment details ready", `Your order is confirmed. Total: $${order.total}. Amount due now: $${order.depositDue}. The payment details are on your order page. Your order is held for ${HOLD_HOURS} hours.`);
   expire(d.id);
@@ -71,9 +71,9 @@ export async function reviewProof(_prev: FormState, formData: FormData): Promise
   const d = parsed.data;
   const approve = d.decision === "approve";
   const amount = Number(d.amountReceived);
-  if (approve && !d.checked) return failed("Check your bank or wallet first, then tick the box. A receipt alone is not proof of payment.");
-  if (approve && (!Number.isInteger(amount) || amount < 1)) return failed("Enter the amount that arrived.");
-  if (!approve && !d.reason) return failed("Tell the customer why the receipt is rejected.");
+  if (approve && !d.checked) return failed("Check your bank or wallet first, then tick the box. A receipt alone is not proof of payment.", raw);
+  if (approve && (!Number.isInteger(amount) || amount < 1)) return failed("Enter the amount that arrived.", raw);
+  if (!approve && !d.reason) return failed("Tell the customer why the receipt is rejected.", raw);
 
   let order;
   try {
@@ -91,7 +91,7 @@ export async function reviewProof(_prev: FormState, formData: FormData): Promise
       return tx.order.update({ where: { id: d.id }, data: { status, amountPaid, holdUntil: status === "AWAITING_PAYMENT" ? new Date(Date.now() + HOLD_HOURS * 3_600_000) : null } });
     });
   } catch (e) {
-    return explain(e);
+    return explain(e, raw);
   }
   await mailCustomer(
     order,
@@ -128,7 +128,7 @@ export async function moveOrder(_prev: FormState, formData: FormData): Promise<F
       return tx.order.update({ where: { id, status: s }, data: { status: to, holdUntil: null } });
     });
   } catch (e) {
-    return explain(e);
+    return explain(e, raw);
   }
   await mailCustomer(order, MOVE_MAIL[to][0], MOVE_MAIL[to][1]);
   expire(id);

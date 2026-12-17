@@ -194,17 +194,19 @@ async function main() {
   report.push(priceGaps.length ? `price fields missing after parsing the displayed block:\n  ${priceGaps.join("\n  ")}` : "price fields: all carts parsed");
 
   // ── multi-category shop (data/shop-products.json, built by scripts/import-shop.mjs)
-  type RawShop = { slug: string; name: string; category: string; brand: string; price: number | null; was: number | null; summary: string; body: string; featured: boolean; date: string; images: { url: string; alt: string }[] };
+  type RawShop = { condition?: string; slug: string; name: string; category: string; brand: string; price: number | null; was: number | null; summary: string; body: string; featured: boolean; date: string; images: { url: string; alt: string }[] };
   const shopId = new Map<string, string>();
   for (const [sort, c] of SHOP_CATEGORIES.entries()) {
     const slug = c.slug;
     const row = await db.category.upsert({ where: { slug }, update: { name: c.name, kind: "SHOP", sort: 100 + sort }, create: { slug, name: c.name, kind: "SHOP", sort: 100 + sort } });
     shopId.set(slug, row.id);
   }
-  const shopRows = read<RawShop[]>("shop-products.json").map((p) => ({
+  // shop-extra.json: hand-written listings for categories the store exports do not cover (scooters, cars)
+  const shopRows = [...read<RawShop[]>("shop-products.json"), ...read<RawShop[]>("shop-extra.json")].map((p) => ({
     slug: p.slug,
     name: p.name,
     brand: p.brand,
+    condition: p.condition ?? "New",
     categoryId: shopId.get(p.category)!,
     factoryPrice: p.price,
     msrp: p.was,

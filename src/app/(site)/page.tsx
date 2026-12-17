@@ -101,7 +101,7 @@ export default async function Home() {
         <div className="relative flex h-full items-center">
           <div className="parallax-hero absolute inset-0">
             <div className="hero-zoom relative h-full w-full">
-              <Image src={home.hero.image} alt="" fill priority sizes="100vw" className="object-cover" />
+              <Image src={home.hero.image} alt="" fill priority sizes="100vw" className="object-cover object-[80%_center] md:object-[92%_center] lg:object-center" />
             </div>
           </div>
           <div className="hero-copy relative ml-10 w-[218px] md:ml-0 md:w-full md:max-w-[653px] md:p-10 md:pt-16 lg:ml-10 lg:pt-10 lg:pb-[62px]">

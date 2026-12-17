@@ -21,7 +21,7 @@ export function invalid(error: z.ZodError, values: Record<string, string>): Form
   return { status: "error", message: hidden.length ? hidden.join(" · ") : "Please check the highlighted fields.", fields, values };
 }
 
-export const failed = (message: string): FormState => ({ status: "error", message });
+export const failed = (message: string, values?: Record<string, string>): FormState => ({ status: "error", message, values });
 export const saved = (message = "Saved."): FormState => ({ status: "success", message });
 
 /** A save always ends here: expire the cached data (read-your-own-writes) and the public paths it feeds. */

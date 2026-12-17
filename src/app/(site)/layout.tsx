@@ -3,6 +3,7 @@ import { CartDrawer } from "@/components/cart/cart-drawer";
 import { AnnouncementBar } from "@/components/site/announcement-bar";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
+import { Smartsupp } from "@/components/site/smartsupp";
 import { getAnnouncement } from "@/lib/settings";
 
 async function Announcement() {
@@ -21,6 +22,7 @@ export default function SiteLayout({ children }: LayoutProps<"/">) {
       <main id="main" className="flex-1">{children}</main>
       <SiteFooter />
       <CartDrawer />
+      <Smartsupp />
     </>
   );
 }

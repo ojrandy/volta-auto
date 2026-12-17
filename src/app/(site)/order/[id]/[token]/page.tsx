@@ -11,7 +11,7 @@ import { validToken } from "@/server/orders";
 
 export const metadata: Metadata = { title: `Your order - ${SITE_NAME}`, robots: { index: false, follow: false } };
 
-const dateFmt = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short" });
+const dateFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "UTC", timeZoneName: "short" });
 
 async function OrderView({ params }: { params: Promise<{ id: string; token: string }> }) {
   const { id, token } = await params;

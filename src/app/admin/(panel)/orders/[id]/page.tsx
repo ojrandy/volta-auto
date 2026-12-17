@@ -11,7 +11,7 @@ import { confirmOrder, moveOrder, reviewProof, saveOrderNote } from "@/server/ac
 import { requireAdmin } from "@/server/admin";
 import { orderPath } from "@/server/orders";
 
-const fmt = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeStyle: "short", timeZone: "America/New_York" });
+const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York", timeZoneName: "short" });
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 export default async function OrderPage({ params }: { params: Promise<{ id: string }> }) {

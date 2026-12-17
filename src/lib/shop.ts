@@ -1,6 +1,10 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import itemsJson from "../../data/shop-products.json";
+import baseJson from "../../data/shop-products.json";
+import extraJson from "../../data/shop-extra.json";
+
+/** Store exports plus the hand-written scooter and car listings. */
+const itemsJson: typeof baseJson = [...baseJson, ...extraJson] as typeof baseJson;
 
 /**
  * Multi-category shop products (category kind SHOP). The database is the source of truth; the import
@@ -34,7 +38,7 @@ const fromJson = (j: (typeof itemsJson)[number]): ShopItem => ({
   body: j.body,
   featured: j.featured,
   date: j.date,
-  oneOff: false,
+  oneOff: j.category === "cars" || j.category === "scooters",
   availability: "AVAILABLE",
 });
 

@@ -20,8 +20,12 @@ export function CheckoutForm({ methods, blocked }: { methods: PaymentOption[]; b
   const [country, setCountry] = useState("");
   const [method, setMethod] = useState("");
   const [fulfilment, setFulfilment] = useState<"DELIVERY" | "PICKUP">("DELIVERY");
-  const [error, setError] = useState("");
+  const [failure, setFailure] = useState({ text: "", cart: "" });
   const [fields, setFields] = useState<Record<string, string>>({});
+
+  // An error belongs to the cart it was raised for: changing the cart clears it.
+  const cartKey = lines.map((l) => `${l.slug}:${l.quantity}`).join("|");
+  const error = failure.cart === cartKey ? failure.text : "";
 
   if (!hydrated) return <div className="h-96" />;
   if (lines.length === 0)
@@ -61,7 +65,7 @@ export function CheckoutForm({ methods, blocked }: { methods: PaymentOption[]; b
           const f = new FormData(e.currentTarget);
           const get = (k: string) => String(f.get(k) ?? "");
           start(async () => {
-            setError("");
+            setFailure({ text: "", cart: "" });
             setFields({});
             const r = await placeOrder({
               name: get("name"),
@@ -81,7 +85,7 @@ export function CheckoutForm({ methods, blocked }: { methods: PaymentOption[]; b
               clearCart();
               router.push(r.url);
             } else {
-              setError(r.error);
+              setFailure({ text: r.error, cart: cartKey });
               setFields(r.fields ?? {});
             }
           });
