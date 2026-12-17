@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FormShell, AreaField, SelectField } from "@/components/admin/form";
+import { StatusTabs } from "@/components/admin/list-bits";
 import { LeadDrawer } from "@/components/admin/lead-drawer";
 import { PageHeader } from "@/components/admin/page-header";
 import { Pager } from "@/components/admin/pager";
@@ -27,11 +28,13 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
   const lead = typeof sp.lead === "string" ? sp.lead : undefined;
   const params = { type: f.type, status: f.status, q: f.q };
 
-  const [rows, total, open] = await Promise.all([
+  const [rows, total, open, groups] = await Promise.all([
     db.submission.findMany({ where: f.where, orderBy: { createdAt: "desc" }, take: PAGE_SIZE, skip: (f.page - 1) * PAGE_SIZE }),
     db.submission.count({ where: f.where }),
     lead ? db.submission.findUnique({ where: { id: lead } }) : null,
+    db.submission.groupBy({ by: ["status"], where: { ...f.where, status: undefined }, _count: { _all: true } }),
   ]);
+  const count = (s: string) => groups.find((g) => g.status === s)?._count._all ?? 0;
   if (lead && !open) notFound();
 
   const qs = (extra: Record<string, string | undefined>) => {
@@ -48,6 +51,11 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
         <Button asChild variant="outline"><a href={`/admin/leads/export/${exportQs ? `?${exportQs}` : ""}`}>Export CSV</a></Button>
       </PageHeader>
 
+      <StatusTabs items={[
+        { label: "All", count: count("NEW") + count("CONTACTED") + count("CLOSED"), href: qs({ status: undefined, page: undefined, lead: undefined }), active: !f.status },
+        ...STATUSES.map((s) => ({ label: s.charAt(0) + s.slice(1).toLowerCase(), count: count(s), href: qs({ status: s, page: undefined, lead: undefined }), active: f.status === s })),
+      ]} />
+
       <TableCard
         toolbar={
         <form method="get" action="/admin/leads/" className="flex flex-1 flex-wrap items-center gap-2">
@@ -56,10 +64,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
               <option value="">All types</option>
               {TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
             </NativeSelect>
-            <NativeSelect name="status" defaultValue={f.status ?? ""} aria-label="Status" className="w-48">
-              <option value="">Open (hides spam)</option>
-              {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
-            </NativeSelect>
+            {f.status && <input type="hidden" name="status" value={f.status} />}
             <Button type="submit">Filter</Button>
             {(f.q || f.type || f.status) && <Button asChild variant="ghost"><Link href="/admin/leads/">Clear</Link></Button>}
           </form>

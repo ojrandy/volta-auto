@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RowActions } from "@/components/admin/list-bits";
 import { PageHeader } from "@/components/admin/page-header";
 import { Pager } from "@/components/admin/pager";
 import { Button } from "@/components/ui/button";
@@ -41,19 +42,23 @@ export default async function PagesPage({ searchParams }: { searchParams: Promis
               <TableHead>Title</TableHead>
               <TableHead>URL</TableHead>
               <TableHead>SEO title</TableHead>
-              <TableHead><span className="sr-only">Edit</span></TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {rows.map((p) => (
               <TableRow key={p.id}>
-                <TableCell className="font-medium">{p.title}</TableCell>
+                <TableCell className="font-medium">
+                  <Link href={`/admin/pages/${p.slug}/`} className="text-primary hover:underline">{p.title}</Link>
+                  <RowActions>
+                    <Link href={`/admin/pages/${p.slug}/`}>Edit</Link>
+                    <Link href={`/${p.slug}/`} target="_blank">View</Link>
+                  </RowActions>
+                </TableCell>
                 <TableCell className="text-muted-foreground">/{p.slug}/</TableCell>
                 <TableCell className="max-w-xs truncate text-muted-foreground">{p.seoTitle ?? "—"}</TableCell>
-                <TableCell className="text-right"><Button asChild variant="outline" size="sm"><Link href={`/admin/pages/${p.slug}/`}>Edit</Link></Button></TableCell>
               </TableRow>
             ))}
-            {rows.length === 0 && <EmptyRow cols={4}>No pages match.</EmptyRow>}
+            {rows.length === 0 && <EmptyRow cols={3}>No pages match.</EmptyRow>}
           </TableBody>
         </Table>
         </TableCard>

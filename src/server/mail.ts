@@ -1,4 +1,5 @@
 import "server-only";
+import { SITE_EMAIL } from "@/lib/brand";
 import { Resend } from "resend";
 
 /** One plain-text email. Returns false instead of throwing; provider errors are never surfaced. Branded templates wait for the client's samples (docs/08 question 2). */
@@ -24,7 +25,7 @@ export async function notify(subject: string, text: string, replyTo?: string): P
   } catch {
     // DB unavailable: MAIL_TO below
   }
-  const to = (configured || process.env.MAIL_TO || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const to = (configured || process.env.MAIL_TO || SITE_EMAIL).split(",").map((s) => s.trim()).filter(Boolean);
   return send(to, subject, text, replyTo);
 }
 

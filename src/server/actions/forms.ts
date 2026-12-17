@@ -1,5 +1,6 @@
 "use server";
 
+import { SITE_EMAIL, SITE_NAME } from "@/lib/brand";
 import type { z } from "zod";
 import type { FormState } from "@/lib/form-state";
 import { appointmentSchema, contactSchema, financeSchema, quoteSchema, registrationSchema } from "@/lib/validators";
@@ -9,7 +10,6 @@ import { limited } from "@/server/rate-limit";
 type SubmissionType = "CONTACT" | "QUOTE" | "FINANCE" | "APPOINTMENT" | "REGISTRATION";
 type Base = { firstName: string; lastName: string; email: string; phone: string; website: string };
 
-const PHONE = "423-722-5789";
 const LABEL: Record<SubmissionType, string> = {
   CONTACT: "Contact request",
   QUOTE: "Quote request",
@@ -29,7 +29,7 @@ async function run(type: SubmissionType, schema: z.ZodObject, formData: FormData
   // Bots fill the hidden field: pretend it worked, store nothing.
   if (raw.website) return { status: "success", message: "Thank you! We will be in touch soon." };
 
-  if (await limited(bucket)) return { status: "error", message: `Too many requests. Please try again in a few minutes or call ${PHONE}.`, values: raw };
+  if (await limited(bucket)) return { status: "error", message: `Too many requests. Please try again in a few minutes or email ${SITE_EMAIL}.`, values: raw };
 
   const parsed = schema.safeParse(raw);
   if (!parsed.success) {
@@ -47,7 +47,7 @@ async function run(type: SubmissionType, schema: z.ZodObject, formData: FormData
     const row = await db.submission.create({ data: { type, name, email: data.email, phone: data.phone, payload: data } });
     id = row.id;
   } catch {
-    return { status: "error", message: `We could not save your request right now. Please try again or call ${PHONE}.`, values: raw };
+    return { status: "error", message: `We could not save your request right now. Please try again or email ${SITE_EMAIL}.`, values: raw };
   }
 
   const lines = Object.entries(data).filter(([, v]) => v !== "").map(([k, v]) => `${k}: ${v}`);
@@ -61,7 +61,7 @@ async function run(type: SubmissionType, schema: z.ZodObject, formData: FormData
     }
   }
   // Plain confirmation; branded copy waits for the client's samples (docs/08 question 2).
-  await confirm(data.email, `We received your ${LABEL[type].toLowerCase()}`, `Hi ${data.firstName},\n\nThank you for contacting GOLFCARTS.COM. We received your request and will be in touch soon.\n\nCustomer service: ${PHONE} (Mon–Fri 10 AM–5 PM Eastern).`);
+  await confirm(data.email, `We received your ${LABEL[type].toLowerCase()}`, `Hi ${data.firstName},\n\nThank you for contacting ${SITE_NAME}. We received your request and will be in touch soon.\n\nCustomer service: ${SITE_EMAIL}`);
 
   return { status: "success", message: "Thank you! We received your request and will be in touch soon." };
 }

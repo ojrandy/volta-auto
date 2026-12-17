@@ -59,6 +59,10 @@ model Product {
   reviewCount Int?
   published   Boolean  @default(true)
   updatedAt   DateTime @updatedAt
+  /** A single physical unit (used vehicle): quantity 1, can be reserved and sold. */
+  oneOff       Boolean      @default(false)
+  availability Availability @default(AVAILABLE)
+  orderItems   OrderItem[]
 
   @@index([categoryId])
 }
@@ -146,4 +150,112 @@ enum SubmissionStatus {
   CONTACTED
   CLOSED
   SPAM
+}
+
+/// Manual payment only: the customer pays outside the site and uploads a receipt (docs/10).
+model Order {
+  id              String      @id @default(cuid())
+  number          String      @unique
+  status          OrderStatus @default(NEW)
+  name            String
+  email           String
+  phone           String
+  country         String // ISO 3166-1 alpha-2
+  address         String
+  fulfilment      Fulfilment  @default(DELIVERY)
+  preferredMethod String
+  customerNote    String?
+  /** whole dollars */
+  subtotal        Int
+  discount        Int         @default(0)
+  deliveryFee     Int         @default(0)
+  total           Int
+  depositDue      Int         @default(0)
+  amountPaid      Int         @default(0)
+  paymentMethodId String?
+  paymentMethod   PaymentMethod? @relation(fields: [paymentMethodId], references: [id], onDelete: SetNull)
+  /** shown to the customer on the order page */
+  message         String?
+  adminNote       String?
+  termsVersion    String
+  termsAcceptedAt DateTime
+  holdUntil       DateTime?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  items           OrderItem[]
+  proofs          PaymentProof[]
+
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id        String   @id @default(cuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  product   Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  slug      String
+  name      String
+  options   Json
+  unitPrice Int
+  quantity  Int
+  oneOff    Boolean  @default(false)
+
+  @@index([orderId])
+}
+
+/** Receipts live in the database so they are private by construction; served only to the admin. */
+model PaymentProof {
+  id             String      @id @default(cuid())
+  orderId        String
+  order          Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  data           Bytes
+  contentType    String
+  amountClaimed  Int
+  status         ProofStatus @default(PENDING)
+  amountReceived Int?
+  rejectReason   String?
+  createdAt      DateTime    @default(now())
+
+  @@index([orderId])
+}
+
+model PaymentMethod {
+  id        String   @id
+  name      String
+  group     String
+  enabled   Boolean  @default(false)
+  details   String   @default("")
+  /** ISO codes; empty means every country */
+  countries String[] @default([])
+  sort      Int      @default(0)
+  orders    Order[]
+}
+
+enum Availability {
+  AVAILABLE
+  RESERVED
+  SOLD
+}
+
+enum OrderStatus {
+  NEW
+  AWAITING_PAYMENT
+  PROOF_SUBMITTED
+  DEPOSIT_PAID
+  PAID
+  DISPATCHED
+  DELIVERED
+  CANCELLED
+}
+
+enum Fulfilment {
+  DELIVERY
+  PICKUP
+}
+
+enum ProofStatus {
+  PENDING
+  APPROVED
+  REJECTED
 }

@@ -11,20 +11,34 @@ import { idle, type FormState } from "@/lib/form-state";
 
 const StateCtx = createContext<FormState>(idle);
 
-/** `<form>` bound to a Server Action; shows the result and keeps what was typed when validation fails. */
-export function FormShell({ action, children, submit = "Save" }: { action: (prev: FormState, fd: FormData) => Promise<FormState>; children: ReactNode; submit?: string }) {
+/**
+ * `<form>` bound to a Server Action; shows the result and keeps what was typed when validation fails.
+ * With `side`, it uses the two-column editor: fields on the left, a "Publish" box on the right.
+ */
+export function FormShell({ action, children, side, submit = "Save" }: { action: (prev: FormState, fd: FormData) => Promise<FormState>; children: ReactNode; side?: ReactNode; submit?: string }) {
   const [state, formAction, pending] = useActionState(action, idle);
+  const button = <Button type="submit" disabled={pending} className="h-9 px-4">{pending ? "Saving…" : submit}</Button>;
+  const message = state.status !== "idle" && (
+    <p role="status" className={state.status === "error" ? "text-sm font-medium text-destructive" : "text-sm font-medium text-success"}>{state.message}</p>
+  );
   return (
     <StateCtx.Provider value={state}>
-      <form action={formAction} className="space-y-6">
-        {children}
-        <div className="sticky bottom-4 z-10 flex flex-wrap items-center gap-4 rounded-xl border bg-card/95 px-4 py-3 shadow-lg backdrop-blur">
-          <Button type="submit" disabled={pending} className="h-9 px-4">{pending ? "Saving…" : submit}</Button>
-          {state.status !== "idle" && (
-            <p role="status" className={state.status === "error" ? "text-sm font-medium text-destructive" : "text-sm font-medium text-success"}>{state.message}</p>
-          )}
-        </div>
-      </form>
+      {side === undefined ? (
+        <form action={formAction} className="space-y-4">
+          {children}
+          <div className="flex flex-wrap items-center gap-4">{button}{message}</div>
+        </form>
+      ) : (
+        <form action={formAction} className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_18rem]">
+          <div className="min-w-0 space-y-4">{children}</div>
+          <div className="xl:sticky xl:top-16">
+            <Section title="Publish">
+              {side}
+              <div className="-mx-4 -mb-4 flex flex-wrap items-center justify-end gap-3 border-t bg-muted/60 px-4 py-3">{message}{button}</div>
+            </Section>
+          </div>
+        </form>
+      )}
     </StateCtx.Provider>
   );
 }
@@ -91,11 +105,12 @@ export function SwitchField({ name, label, hint, defaultChecked }: { name: strin
   );
 }
 
+/** A WordPress "meta box": bordered panel with its own title bar. */
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="space-y-4 rounded-xl border bg-card p-5 shadow-[0_1px_2px_oklch(0.2_0.04_262/0.05)] md:p-6">
-      <legend className="float-left mb-1 w-full text-sm font-semibold tracking-tight">{title}</legend>
-      <div className="clear-both space-y-4">{children}</div>
+    <fieldset className="min-w-0 rounded border bg-card">
+      <legend className="font-display float-left w-full border-b px-4 py-2.5 text-[15px] font-semibold">{title}</legend>
+      <div className="clear-both space-y-4 p-4">{children}</div>
     </fieldset>
   );
 }

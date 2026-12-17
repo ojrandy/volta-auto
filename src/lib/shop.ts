@@ -17,7 +17,7 @@ export type ShopCardData = {
   featured: boolean;
   date: string;
 };
-export type ShopItem = ShopCardData & { images: { url: string; alt: string }[]; summary: string; body: string };
+export type ShopItem = ShopCardData & { images: { url: string; alt: string }[]; summary: string; body: string; oneOff: boolean; availability: "AVAILABLE" | "RESERVED" | "SOLD" };
 
 type Specs = { shop?: { summary?: string; featured?: boolean; date?: string } };
 
@@ -34,6 +34,8 @@ const fromJson = (j: (typeof itemsJson)[number]): ShopItem => ({
   body: j.body,
   featured: j.featured,
   date: j.date,
+  oneOff: false,
+  availability: "AVAILABLE",
 });
 
 const card = ({ slug, name, category, brand, price, was, image, featured, date }: ShopItem): ShopCardData => ({ slug, name, category, brand, price, was, image, featured, date });
@@ -57,6 +59,8 @@ function fromRow(r: any): ShopItem {
     body,
     featured: s.featured ?? false,
     date: s.date ?? "",
+    oneOff: r.oneOff ?? false,
+    availability: r.availability ?? "AVAILABLE",
   };
 }
 
@@ -92,4 +96,19 @@ export async function getShopItem(slug: string): Promise<ShopItem | null> {
   }
   const j = itemsJson.find((x) => x.slug === slug);
   return j ? fromJson(j) : null;
+}
+
+/** Every published product of the given categories, with its description. */
+export async function getShopItems(categories: string[]): Promise<ShopItem[]> {
+  "use cache";
+  cacheTag("products");
+  cacheLife("hours");
+  try {
+    const { db } = await import("@/lib/db");
+    const rows = await db.product.findMany({ where: { published: true, category: { kind: "SHOP", slug: { in: categories } } }, include: { category: true }, orderBy: { name: "asc" } });
+    if (rows.length > 0) return rows.map(fromRow);
+  } catch {
+    // import file fallback
+  }
+  return itemsJson.filter((j) => categories.includes(j.category)).map(fromJson);
 }

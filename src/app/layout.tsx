@@ -1,5 +1,6 @@
+import { SITE_NAME, SITE_URL } from "@/lib/brand";
 import type { Metadata } from "next";
-import { Archivo, Open_Sans, Roboto } from "next/font/google";
+import { Archivo, Barlow, Inter, Open_Sans, Roboto } from "next/font/google";
 import "./globals.css";
 
 const openSans = Open_Sans({
@@ -19,10 +20,14 @@ const archivo = Archivo({
   weight: ["500", "600", "700"],
 });
 
+// Admin only. Not preloaded, so public pages never download them.
+const inter = Inter({ variable: "--font-inter", subsets: ["latin"], preload: false });
+const barlow = Barlow({ variable: "--font-barlow", subsets: ["latin"], weight: ["600", "700"], preload: false });
+
 export const metadata: Metadata = {
   // Resolves every relative canonical and Open Graph URL against the real domain.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://golfcarts.com"),
-  title: "Golf Carts for Sale | GOLFCARTS.COM",
+  metadataBase: new URL(SITE_URL),
+  title: `Golf Carts for Sale | ${SITE_NAME}`,
   description: "Factory-direct Whisper golf carts with 60 months 0% APR financing and 90+ stores nationwide.",
 };
 
@@ -30,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${openSans.variable} ${roboto.variable} ${archivo.variable} h-full antialiased`}
+      className={`${openSans.variable} ${roboto.variable} ${archivo.variable} ${inter.variable} ${barlow.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

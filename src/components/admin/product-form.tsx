@@ -14,7 +14,11 @@ export function ProductForm({ product, categories }: { product?: Product; catego
     <TextField name={name} label={label} type="number" min={0} step={1} inputMode="numeric" defaultValue={v} hint={hint} />
   );
   return (
-    <FormShell action={saveProduct} submit={p ? "Save product" : "Create product"}>
+    <FormShell action={saveProduct} submit={p ? "Update" : "Publish"} side={<>
+      <SwitchField name="published" label="Published" hint="Off hides the product from the whole site and keeps its data." defaultChecked={p?.published ?? true} />
+      <SwitchField name="oneOff" label="Single unit" hint="A used or one-of-a-kind vehicle: it can be reserved and sold once." defaultChecked={p?.oneOff ?? false} />
+      <SelectField name="availability" label="Availability" defaultValue={p?.availability ?? "AVAILABLE"} options={[{ value: "AVAILABLE", label: "Available" }, { value: "RESERVED", label: "Reserved" }, { value: "SOLD", label: "Sold" }]} />
+    </>}>
       <input type="hidden" name="id" value={p?.id ?? ""} />
 
       <Section title="Basics">
@@ -27,7 +31,6 @@ export function ProductForm({ product, categories }: { product?: Product; catego
           <SelectField name="fuel" label="Fuel" defaultValue={p?.fuel ?? ""} options={[{ value: "", label: "—" }, { value: "electric", label: "Electric" }, { value: "gas", label: "Gas" }]} />
           <SelectField name="condition" label="Condition" defaultValue={p?.condition ?? "New"} options={[{ value: "New", label: "New" }, { value: "Pre-Owned", label: "Pre-Owned" }]} />
         </div>
-        <SwitchField name="published" label="Published" hint="Off hides the product from the whole site and keeps its data." defaultChecked={p?.published ?? true} />
       </Section>
 
       <Section title="Prices (whole dollars)">

@@ -1,10 +1,11 @@
+import { SITE_URL } from "@/lib/brand";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CityView } from "@/components/locations/city-view";
 import { StateView } from "@/components/locations/state-view";
 import { getCities, getStates } from "@/lib/content";
 
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://golfcarts.com";
+const SITE = SITE_URL;
 
 /**
  * One catch-all for every live /locations/... depth: /locations/<state>/, /locations/<state>/<city>/,

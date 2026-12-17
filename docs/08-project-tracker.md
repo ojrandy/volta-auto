@@ -105,6 +105,7 @@ Format: `/path/ — parity ✔ 390/768/1440 — date`.
 - 2026-12-15: Single Next.js app, Postgres + Prisma, Auth.js, Resend, Vercel.
 - 2026-12-15: V1 has no payments; cart and checkout route to a quote form.
 - 2026-12-15: Leaflet/OSM for the map to avoid API keys.
+- 2026-12-16: header and footer use the client's image logo (`public/images/brand/logo.png`, stray edge pixels removed) with a fade-in and hover lift; replaces the text wordmark. Checked at 320/390/768/1280+.
 
 ## Decisions log
 - 2026-12-15 crawler: posts/pages from WP REST (`/wp-json/wp/v2`), products/locations/home parsed from HTML (cheerio). Dev deps added: `cheerio`, `sanitize-html` (HTML allow-list), `playwright-core` (rendered price blocks + screenshots via installed Chrome).
@@ -180,3 +181,49 @@ These depart from live-site parity on `/` on purpose.
 - Scroll-triggered entrance animations (`src/components/home/scroll-reveal.tsx`); off with "reduce motion".
 - Replaced 2026-12-16: on 10 dirt bike listings, photos showing another business's name and phone number were dropped (`data/shop-photo-picks.json`, also applied to the local DB; run the same on production if it was seeded before). OPEN, client decision: the kept shots come from the same source, so confirm the right to use them, or supply own photos. Several of these listings now have only close-up or top-down views.
 - Checked at 390 / 768 / 1440: no sideways scroll, all animations fire; build and lint pass.
+
+## 2026-12-16: rebrand to Volta Crest (client decision)
+- Name "Volta Crest", email info@voltacresteshop.com, default domain voltacresteshop.com (`src/lib/brand.ts`). Old phone 423-722-5789 removed, email only. This overrides the parity rule for brand, contacts and logo.
+- `scripts/rebrand.mjs` rewrites data/*.json and the DB; run it again after any re-crawl. Text wordmark replaces the old logos. Old Facebook/TikTok links and "Managed by Digital Engage" removed.
+- Merger announcement post unpublished and 301'd to /blog/.
+- Open for client: dealer location phones/addresses, "90+ stores", Made in Tennessee badge, employee-owned and Made-in-USA copy, Wells Fargo financing text, legal pages, customer reviews naming Cart Nation.
+- Spelling changed to "Volta Creste" to match the client logo (text, data, database, coupon image).
+
+- 2026-12-16 decision (client request, differs from live): announcement title types in letter by letter and replays every 9s (off with reduced motion). Local store coupon is applied to ADD TO CART / coupon requests (dialog, lead payload `couponApplied` + `totalWithCoupon`); /cart/ and /checkout/ say so. Coupons end after 2026-12-31 Eastern (`src/lib/coupons.ts`).
+- 2026-12-16 decision (client request, differs from live): hero slide text flies in line by line on page load and on every slide change (off with reduced motion).
+
+## 2026-12-16: reading layout and location phones (requested by the project owner)
+- Body text is justified from 640px up (left-aligned on phones), and paragraphs on content pages have spacing again (`globals.css`: `.rich`, `.copy`). Departs from live-site parity on purpose.
+- Phone numbers removed from location pages: `data/locations.json`, the local DB and `scripts/rebrand.mjs`. Numbers entered later in the dashboard show again. Run `node scripts/rebrand.mjs` on production if it was seeded before.
+- About Us: FAQ questions and answers given headings and paragraphs, stuck loading spinner removed (`data/pages.json` and the local DB; repeat on production if seeded before).
+
+## 2026-12-16: header, menus and footer redesign (requested by the project owner)
+Departs from live-site parity on purpose.
+- Desktop (1024px up): logo and company links on top, category bar below with Home, Golf Carts, E-Bikes, Dirt Bikes, Banshees, ATVs & UTVs, Go-Karts, Cars, Parts, Accessories. Product categories show products, then "View all". "Shop All" left the header; it is in the mobile menu and footer.
+- Phones and tablets: menu button, centred logo, locate and cart; white drawer with one section open at a time.
+- Footer: brand row, then four link columns of six links each. Menu picks live in `src/lib/shop-picks.ts` (also used by the home bands).
+- Old inventory filter URLs returned 404: menu links to the inventory pages now, and `src/lib/redirects.ts` redirects the old ones.
+- Checked on a production build at 390 / 768 / 1024 / 1600: no sideways scroll, menus and footer render; build and lint pass.
+
+## 2026-12-16: cart, orders and manual payment (project owner decision)
+
+- Spec: `docs/10-orders-checkout-spec.md`. Replaces the 2026-12-15 "no payments" decision for manual payment only; gateway stays V2.
+- Flow: order, admin confirms stock and delivery fee, customer pays and uploads receipt, admin verifies, unit marked sold.
+- All priced products, worldwide, full or 30% deposit, 48 h hold. Status: built 2026-12-17 (cart + fly animation, checkout, order page, receipt upload, admin Orders and Payments, blocked countries). Tested end to end on a production build: add, order, confirm, pay deposit, upload receipt, approve, cancel releases the unit. Not yet tested: reject receipt, full payment to SOLD, dispatch/deliver, 390/768 layouts, emails (no RESEND_API_KEY locally).
+- Known issue (older than this feature): on a production build, after any `updateTag("products")` (even a plain product save in admin) dynamic routes such as `/product/[slug]` can return 500 until restart. Orders avoid that tag. Needs a look before launch.
+- Risk: if the DB is unreachable during `next build`, catalog pages silently fall back to the JSON files (no single-unit flags). Build with the DB up.
+- Before launch: run the migration on production, set `AUTH_SECRET`, `RESEND_API_KEY`, `MAIL_FROM`; the terms checkbox still links the old /terms-of-use/ and /returns-and-refunds/ pages.
+- Open for client: account details per payment method, restricted country list, approval of terms and refund policy.
+
+## 2026-12-16: WordPress-style admin (requested by the project owner)
+- Top admin bar, collapsible left menu with submenus, status tabs and row actions on lists, two-column editors with a Publish box, category filter on Products. Colours from the logo; Barlow + Inter (not preloaded, so the public site does not download them).
+- New dependencies: `chart.js` (dashboard charts, replaces the hand-made SVG), `three` (speedometer on login and dashboard, loaded on demand, still with reduced motion), `@types/three` (dev).
+- Checked: build and lint pass; no page-level sideways scroll at 390/768/1440 on dashboard and products. Wide tables scroll inside their box on phones.
+- Not done on purpose: media library, bulk actions, draggable widgets, `/admin/home`.
+- Open: logo reads "GULF CARS" and shows Toyota and Mercedes badges; confirm with the client.
+
+- 2026-12-16 (client request, not on live site): /compare-bikes/ compares electric (Sur-Ron, Talaria, E-Ride) and dirt bikes using each listing spec table; linked as "Compare Bikes" in the header and drawer. Client confirmed the filled-in Beast LE and Pro Stretch prices.
+
+- 2026-12-16: scanned the 132 bike listings; replaced 5 wrong summaries (4 had a quad engine spec, 1 had another model year) with the opening of each own description (data file + local DB). Open: KTM SX 150 2014 description says four-stroke, summary two-stroke.
+
+- ✔ 2026-12-17 scooters: new SHOP category `scooters` (menu after Go-Karts, `/shop/scooters/`, home band `ScooterFeature` before Parts). Unsplash photos credited in data/image-credits.json. No listings yet, so the category page shows the quote form; run `npm run seed` to create the category row in the DB. Not live-site parity (new product line).

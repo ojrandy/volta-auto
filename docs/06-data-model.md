@@ -1,6 +1,6 @@
 # 06 · Data Model (V1)
 
-Only what V1 needs. Orders and payments are added in V2.
+Only what V1 needs. Order, payment proof and payment method models are in `10-orders-checkout-spec.md`; gateway payments stay in V2.
 
 ```prisma
 model AdminUser {

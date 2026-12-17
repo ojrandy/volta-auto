@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/brand";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { BlogIndex, blogPageCount } from "@/components/blog/blog-index";
@@ -9,7 +10,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/blog/page/[n]">): Promise<Metadata> {
   const { n } = await params;
-  return { title: `Golf Carts Blog – Page ${n} | Golfcarts.com`, alternates: { canonical: `/blog/page/${n}/` } };
+  return { title: `Golf Carts Blog – Page ${n} | ${SITE_NAME}`, alternates: { canonical: `/blog/page/${n}/` } };
 }
 
 export default async function BlogPageN({ params }: PageProps<"/blog/page/[n]">) {

@@ -133,6 +133,8 @@ export const productSchema = z.object({
   tagline: blank(160),
   description: z.string().trim().max(50_000),
   published: checkbox,
+  oneOff: checkbox,
+  availability: z.enum(["AVAILABLE", "RESERVED", "SOLD"]),
   images: json(z.array(z.object({ url: mediaUrl, alt: z.string().trim().max(300) })).max(100)),
   options: json(z.array(optionGroup).max(40)),
 });

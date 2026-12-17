@@ -31,7 +31,7 @@ npm run seed         # idempotent; needs local DB (npx prisma dev -d -n voltacre
 7. **DB write first, email second.** A failed email never loses a lead.
 8. **Never commit secrets.** `.env*` is ignored. Only `NEXT_PUBLIC_*` may reach the browser.
 9. **Sanitize** any HTML from the crawl or the editor before rendering.
-10. V1 has **no payments, no tax, no accounts**. Cart/checkout route to the quote form.
+10. **No payment gateway, no card data, no tax, no customer accounts.** Orders are paid manually with an uploaded receipt; follow `docs/10-orders-checkout-spec.md`.
 
 ## Conventions
 - Files: `kebab-case.tsx`; components `PascalCase`; one component per file.

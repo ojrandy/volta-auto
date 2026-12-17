@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/brand";
 import Image from "next/image";
 import Link from "next/link";
 import { Pill } from "@/components/home/pill";
@@ -32,7 +33,7 @@ export function cityJsonLd(c: City, site: string) {
     address: { "@type": "PostalAddress", streetAddress: street, addressLocality: c.city, addressRegion: c.state, postalCode: c.zip, addressCountry: "US" },
     ...(c.lat != null && c.lng != null && { geo: { "@type": "GeoCoordinates", latitude: c.lat, longitude: c.lng } }),
     ...(spec.length > 0 && { openingHoursSpecification: spec }),
-    parentOrganization: { "@type": "Organization", name: "Whisper Carts, LLC", url: site },
+    parentOrganization: { "@type": "Organization", name: SITE_NAME, url: site },
   };
 }
 
@@ -62,9 +63,11 @@ export function CityView({ city: c, stateExists, site }: { city: City; stateExis
             </span>
           ))}
         </address>
-        <a href={c.phoneHref} className="mt-6 block text-base text-brand-blue">
-          {c.phone}
-        </a>
+        {c.phone && (
+          <a href={c.phoneHref} className="mt-6 block text-base text-brand-blue">
+            {c.phone}
+          </a>
+        )}
         <h2 className="mt-8 text-base font-semibold tracking-[3px] text-brand-blue uppercase">Hours of Operation</h2>
         <dl className="mt-6 grid max-w-[300px] grid-cols-[130px_1fr] gap-y-0 text-base leading-6">
           {DAYS.map((d) => (

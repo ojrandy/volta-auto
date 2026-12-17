@@ -67,6 +67,9 @@ export type CatalogProduct = {
   /** inventory cards: "Year: 2023 / Powertrain: Gas ..." */
   facts: string[];
   published: boolean;
+  /** single physical unit; its availability is shown and it cannot be ordered twice */
+  oneOff: boolean;
+  availability: "AVAILABLE" | "RESERVED" | "SOLD";
 };
 
 export const money = (n: number | null | undefined) => (n == null ? "" : `$${n.toLocaleString("en-US")}`);

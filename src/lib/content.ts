@@ -125,7 +125,7 @@ const cities = (): City[] =>
       lng: l.lng != null ? Number(l.lng) : null,
       image: l.image ?? null,
       about: l.about ?? "",
-      seoTitle: l.seo?.title ?? "Our Locations | Electric Golf Carts For Sale | GOLFCARTS.COM",
+      seoTitle: l.seo?.title ?? "Our Locations | Electric Golf Carts For Sale | Volta Creste",
       seoDescription: l.seo?.description ?? "",
     }));
 
@@ -158,7 +158,7 @@ export async function getCities(): Promise<City[]> {
           slug: r.slug, stateSlug, state: r.state, city: r.city, name: r.name, h1: `Golf Carts For Sale in ${r.city}, ${r.state}`,
           addressLines: [r.address], address: r.address, zip: r.zip ?? "", phone, phoneHref: phone ? `tel:+1${phone.replace(/\D/g, "").replace(/^1/, "")}` : "",
           hours: (r.hours as Hours | null) ?? {}, lat: r.lat, lng: r.lng, image: null, about: "",
-          seoTitle: `${r.name} | Golf Carts For Sale in ${r.city}, ${r.state} | GOLFCARTS.COM`, seoDescription: "",
+          seoTitle: `${r.name} | Golf Carts For Sale in ${r.city}, ${r.state} | Volta Creste`, seoDescription: "",
         };
       });
       return [...merged, ...added];
@@ -194,5 +194,5 @@ export async function getStates(): Promise<StatePage[]> {
 
 export const locationsIndexSeo = () => {
   const i = locationsJson.find((l) => l.kind === "index");
-  return { title: i?.seo?.title ?? "Our Locations | Electric Golf Carts For Sale | GOLFCARTS.COM", description: i?.seo?.description ?? "" };
+  return { title: i?.seo?.title ?? "Our Locations | Electric Golf Carts For Sale | Volta Creste", description: i?.seo?.description ?? "" };
 };

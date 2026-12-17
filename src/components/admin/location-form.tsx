@@ -9,7 +9,9 @@ const hoursText = (h: unknown) =>
 export function LocationForm({ location }: { location?: Location }) {
   const l = location;
   return (
-    <FormShell action={saveLocation} submit={l ? "Save location" : "Create location"}>
+    <FormShell action={saveLocation} submit={l ? "Update" : "Publish"} side={
+      <SwitchField name="active" label="Active" hint="Off hides the store from the site and the store finder." defaultChecked={l?.active ?? true} />
+    }>
       <input type="hidden" name="id" value={l?.id ?? ""} />
       <Section title="Store">
         <div className="grid gap-4 md:grid-cols-2">
@@ -22,7 +24,6 @@ export function LocationForm({ location }: { location?: Location }) {
           <TextField name="phone" label="Phone" defaultValue={l?.phone} />
           <TextField name="email" label="Email" type="email" defaultValue={l?.email} />
         </div>
-        <SwitchField name="active" label="Active" hint="Off hides the store from the site and the store finder." defaultChecked={l?.active ?? true} />
       </Section>
       <Section title="Hours">
         <AreaField name="hours" label="One line per day" defaultValue={hoursText(l?.hours)} rows={7} placeholder={"monday: 10:00 am - 6:00 pm\nthursday: Appointment Only"} />

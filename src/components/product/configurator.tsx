@@ -1,10 +1,14 @@
 "use client";
 
+import { SITE_NAME } from "@/lib/brand";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useTransition } from "react";
+import { addWithAnimation, unavailable, useLiveAvailability } from "@/components/cart/add-to-cart";
+import { useCouponsActive } from "@/components/site/coupon-gate";
 import { Lock, Pointer } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { unitPricing, type Availability } from "@/lib/order-shared";
 import { money, optionsTotal, visibleGroups, type OptionGroup, type PriceInfo, type Selection } from "@/lib/catalog-types";
 import { findStoreByCoords, findStoreByZip, submitConfiguration, type StoreResult } from "@/server/actions/configuration";
 
@@ -17,15 +21,19 @@ type Props = {
   rating: number | null;
   reviewCount: number | null;
   infoSheetUrl: string | null;
+  image: string | null;
+  oneOff: boolean;
+  availability: Availability;
 };
 
 const pillBase =
   "inline-flex items-center justify-center gap-2 rounded-full border border-paper bg-pill px-6 font-bold text-paper uppercase shadow-[0_4px_10px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
 const label = "font-price text-[11px] leading-[1.2] font-semibold tracking-[0.18em] uppercase text-label-muted";
 
-type Intent = "add-to-cart" | "coupon";
+type Intent = "coupon";
 
-export function Configurator({ slug, name, isCart, price, options, rating, reviewCount, infoSheetUrl }: Props) {
+export function Configurator({ slug, name, isCart, price, options, rating, reviewCount, infoSheetUrl, image, oneOff, availability: cached }: Props) {
+  const availability = useLiveAvailability(slug, cached, oneOff);
   const [sel, setSel] = useState<Selection>({});
   const [qty, setQty] = useState(1);
   const [salesperson, setSalesperson] = useState("");
@@ -34,7 +42,13 @@ export function Configurator({ slug, name, isCart, price, options, rating, revie
   const [store, setStore] = useState<Extract<StoreResult, { ok: true }>["store"] | null>(null);
   const [locating, startLocate] = useTransition();
   const [intent, setIntent] = useState<Intent | null>(null);
+  const [cartError, setCartError] = useState("");
+  const [adding, setAdding] = useState(false);
 
+  const couponsOn = useCouponsActive();
+  const hasCoupon = couponsOn && price.hasCoupon;
+  // After the offers end, the fine print keeps financing and drops the coupon sentences.
+  const legal = couponsOn ? price.legal : price.legal?.replace(/\s*Coupon redeemable.*?Valid through 12\/31\./, "");
   const groups = visibleGroups(options, sel);
   const extras = optionsTotal(options, sel);
   const add = (n: number | null) => (n == null ? null : n + extras);
@@ -61,6 +75,21 @@ export function Configurator({ slug, name, isCart, price, options, rating, revie
     );
   };
 
+  const gone = unavailable(availability);
+  const pricing = unitPricing(price, extras, couponsOn);
+
+  const addToCart = async (button: HTMLElement) => {
+    const missing = groups.find((g) => g.required && g.type !== "select" && (sel[g.key] ?? []).length === 0);
+    if (missing) return setCartError(`Choose "${missing.label}" first.`);
+    if (!pricing) return;
+    setCartError("");
+    setAdding(true);
+    const summary = groups.flatMap((g) => sel[g.key] ?? []);
+    const key = `${slug}|${JSON.stringify(Object.entries(sel).filter(([, v]) => v.length).sort(([a], [b]) => a.localeCompare(b)))}|${salesperson}`;
+    await addWithAnimation({ key, slug, name, image, unitPrice: pricing.unit - pricing.discount, quantity: oneOff ? 1 : qty, oneOff, selection: sel, salesperson: salesperson || undefined, summary }, button);
+    setAdding(false);
+  };
+
   const stars = rating != null ? "★★★★★" : "";
 
   return (
@@ -75,7 +104,7 @@ export function Configurator({ slug, name, isCart, price, options, rating, revie
             </span>
           </p>
         )}
-        {price.promoLabel && (
+        {couponsOn && price.promoLabel && (
           <p className={`mt-4 border-t border-option-border/60 pt-4 ${label} text-clearance-green`}>
             {price.promoLabel}
             {price.promoEnds ? ` · ENDS ${price.promoEnds}` : ""}
@@ -107,7 +136,7 @@ export function Configurator({ slug, name, isCart, price, options, rating, revie
           </p>
         )}
 
-        {price.hasCoupon && (
+        {hasCoupon && (
           <section aria-label="Local store coupon" className="mt-4 border border-coupon-green/50 bg-paper p-3">
             <p className="flex justify-between font-price text-[11px] font-semibold tracking-[0.14em] text-coupon-green uppercase">
               <span>Local store coupon · {money(price.couponValue)} value</span>
@@ -168,18 +197,21 @@ export function Configurator({ slug, name, isCart, price, options, rating, revie
                 <p className="text-[11px] text-label-muted underline">See what&apos;s included</p>
               </div>
             </div>
+            <p className="mt-2 text-[11px] font-semibold text-coupon-green">✓ Coupon applied automatically when you add to cart.</p>
           </section>
         )}
 
         {isCart && (
           <>
-            <button
-              type="button"
-              onClick={() => setIntent("coupon")}
-              className="mt-4 h-[46px] w-full bg-ink font-price text-xs font-semibold tracking-[0.18em] text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-            >
-              Get my local coupon{price.couponValue ? ` — ${money(price.couponValue)} value` : ""}
-            </button>
+            {couponsOn && (
+              <button
+                type="button"
+                onClick={() => setIntent("coupon")}
+                className="mt-4 h-[46px] w-full bg-ink font-price text-xs font-semibold tracking-[0.18em] text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
+              >
+                Get my local coupon{price.couponValue ? ` — ${money(price.couponValue)} value` : ""}
+              </button>
+            )}
             <Link
               href="/financing/"
               className="mt-2 flex h-[46px] w-full flex-col items-center justify-center bg-charcoal font-price text-paper uppercase focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
@@ -187,7 +219,7 @@ export function Configurator({ slug, name, isCart, price, options, rating, revie
               <span className="text-xs font-semibold tracking-[0.18em]">Finance now</span>
               <span className="text-[10px] normal-case">In-House Financing · 100% Approval Rate</span>
             </Link>
-            {price.legal && <p className="mt-3 text-[10px] leading-[14px] text-label-muted">{price.legal}</p>}
+            {legal && <p className="mt-3 text-[10px] leading-[14px] text-label-muted">{legal}</p>}
           </>
         )}
       </div>
@@ -222,19 +254,31 @@ export function Configurator({ slug, name, isCart, price, options, rating, revie
       )}
 
       <div className="mt-6 flex items-center gap-4">
-        <input
-          type="number"
-          min={1}
-          max={20}
-          value={qty}
-          onChange={(e) => setQty(Math.min(20, Math.max(1, Number(e.target.value) || 1)))}
-          aria-label={`${name} quantity`}
-          className="h-10 w-12 text-center text-sm focus-visible:outline-2 focus-visible:outline-brand-blue"
-        />
-        <button type="button" onClick={() => setIntent("add-to-cart")} className={`${pillBase} min-h-[48px] text-[13px]`}>
-          Add to cart <Pointer aria-hidden className="size-4" />
-        </button>
+        {pricing ? (
+          <>
+            {!oneOff && (
+              <input
+                type="number"
+                min={1}
+                max={20}
+                value={qty}
+                onChange={(e) => setQty(Math.min(20, Math.max(1, Number(e.target.value) || 1)))}
+                aria-label={`${name} quantity`}
+                className="h-10 w-12 text-center text-sm focus-visible:outline-2 focus-visible:outline-brand-blue"
+              />
+            )}
+            <button type="button" disabled={Boolean(gone) || adding} onClick={(e) => addToCart(e.currentTarget)} className={`${pillBase} min-h-[48px] text-[13px] transition-transform active:scale-95 disabled:opacity-60`}>
+              {gone ?? "Add to cart"} <Pointer aria-hidden className="size-4" />
+            </button>
+          </>
+        ) : (
+          <Link href="/contact-us/" className={`${pillBase} min-h-[48px] text-[13px]`}>
+            Ask for a quote <Pointer aria-hidden className="size-4" />
+          </Link>
+        )}
       </div>
+      {cartError && <p role="alert" className="mt-2 text-sm text-destructive">{cartError}</p>}
+      {pricing && !gone && <p className="mt-2 text-xs text-label-muted">Pay-in-full price {money(pricing.unit - pricing.discount)}. You pay nothing until we confirm availability and delivery.</p>}
       <p className="mt-4 text-sm text-label-muted">Contact a retailer</p>
       <Link href="/locations/" className={`${pillBase} mt-2 min-h-[48px] text-[13px]`}>
         Find a retailer <Pointer aria-hidden className="size-4" />
@@ -252,6 +296,7 @@ export function Configurator({ slug, name, isCart, price, options, rating, revie
             salesperson={salesperson}
             zip={zip}
             total={add(price.price)}
+            coupon={hasCoupon && price.couponPrice != null ? { value: price.couponValue, total: price.couponPrice + extras } : null}
             onDone={() => setIntent(null)}
           />
         )}
@@ -327,7 +372,7 @@ function OptionField({ g, selected, onChoose, salesperson, onSalesperson }: { g:
   );
 }
 
-function ConfirmDialog({ intent, slug, name, qty, sel, salesperson, zip, total, onDone }: { intent: Intent; slug: string; name: string; qty: number; sel: Selection; salesperson: string; zip: string; total: number | null; onDone: () => void }) {
+function ConfirmDialog({ intent, slug, name, qty, sel, salesperson, zip, total, coupon: applied, onDone }: { intent: Intent; slug: string; name: string; qty: number; sel: Selection; salesperson: string; zip: string; total: number | null; coupon: { value: number | null; total: number } | null; onDone: () => void }) {
   const [pending, start] = useTransition();
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
@@ -340,10 +385,15 @@ function ConfirmDialog({ intent, slug, name, qty, sel, salesperson, zip, total, 
         <DialogTitle>{done ? "Thank you!" : coupon ? "Get my local coupon" : "Add to cart"}</DialogTitle>
         <DialogDescription>
           {done
-            ? "We saved your configuration and a Golfcarts.com team member will contact you shortly."
+            ? `We saved your configuration and a ${SITE_NAME} team member will contact you shortly.`
             : `Tell us how to reach you and we will send your ${name} configuration${total != null ? ` (${money(total)})` : ""} to your local store.`}
         </DialogDescription>
       </DialogHeader>
+      {applied && (
+        <p className="border border-coupon-green/50 p-3 text-sm font-semibold text-coupon-green">
+          ✓ {money(applied.value)} coupon applied: {money(applied.total)} pay-in-full price
+        </p>
+      )}
       {done ? (
         <button type="button" onClick={onDone} className={`${pillBase} min-h-[44px]`}>
           Close

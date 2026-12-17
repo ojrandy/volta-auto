@@ -189,6 +189,10 @@
 /* Rendered HTML from the crawl / editor (posts, content pages, state pages). Tailwind preflight strips these. */
 .rich { font-size: 16px; line-height: 24px; }
 .rich > * + * { margin-top: 1em; }
+/* Also reaches text nested in wrappers (content pages use div.contents around the crawled HTML). */
+.rich * + :where(h1, h2, h3, h4, p, ul, ol, figure, table, blockquote) { margin-top: 1em; }
+/* Rows of loose links in crawled pages would otherwise read as one sentence. */
+.rich > .contents > a + a { margin-left: 1.5em; }
 .rich h1, .rich h2, .rich h3, .rich h4 { font-weight: 700; line-height: 1.2; }
 .rich h1 { font-size: 40px; }
 .rich h2 { font-size: 32px; margin-top: 1.5em; }
@@ -202,6 +206,13 @@
 .rich table { width: 100%; border-collapse: collapse; }
 .rich td, .rich th { border: 1px solid var(--color-option-border); padding: 8px; text-align: left; }
 
+/* Reading text: even, justified lines. Narrow screens stay left-aligned, where justifying leaves wide gaps between words.
+   .copy marks long text outside .rich; add .copy-center where the block is centered. */
+@media (min-width: 640px) {
+  .rich :where(p, li), .product-html :where(p, li), .copy, .copy :where(p, li) { text-align: justify; hyphens: auto; }
+  .copy-center, .copy-center :where(p, li) { text-align-last: center; }
+}
+
 /* Leaflet store marker (live site: solid black dots) */
 .store-dot { background: var(--color-ink); border: 2px solid var(--color-paper); border-radius: 9999px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4); }
 
@@ -210,11 +221,15 @@
 .hero-slide[data-active="true"] { opacity: 1; visibility: visible; transition: opacity 0.9s ease; }
 .hero-zoom { transform: scale(1.12); transition: transform 8s cubic-bezier(0.2, 0.6, 0.2, 1); }
 .hero-slide[data-active="true"] .hero-zoom { transform: scale(1); }
-.hero-copy > * { opacity: 0; transform: translateY(28px); transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.hero-slide[data-active="true"] .hero-copy > * { opacity: 1; transform: none; }
-.hero-slide[data-active="true"] .hero-copy > :nth-child(2) { transition-delay: 0.12s; }
-.hero-slide[data-active="true"] .hero-copy > :nth-child(3) { transition-delay: 0.24s; }
-.hero-slide[data-active="true"] .hero-copy > :nth-child(4) { transition-delay: 0.36s; }
+/* Slide copy: each line flies in from the left, one after another, on load and on every slide change.
+   Keyframes, not a transition: a transition never runs for the slide that is active on first paint. */
+.hero-copy > * { opacity: 0; transition: opacity 0.4s ease; }
+.hero-slide[data-active="true"] .hero-copy > * { opacity: 1; animation: hero-line 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s backwards; }
+.hero-slide[data-active="true"] .hero-copy > :nth-child(2) { animation-delay: 0.4s; }
+.hero-slide[data-active="true"] .hero-copy > :nth-child(3) { animation-delay: 0.65s; }
+.hero-slide[data-active="true"] .hero-copy > :nth-child(4) { animation-name: hero-button; animation-delay: 0.95s; }
+@keyframes hero-line { from { opacity: 0; translate: -64px 0; filter: blur(8px); } }
+@keyframes hero-button { from { opacity: 0; translate: 0 28px; scale: 0.85; } }
 .hero-progress { animation: hero-progress linear forwards; transform-origin: left; }
 @keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
@@ -244,8 +259,14 @@
   li[data-reveal="in"]:nth-child(4n + 3), .tab-panel li:nth-child(4n + 3) { animation-delay: 0.18s; }
   li[data-reveal="in"]:nth-child(4n), .tab-panel li:nth-child(4n) { animation-delay: 0.27s; }
 }
+/* Site logo: soft entrance on load, gentle lift on hover. */
+@keyframes logo-in { from { opacity: 0; scale: 0.9; translate: -12px 0; filter: blur(4px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .logo { animation: logo-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; transition: scale 0.35s ease, filter 0.35s ease; }
+  a:hover > .logo { scale: 1.04; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.25)); }
+}
 @media (prefers-reduced-motion: reduce) {
-  .hero-slide, .hero-slide *, .hero-copy > * { transition: none !important; }
+  .hero-slide, .hero-slide *, .hero-copy > * { transition: none !important; animation: none !important; }
   .hero-zoom { transform: none; }
 }
 
@@ -256,6 +277,9 @@
   --color-admin-nav-ink: var(--admin-nav-ink);
   --color-admin-nav-muted: var(--admin-nav-muted);
   --color-admin-canvas: var(--admin-canvas);
+  --color-admin-bar: var(--admin-bar);
+  --color-admin-red-bright: var(--admin-red-bright);
+  --color-admin-chrome: var(--admin-chrome);
   --color-success: var(--admin-success);
   --color-warning: var(--admin-warning);
   --color-info: var(--admin-info);
@@ -265,42 +289,61 @@
   --color-chart-4: var(--admin-chart-4);
 }
 
-/* body:has(.admin) too: dialogs and drawers are portalled to <body>, outside the .admin wrapper. */
+/* body:has(.admin) too: dialogs and drawers are portalled to <body>, outside the .admin wrapper.
+   Brand colours come from the logo: racing red, black and chrome silver. */
 .admin,
 body:has(.admin) {
-  --admin-canvas: oklch(0.972 0.006 255);
-  --admin-nav: oklch(0.21 0.045 262);
-  --admin-nav-hover: oklch(0.27 0.05 262);
-  --admin-nav-ink: oklch(0.97 0.01 255);
-  --admin-nav-muted: oklch(0.72 0.03 258);
-  --admin-success: oklch(0.6 0.14 160);
-  --admin-warning: oklch(0.72 0.15 75);
-  --admin-info: oklch(0.58 0.17 255);
-  --admin-chart-1: oklch(0.58 0.19 260);
-  --admin-chart-2: oklch(0.7 0.13 200);
-  --admin-chart-3: oklch(0.75 0.15 75);
-  --admin-chart-4: oklch(0.68 0.02 255);
+  --admin-canvas: #f1f1f3;
+  --admin-nav: #1c1d21;
+  --admin-nav-hover: #2b2d33;
+  --admin-nav-ink: #f4f4f5;
+  --admin-nav-muted: #b4b7bd;
+  --admin-bar: #101113;
+  --admin-red: #d20a11;
+  --admin-red-bright: #f20d0d;
+  --admin-chrome: #c7c9cc;
+  --admin-success: #197a43;
+  --admin-warning: #a15c00;
+  --admin-info: #2d6a9f;
+  --admin-chart-1: #d20a11;
+  --admin-chart-2: #2b2d33;
+  --admin-chart-3: #9a9ea6;
+  --admin-chart-4: #e8a13a;
 
   --background: var(--admin-canvas);
-  --foreground: oklch(0.22 0.03 262);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.22 0.03 262);
-  --primary: oklch(0.52 0.2 262);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.955 0.01 255);
-  --secondary-foreground: oklch(0.3 0.04 262);
-  --muted: oklch(0.955 0.008 255);
-  --muted-foreground: oklch(0.5 0.025 258);
-  --accent: oklch(0.95 0.015 255);
-  --accent-foreground: oklch(0.3 0.06 262);
-  --destructive: oklch(0.577 0.225 27);
-  --border: oklch(0.91 0.01 255);
-  --input: oklch(0.88 0.012 255);
-  --ring: oklch(0.62 0.17 262);
-  --radius: 0.75rem;
-  font-family: var(--font-open-sans), system-ui, sans-serif;
+  --foreground: #1d1e22;
+  --card: #ffffff;
+  --card-foreground: #1d1e22;
+  --primary: var(--admin-red);
+  --primary-foreground: #ffffff;
+  --secondary: #ececef;
+  --secondary-foreground: #2b2d33;
+  --muted: #ececef;
+  --muted-foreground: #5b5e66;
+  --accent: #ececef;
+  --accent-foreground: #1d1e22;
+  /* darker than the brand red, so delete never looks like a normal action */
+  --destructive: #8f1220;
+  --border: #d8d9dd;
+  --input: #b9bbc1;
+  --ring: #d20a11;
+  --radius: 0.375rem;
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
+.admin h1,
+.admin h2,
+.admin .font-display,
+body:has(.admin) [role="dialog"] h2 { font-family: var(--font-barlow), var(--font-inter), system-ui, sans-serif; }
 @layer base {
   .admin { background: var(--admin-canvas); color: var(--foreground); }
 }
-.admin ::selection { background: oklch(0.52 0.2 262 / 0.2); }
+.admin ::selection { background: rgb(210 10 17 / 0.2); }
+
+/* Announcement title: letter-by-letter entrance. */
+@keyframes type-letter {
+  from { opacity: 0; translate: 0 -0.4em; scale: 1.6; }
+}
+.type-letter { display: inline-block; animation: type-letter 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .type-letter { animation: none; }
+}

@@ -1,7 +1,9 @@
 "use server";
 
+import { SITE_EMAIL } from "@/lib/brand";
 import { getProduct } from "@/lib/catalog";
 import { optionsTotal, visibleGroups } from "@/lib/catalog-types";
+import { couponsActive } from "@/lib/coupons";
 import { configurationSchema, coordsSchema, zipSchema } from "@/lib/validators";
 import { notify } from "@/server/mail";
 import { limited } from "@/server/rate-limit";
@@ -37,6 +39,8 @@ export async function submitConfiguration(raw: unknown): Promise<SubmitResult> {
     return { ok: false, error: "Please check the highlighted fields.", fields };
   }
   const input = parsed.data;
+  const couponsOn = couponsActive();
+  if (input.intent === "coupon" && !couponsOn) return { ok: false, error: "This coupon has ended." };
   const product = await getProduct(input.slug);
   if (!product) return { ok: false, error: "This product is no longer available." };
 
@@ -49,6 +53,7 @@ export async function submitConfiguration(raw: unknown): Promise<SubmitResult> {
   }
   const extras = optionsTotal(product.options, selection);
   const p = product.price;
+  const couponPrice = couponsOn && p.hasCoupon ? p.couponPrice : null;
   const payload = {
     intent: input.intent,
     product: { slug: product.slug, name: product.name },
@@ -57,7 +62,8 @@ export async function submitConfiguration(raw: unknown): Promise<SubmitResult> {
     optionsTotal: extras,
     factoryPrice: p.price,
     payInFullPrice: p.cash,
-    couponPrice: p.couponPrice,
+    couponApplied: couponPrice != null ? p.couponValue : null,
+    totalWithCoupon: couponPrice != null ? couponPrice + extras : null,
     total: p.price != null ? p.price + extras : null,
     totalPayInFull: p.cash != null ? p.cash + extras : null,
     salesperson: input.salesperson || null,
@@ -73,7 +79,7 @@ export async function submitConfiguration(raw: unknown): Promise<SubmitResult> {
     });
     id = sub.id;
   } catch {
-    return { ok: false, error: "We could not save your request right now. Please call 423-722-5789." };
+    return { ok: false, error: `We could not save your request right now. Please email ${SITE_EMAIL}.` };
   }
 
   const sent = await notify(

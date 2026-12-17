@@ -114,9 +114,11 @@ export function LocationsFinder({ stores }: { stores: FinderStore[] }) {
                     </span>
                   ))}
                 </address>
-                <a href={s.phoneHref} className="mt-4 block pl-12 text-lg text-brand-blue">
-                  {s.phone}
-                </a>
+                {s.phone && (
+                  <a href={s.phoneHref} className="mt-4 block pl-12 text-lg text-brand-blue">
+                    {s.phone}
+                  </a>
+                )}
                 <Pill href={`/locations/${s.slug}/`} className="mt-5 ml-12 !min-h-[54px]">
                   VIEW STORE PAGE
                 </Pill>

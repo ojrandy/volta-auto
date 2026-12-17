@@ -1,5 +1,7 @@
+import { SITE_EMAIL } from "@/lib/brand";
 import Link from "next/link";
 import { Phone } from "lucide-react";
+import { AddToCart } from "@/components/cart/add-to-cart";
 import { SiteForm } from "@/components/forms/site-form";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ShopCard } from "@/components/shop/shop-card";
@@ -25,7 +27,7 @@ export async function ShopProduct({ item }: { item: ShopItem }) {
     image: item.images.map((i) => i.url),
     description: item.summary,
     url: `/product/${item.slug}/`,
-    ...(item.price != null && { offers: { "@type": "Offer", priceCurrency: "USD", price: item.price, availability: "https://schema.org/InStock", url: `/product/${item.slug}/` } }),
+    ...(item.price != null && { offers: { "@type": "Offer", priceCurrency: "USD", price: item.price, availability: item.availability === "AVAILABLE" ? "https://schema.org/InStock" : "https://schema.org/SoldOut", url: `/product/${item.slug}/` } }),
   };
   const link = "hover:text-brand-blue hover:underline";
 
@@ -59,14 +61,15 @@ export async function ShopProduct({ item }: { item: ShopItem }) {
             {item.price == null ? "Call for price" : money(item.price)}
             {item.was != null && <s className="ml-3 text-xl font-normal text-card-muted">{money(item.was)}</s>}
           </p>
-          {item.summary && <p className="mt-4 text-base leading-6 text-charcoal">{item.summary}</p>}
+          {item.summary && <p className="copy mt-4 text-base leading-6 text-charcoal">{item.summary}</p>}
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href="#enquire" className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full bg-pill px-8 font-bold whitespace-nowrap text-paper uppercase shadow-[0_4px_10px_rgba(0,0,0,0.25)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+            {item.price != null && <AddToCart slug={item.slug} name={item.name} image={item.image} price={item.price} oneOff={item.oneOff} availability={item.availability} className="flex-1" />}
+            <a href="#enquire" className="inline-flex min-h-[52px] flex-1 items-center justify-center rounded-full border border-ink px-8 font-bold whitespace-nowrap uppercase hover:bg-outlet-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
               Get a quote
             </a>
-            <a href="tel:423-722-5789" className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full border border-ink px-6 font-bold whitespace-nowrap hover:bg-outlet-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
+            <a href={`mailto:${SITE_EMAIL}`} className="inline-flex min-h-[52px] flex-1 items-center justify-center gap-2 rounded-full border border-ink px-6 font-bold whitespace-nowrap hover:bg-outlet-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
               <Phone aria-hidden className="size-4" />
-              423-722-5789
+              Email us
             </a>
           </div>
         </div>

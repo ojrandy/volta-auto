@@ -183,6 +183,7 @@ async function main() {
       rating: p.rating ?? null,
       reviewCount: p.reviewCount ?? null,
       published: true,
+      oneOff: kind === "inventory",
     };
     await db.product.upsert({ where: { slug: p.slug }, update: keep(data), create: { slug: p.slug, ...data } });
     if (kind === "cart") carts++;
@@ -211,6 +212,7 @@ async function main() {
     specs: { shop: { summary: p.summary, featured: p.featured, date: p.date }, categories: [p.category] },
     images: p.images,
     published: true,
+    oneOff: SHOP_CATEGORIES.find((c) => c.slug === p.category)?.group === "vehicles",
   }));
   if (reset) for (const data of shopRows) await db.product.upsert({ where: { slug: data.slug }, update: data, create: data });
   else await db.product.createMany({ data: shopRows, skipDuplicates: true });

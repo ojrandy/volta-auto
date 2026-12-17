@@ -21,7 +21,7 @@ Route base: `/admin`. Single admin user. Plain, fast, boring.
 - Every write validates with Zod and ends with `revalidatePath` for the public pages it affects.
 - Deleting is soft where possible (published=false / active=false). Hard delete asks for confirmation.
 - Lead emails: sent on submission to `MAIL_TO`; dashboard shows an "email failed" badge if it did not send.
-- No roles, no audit log, no charts in V1.
+- No roles, no audit log. Charts (Chart.js) and one decorative three.js speedometer were added on request (2026-12-16); layout follows the WordPress admin.
 
 ## Lead status flow
 NEW → CONTACTED → CLOSED. SPAM hides from the default view.

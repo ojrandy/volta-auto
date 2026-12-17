@@ -29,7 +29,7 @@ export default async function SettingsPage() {
 
           <Section title="Contact">
             <div className="grid gap-4 md:grid-cols-2">
-              <TextField name="phoneSales" label="Sales phone" defaultValue={s.phones?.sales ?? "423-722-5789"} />
+              <TextField name="phoneSales" label="Sales phone" defaultValue={s.phones?.sales} />
               <TextField name="phoneSupport" label="Customer service phone" defaultValue={s.phones?.support ?? "1-800-431-5921"} />
             </div>
             <TextField name="hours" label="Customer service hours" defaultValue={s.hours ?? "Mon–Fri 10 AM–5 PM Eastern"} />

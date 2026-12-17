@@ -1,3 +1,4 @@
+import { SITE_NAME } from "@/lib/brand";
 import Image from "next/image";
 import Link from "next/link";
 import type { Post } from "@/lib/content";
@@ -12,7 +13,7 @@ export function postJsonLd(p: Post, site: string) {
     datePublished: p.date,
     image: p.cover ? `${site}${p.cover}` : undefined,
     mainEntityOfPage: `${site}/${p.slug}/`,
-    publisher: { "@type": "Organization", name: "Whisper Carts, LLC" },
+    publisher: { "@type": "Organization", name: SITE_NAME },
   };
 }
 

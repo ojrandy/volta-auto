@@ -73,5 +73,20 @@
   "source": "https://unsplash.com/photos/person-riding-motorcycle-on-concrete-road-02tt7EvQKhw",
   "photographer": "Harley-Davidson",
   "license": "Unsplash License"
+ },
+ "scooters": {
+  "source": "https://unsplash.com/photos/black-vespa-motor-scooter-with-windshield-parked-near-the-building-Kazu2Eap8Yg",
+  "photographer": "see source page",
+  "license": "Unsplash License"
+ },
+ "scooter-white": {
+  "source": "https://unsplash.com/photos/white-motor-scooter-parked-near-building-MRWAGlY3VwQ",
+  "photographer": "see source page",
+  "license": "Unsplash License"
+ },
+ "scooters-hero": {
+  "source": "https://unsplash.com/photos/yellow-and-black-motor-scooter-parked-beside-gray-concrete-wall-f00Z4FBdWiI",
+  "photographer": "see source page",
+  "license": "Unsplash License"
  }
 }

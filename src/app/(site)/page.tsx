@@ -1,5 +1,7 @@
+import { SITE_NAME } from "@/lib/brand";
 import type { Metadata } from "next";
 import Image from "next/image";
+import { CouponOnly } from "@/components/site/coupon-gate";
 import Link from "next/link";
 import { Fragment } from "react";
 import { HeroSlider } from "@/components/home/hero-slider";
@@ -8,12 +10,14 @@ import { CategoryGrid } from "@/components/shop/category-grid";
 import { FaqAccordion } from "@/components/home/faq-accordion";
 import { Pill } from "@/components/home/pill";
 import { ProductCard } from "@/components/home/product-card";
+import { ScooterFeature } from "@/components/home/scooter-feature";
 import { ScrollReveal } from "@/components/home/scroll-reveal";
 import { SeriesTabs } from "@/components/home/series-tabs";
 import { Showcase } from "@/components/home/showcase";
 import { getHome, getTabs } from "@/lib/home";
 import { getShopCards } from "@/lib/shop";
 import { findCategory } from "@/lib/shop-categories";
+import { SHOP_PICKS } from "@/lib/shop-picks";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getHome();
@@ -45,47 +49,36 @@ const SLIDES = [
   },
 ];
 
-// Home-page product bands, after the golf cart lineup. The picks are photos without third-party
-// phone numbers or watermarks; a pick that is unpublished or removed simply drops out.
+// Home-page product bands, after the golf cart lineup (picks: src/lib/shop-picks.ts).
 const SHOWCASES = [
   {
     category: "electric-bikes",
     title: "Electric Bikes",
     cta: "Shop e-bikes",
-    picks: ["best-2024-sur-ron-light-bee-4", "best-2025-surron-lbx-8", "best-2024-surron-ultrabee", "best-2022-surron-lbx"],
   },
   {
     category: "dirt-bikes",
     title: "Dirt Bikes",
     cta: "Shop dirt bikes",
-    picks: ["best-honda-crf-250-2018-dirt-bike", "best-kawasaki-kxf-250-2021-dirt-bike", "best-yamaha-yz-125-2019-dirt-bike", "ktm-sxf-250-2019-dirt-bike"],
   },
   {
     category: "banshees",
     title: "Banshees",
     cta: "Shop Banshees",
-    picks: ["2006-yamaha-banshee-350", "best-2004-yamaha-banshee-350", "1995-yamaha-banshee-350", "2001-yamaha-banshee-350"],
   },
   {
     category: "atvs-utvs",
     title: "ATVs & UTVs",
     cta: "Shop ATVs",
-    picks: ["2017-yamaha-yfz450rse", "2023-polaris-pro-xd-2000d", "2018-kawasaki-teryx4le-800-only-300-hours", "2019-yamaha-raptor700r"],
   },
   {
     category: "mini-bikes-go-karts",
     title: "Mini Bikes & Go-Karts",
     cta: "Shop go-karts",
-    picks: ["best-trailmaster-blazer-200r-go-kart", "trailmaster-eagle-200xrs-buggy-go-kart", "deluxe-upgraded-mini-jeep-go-kart-series-2-dual-roll-bars", "gr-2-safari-series-3-125cc"],
   },
 ];
 
-const PARTS_PICKS = [
-  "ezgo-txt-doubletake-max-6-helix-rear-seat-kit-deluxe-clubhouse-cushions",
-  "ex-ray-speedometer-kit-e-z-go-rxv-universal-mount",
-  "genuine-oem-ford-king-ranch-leather-seats-center-console-bundle-f-150-2015-2020-super-duty",
-  "yamaha-2018-2022-yz450f-seat-with-after-market-ribbed-seat-cover-br9-24710-c2-00",
-];
+const PARTS_PICKS = ["golf-cart-parts", "car-parts", "powersports-parts"].flatMap((c) => SHOP_PICKS[c]);
 
 export default async function Home() {
   const [home, tabs, shop] = await Promise.all([getHome(), getTabs(), getShopCards()]);
@@ -192,25 +185,29 @@ export default async function Home() {
             text={findCategory(x.category)?.blurb ?? ""}
             href={`/shop/${x.category}/`}
             cta={x.cta}
-            items={pick(x.picks)}
+            items={pick(SHOP_PICKS[x.category])}
             tinted={i % 2 === 0}
           />
         ))}
+        <ScooterFeature />
         <Showcase id="parts-heading" title="Parts & Accessories" text="Golf cart, car and powersports parts." href="/shop/" cta="Shop parts" items={pick(PARTS_PICKS)} />
       </div>
 
       {/* 3 · Rebate + About */}
       <section className={`${wrap} mt-[60px] grid md:mt-[42px] lg:mt-[106px] gap-10 xl:grid-cols-[854px_1fr] xl:gap-0`}>
-        <div data-reveal="" className="grid overflow-hidden rounded-[20px] bg-footer-black text-paper min-h-[369px] md:min-h-[428px] md:grid-cols-[338px_1fr] lg:min-h-[446px] lg:grid-cols-[427px_1fr]">
-          <Image src="/media/home/rebate/cta-img.jpg" alt="" width={427} height={446} className="hidden h-full w-full object-cover md:block" />
-          <div className="flex flex-col items-start justify-center p-10 text-left md:items-center md:text-center lg:pb-14">
-            <p className="font-semibold uppercase">{home.rebate.eyebrow}</p>
-            <h2 className="mt-5 text-[30px] leading-[33px] font-bold md:text-[32px] md:leading-[35px] lg:text-[40px] lg:leading-11">{home.rebate.heading}</h2>
-            <Pill href="/coupon/" large variant="outline" className="mt-[54px] min-h-[74px] w-full max-w-[316px]">
-              {home.rebate.cta.text}
-            </Pill>
+        {/* The rebate offer ends with the coupons; the photo keeps the layout. */}
+        <CouponOnly fallback={<Image src="/media/home/rebate/cta-img.jpg" alt="" width={854} height={446} className="hidden h-full max-h-[446px] w-full rounded-[20px] object-cover md:block" />}>
+          <div data-reveal="" className="grid overflow-hidden rounded-[20px] bg-footer-black text-paper min-h-[369px] md:min-h-[428px] md:grid-cols-[338px_1fr] lg:min-h-[446px] lg:grid-cols-[427px_1fr]">
+            <Image src="/media/home/rebate/cta-img.jpg" alt="" width={427} height={446} className="hidden h-full w-full object-cover md:block" />
+            <div className="flex flex-col items-start justify-center p-10 text-left md:items-center md:text-center lg:pb-14">
+              <p className="font-semibold uppercase">{home.rebate.eyebrow}</p>
+              <h2 className="mt-5 text-[30px] leading-[33px] font-bold md:text-[32px] md:leading-[35px] lg:text-[40px] lg:leading-11">{home.rebate.heading}</h2>
+              <Pill href="/coupon/" large variant="outline" className="mt-[54px] min-h-[74px] w-full max-w-[316px]">
+                {home.rebate.cta.text}
+              </Pill>
+            </div>
           </div>
-        </div>
+        </CouponOnly>
         <div data-reveal="" className="flex flex-col items-start text-left md:px-14 lg:px-0 xl:pt-[15px] xl:pl-[73px]">
           <h2 className="text-[17px] leading-5 font-semibold tracking-[0.12em] text-brand-blue uppercase">{home.about.heading}</h2>
           <Image src={home.about.badge} alt="Made in Tennessee" width={110} height={116} className="h-[116px] w-[110px]" />
@@ -225,7 +222,7 @@ export default async function Home() {
       <section aria-labelledby="brand-heading" className={`${wrap} mt-[70px] lg:mt-[51px]`}>
         <div className="grid items-center gap-8 overflow-clip rounded-[20px] bg-footer-black px-5 py-10 text-paper md:p-12 lg:grid-cols-[400px_1fr]">
           <div data-reveal="" className="text-center lg:text-left">
-            <p className="text-sm font-semibold tracking-[0.12em] uppercase">Whisper Outdoor × Cart Nation</p>
+            <p className="text-sm font-semibold tracking-[0.12em] uppercase">{SITE_NAME}</p>
             <h2 id="brand-heading" className="mt-4 text-[34px] leading-[1.15] font-bold md:text-[44px]">
               Built for every ride
             </h2>
@@ -251,7 +248,7 @@ export default async function Home() {
             <h2 id="outlet-heading" className="mt-6 text-[34px] leading-[37px] font-bold md:text-[41px] md:leading-[45px] lg:text-[50px] lg:leading-[55px]">
               {home.outletFinder.heading}
             </h2>
-            <p className="mt-4 max-w-[571px]">{home.outletFinder.text[2]}</p>
+            <p className="copy mt-4 max-w-[571px]">{home.outletFinder.text[2]}</p>
             <p className="mt-5 text-lg leading-7 text-card-muted">{home.outletFinder.text[3]}</p>
             <Pill href="/locations/" className="mt-4">{home.outletFinder.text[4]}</Pill>
           </div>

@@ -36,6 +36,8 @@ type Raw = {
   body: string;
   seo: { title?: string; description?: string };
   published: boolean;
+  oneOff?: boolean;
+  availability?: CatalogProduct["availability"];
 };
 
 const toInt = (s: string | undefined | null): number | null => {
@@ -207,6 +209,8 @@ function build(r: Raw): CatalogProduct {
     seo: { title: r.seo.title || r.name, description: r.seo.description ?? "" },
     facts: [],
     published: r.published,
+    oneOff: r.oneOff ?? false,
+    availability: r.availability ?? "AVAILABLE",
   };
 }
 
@@ -260,6 +264,8 @@ function fromRow(r: any): CatalogProduct {
     body: s.body ?? "",
     seo: s.seo ?? {},
     published: r.published,
+    oneOff: r.oneOff,
+    availability: r.availability,
   });
 }
 

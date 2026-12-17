@@ -18,7 +18,7 @@ export async function overviewStats() {
   }
   const since = new Date(now - 61 * 86_400_000);
 
-  const [recent, newLeads, productsLive, productsAll, postsLive, postsAll, locationsLive, locationsAll, byStatus, latest] = await Promise.all([
+  const [recent, newLeads, productsLive, productsAll, postsLive, postsAll, locationsLive, locationsAll, byStatus, latest, categories] = await Promise.all([
     db.submission.findMany({ where: { createdAt: { gte: since }, status: { not: "SPAM" } }, select: { createdAt: true, type: true } }),
     db.submission.count({ where: { status: "NEW" } }),
     db.product.count({ where: { published: true } }),
@@ -29,6 +29,7 @@ export async function overviewStats() {
     db.location.count(),
     db.submission.groupBy({ by: ["status"], _count: { _all: true } }),
     db.submission.findMany({ orderBy: { createdAt: "desc" }, take: 6 }),
+    db.category.findMany({ select: { name: true, _count: { select: { products: true } } } }),
   ]);
 
   const perDay = new Map<string, number>(days.map((d) => [d.key, 0]));
@@ -51,5 +52,11 @@ export async function overviewStats() {
 
   const statusCount = Object.fromEntries(byStatus.map((s) => [s.status, s._count._all])) as Record<string, number>;
 
-  return { newLeads, total30, trend, last30, byType, statusCount, productsLive, productsAll, postsLive, postsAll, locationsLive, locationsAll, latest };
+  const byCategory = categories
+    .map((c) => ({ label: c.name, value: c._count.products }))
+    .filter((c) => c.value > 0)
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 8);
+
+  return { byCategory, newLeads, total30, trend, last30, byType, statusCount, productsLive, productsAll, postsLive, postsAll, locationsLive, locationsAll, latest };
 }

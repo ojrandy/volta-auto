@@ -38,6 +38,8 @@ const nextConfig: NextConfig = {
   images: { remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }] },
   cacheComponents: true,
   partialPrefetching: true,
+  // Receipt uploads are capped at 4 MB; the default Server Action body limit is 1 MB.
+  experimental: { serverActions: { bodySizeLimit: "5mb" } },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

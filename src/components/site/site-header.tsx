@@ -1,75 +1,49 @@
-import Image from "next/image";
 import Link from "next/link";
-import { NAV } from "@/lib/site-nav";
-import { CartIcon } from "./cart-icon";
+import { getNav } from "@/lib/nav-menu";
+import { UTILITY_NAV } from "@/lib/site-nav";
+import { CartLink } from "@/components/cart/cart-link";
+import { DesktopNav } from "./desktop-nav";
 import { MobileDrawer } from "./mobile-drawer";
-import { NavDropdown } from "./nav-dropdown";
 import { PinIcon } from "./pin-icon";
+import { Wordmark } from "./wordmark";
 
-// V1 has no cart (CLAUDE.md #10): the count is always 0 until V2.
-const CART_COUNT = 0;
+const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue";
 
-export function SiteHeader() {
+/** Phones and tablets: menu, centred logo, actions. From lg: logo and company links above a category bar. */
+export async function SiteHeader() {
+  const nav = await getNav();
   return (
     <header className="sticky top-0 z-40 bg-paper shadow-header">
-      <div className="relative flex h-[63px] items-center px-[15px] lg:h-[88px]">
-        <div className="mr-4 xl:hidden">
-          <MobileDrawer nav={NAV} />
+      <div className="mx-auto grid h-16 max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center px-2 lg:flex lg:h-[76px] lg:px-4 xl:px-0">
+        <div className="lg:hidden">
+          <MobileDrawer nav={nav} />
         </div>
 
-        <Link href="/" className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue">
-          <Image
-            src="/media/home/header/cropped-WO-CN-logo.png"
-            alt="Whisper Outdoor × Cart Nation"
-            width={300}
-            height={40}
-            priority
-            className="h-auto w-[175px] sm:w-[300px]"
-          />
+        <Link href="/" className={`shrink-0 ${focus}`}>
+          <Wordmark className="h-[54px] lg:h-[68px]" />
         </Link>
 
-        <nav aria-label="Main" className="hidden flex-1 xl:block">
-          <ul className="flex items-center justify-center gap-3">
-            {NAV.map((item) =>
-              item.groups ? (
-                <NavDropdown key={item.href} item={item} />
-              ) : (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="flex h-[88px] items-center text-sm text-nav-ink hover:text-tab-muted focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-brand-blue"
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ),
-            )}
+        <nav aria-label="Company" className="ml-auto hidden lg:block">
+          <ul className="flex items-center gap-6">
+            {UTILITY_NAV.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className={`text-sm text-nav-ink hover:text-brand-blue ${focus}`}>{l.label}</Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-[10px] lg:gap-5 xl:ml-0">
-          <Link
-            href="/locations/"
-            className="flex items-center gap-[10px] text-sm text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-          >
-            Locate
-            <PinIcon className="h-5 w-[15px] text-brand-blue lg:h-[27px] lg:w-5" />
+        <div className="flex items-center justify-self-end lg:ml-6 lg:border-l lg:border-faq-rule lg:pl-4">
+          <Link href="/locations/" aria-label="Locate a store" className={`flex h-11 min-w-10 items-center justify-center gap-2 text-sm text-ink ${focus}`}>
+            <span className="hidden lg:inline">Locate</span>
+            <PinIcon className="h-[22px] w-4 text-brand-blue" />
           </Link>
-          <Link
-            href="/cart/"
-            aria-label={`Cart, ${CART_COUNT} items`}
-            className="relative text-brand-blue focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-blue"
-          >
-            <CartIcon className="h-5 w-[22px] lg:h-[27px] lg:w-[30px]" />
-            <span
-              aria-hidden="true"
-              className="absolute -top-[14px] -right-[6px] flex size-[18px] items-center justify-center bg-paper text-sm leading-[18px] lg:-top-[19px] lg:-right-[11px]"
-            >
-              {CART_COUNT}
-            </span>
-          </Link>
+          <CartLink />
         </div>
       </div>
+      <nav aria-label="Main" className="hidden border-t border-faq-rule lg:block">
+        <DesktopNav nav={nav} />
+      </nav>
     </header>
   );
 }

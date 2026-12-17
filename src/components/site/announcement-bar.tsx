@@ -1,11 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { Pointer, X } from "lucide-react";
+import { useCouponsActive } from "@/components/site/coupon-gate";
 import type { Announcement } from "@/lib/settings";
 
 const STORAGE_KEY = "announcement-dismissed";
+const LETTER_MS = 70;
+const REPLAY_MS = 9000;
+
+/** Letters appear one by one (CSS only, so the space is reserved and nothing shifts). */
+function TypedTitle({ text }: { text: string }) {
+  const [run, setRun] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setRun((r) => r + 1), REPLAY_MS);
+    return () => clearInterval(id);
+  }, []);
+
+  const words = text.split(" ");
+  return (
+    <strong className="text-[22px] leading-[22px] font-bold uppercase lg:text-[32px] lg:leading-8">
+      <span className="sr-only">{text}</span>
+      <span key={run} aria-hidden="true">
+        {words.map((word, w) => {
+          const start = words.slice(0, w).join(" ").length + (w ? 1 : 0);
+          return (
+            <span key={w}>
+              {w > 0 && " "}
+              <span className="inline-block whitespace-nowrap">
+                {[...word].map((ch, i) => (
+                  <span key={i} className="type-letter" style={{ animationDelay: `${(start + i) * LETTER_MS}ms` }}>
+                    {ch}
+                  </span>
+                ))}
+              </span>
+            </span>
+          );
+        })}
+      </span>
+    </strong>
+  );
+}
 
 function subscribe(onChange: () => void) {
   window.addEventListener("announcement-dismissed", onChange);
@@ -20,7 +56,9 @@ export function AnnouncementBar({ title, offer, buttonLabel, href }: Announcemen
     () => sessionStorage.getItem(STORAGE_KEY) === "1",
     () => false,
   );
-  if (dismissed) return null;
+  const couponsOn = useCouponsActive();
+  // The coupon promo ends with the coupons; any other announcement set in the dashboard still shows.
+  if (dismissed || (!couponsOn && href.startsWith("/coupon"))) return null;
 
   function dismiss() {
     sessionStorage.setItem(STORAGE_KEY, "1");
@@ -34,9 +72,7 @@ export function AnnouncementBar({ title, offer, buttonLabel, href }: Announcemen
       className="relative bg-promo-bar text-paper"
     >
       <div className="mx-auto flex min-h-[200px] flex-col items-center justify-center gap-3 px-[45px] py-8 text-center lg:min-h-[57px] lg:flex-row lg:gap-[18px] lg:py-0">
-        <strong className="text-[22px] leading-[22px] font-bold uppercase lg:text-[32px] lg:leading-8">
-          {title}
-        </strong>
+        <TypedTitle text={title} />
         <span className="text-[32px] leading-5 font-bold lg:text-[18px] lg:leading-[27px] lg:mt-[5px]">
           {offer}
         </span>

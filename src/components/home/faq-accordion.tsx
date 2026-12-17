@@ -17,7 +17,7 @@ export function FaqAccordion({ items }: Props) {
               <Minus aria-hidden className="hidden size-4 shrink-0 group-data-[state=open]:block" />
             </Accordion.Trigger>
           </Accordion.Header>
-          <Accordion.Content className="border-b border-faq-rule p-5 text-body [&_a]:text-brand-blue [&_a]:underline">
+          <Accordion.Content className="copy border-b border-faq-rule p-5 text-body [&_a]:text-brand-blue [&_a]:underline">
             {it.answer}
           </Accordion.Content>
         </Accordion.Item>

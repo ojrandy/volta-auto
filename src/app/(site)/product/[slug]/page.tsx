@@ -54,7 +54,7 @@ function jsonLd(p: CatalogProduct) {
     image: p.images.map((i) => i.url),
     description: stripHtml(p.shortHtml || p.tabs[0]?.html || p.seo.description).slice(0, 500),
     url: `/product/${p.slug}/`,
-    ...(price != null && { offers: { "@type": "Offer", priceCurrency: "USD", price: p.price.cash ?? price, availability: "https://schema.org/InStock", url: `/product/${p.slug}/` } }),
+    ...(price != null && { offers: { "@type": "Offer", priceCurrency: "USD", price: p.price.cash ?? price, availability: p.availability === "AVAILABLE" ? "https://schema.org/InStock" : "https://schema.org/SoldOut", url: `/product/${p.slug}/` } }),
     ...(p.rating != null && p.reviewCount != null && { aggregateRating: { "@type": "AggregateRating", ratingValue: p.rating, reviewCount: p.reviewCount } }),
   };
 }
@@ -82,7 +82,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_550px] lg:gap-8">
         <div className="min-w-0">
           <ProductGallery images={p.images} name={p.name} />
-          {p.shortHtml && <div className="mt-6 text-base leading-6 [&_a]:underline [&_p]:mb-4" dangerouslySetInnerHTML={{ __html: p.shortHtml }} />}
+          {p.shortHtml && <div className="copy mt-6 text-base leading-6 [&_a]:underline [&_p]:mb-4" dangerouslySetInnerHTML={{ __html: p.shortHtml }} />}
         </div>
         <Configurator
           slug={p.slug}
@@ -93,6 +93,9 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
           rating={p.rating}
           reviewCount={p.reviewCount}
           infoSheetUrl={p.infoSheetUrl}
+          image={p.images[0]?.url ?? null}
+          oneOff={p.oneOff}
+          availability={p.availability}
         />
       </div>
 

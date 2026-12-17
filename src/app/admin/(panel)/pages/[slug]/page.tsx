@@ -17,7 +17,7 @@ export default async function EditPagePage({ params }: { params: Promise<{ slug:
       <PageHeader title={page.title}>
         <Button asChild variant="outline"><Link href={`/${page.slug}/`} target="_blank">View on site</Link></Button>
       </PageHeader>
-      <FormShell action={savePage} submit="Save page">
+      <FormShell action={savePage} submit="Update" side={<p className="text-sm text-muted-foreground">Saving updates the live page straight away.</p>}>
         <input type="hidden" name="id" value={page.id} />
         <Section title="Content">
           <TextField name="title" label="Title" defaultValue={page.title} required />
