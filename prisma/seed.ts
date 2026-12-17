@@ -5,6 +5,7 @@
  * Run: `npm run seed` (Node strips the types, no extra tooling).
  */
 import { readFileSync } from "node:fs";
+import { PrismaNeon } from "@prisma/adapter-neon";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { SHOP_CATEGORIES } from "../src/lib/shop-categories.ts";
 import { PrismaClient } from "../src/generated/prisma/client.ts";
@@ -17,7 +18,9 @@ try {
 }
 if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not set");
 const reset = process.env.SEED_RESET === "1";
-const db = new PrismaClient({ adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL }) });
+const url = process.env.DATABASE_URL;
+// Neon over WebSocket (443) when the network blocks port 5432.
+const db = new PrismaClient({ adapter: url.includes(".neon.tech") ? new PrismaNeon({ connectionString: url }) : new PrismaPg({ connectionString: url }) });
 
 type Json = Prisma.InputJsonValue;
 type RawProduct = {
