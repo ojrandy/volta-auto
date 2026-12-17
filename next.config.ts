@@ -35,13 +35,24 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   trailingSlash: true,
-  images: { remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }] },
+  poweredByHeader: false,
+  compress: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+    remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com" }],
+  },
   cacheComponents: true,
   partialPrefetching: true,
   // Receipt uploads are capped at 4 MB; the default Server Action body limit is 1 MB.
-  experimental: { serverActions: { bodySizeLimit: "5mb" } },
+  experimental: { serverActions: { bodySizeLimit: "5mb" }, optimizePackageImports: ["lucide-react", "radix-ui"] },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    const longCache = [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/media/:path*", headers: longCache },
+      { source: "/images/:path*", headers: longCache },
+    ];
   },
   async redirects() {
     return REDIRECTS.map((r) => ({ source: r.from, destination: r.to, permanent: true }));
