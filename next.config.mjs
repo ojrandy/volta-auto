@@ -8,15 +8,18 @@ const isDev = process.env.NODE_ENV !== "production";
  * which cacheComponents prerendering rules out). 'unsafe-eval' is dev only (React refresh).
  * YouTube is the only third-party embed; OSM tiles feed the Leaflet map; Vercel Blob serves uploaded images.
  */
+// Smartsupp live chat (script, websocket, widget iframe, assets).
+const SS = "https://*.smartsuppchat.com https://*.smartsupp.com https://*.smartsuppcdn.com https://*.smartsupp-widget.com";
+const SS_WS = "wss://*.smartsuppchat.com wss://*.smartsupp.com";
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://*.public.blob.vercel-storage.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com",
-  "font-src 'self' data:",
-  "connect-src 'self'" + (isDev ? " ws:" : ""),
-  "frame-src https://www.youtube-nocookie.com https://www.youtube.com",
-  "media-src 'self' https://*.public.blob.vercel-storage.com",
+  `script-src 'self' 'unsafe-inline' ${SS}${isDev ? " 'unsafe-eval'" : ""}`,
+  `style-src 'self' 'unsafe-inline' ${SS}`,
+  `img-src 'self' data: blob: ${SS} https://*.public.blob.vercel-storage.com https://tile.openstreetmap.org https://*.tile.openstreetmap.org https://i.ytimg.com`,
+  `font-src 'self' data: ${SS}`,
+  `connect-src 'self' ${SS} ${SS_WS}` + (isDev ? " ws:" : ""),
+  `frame-src https://www.youtube-nocookie.com https://www.youtube.com ${SS}`,
+  `media-src 'self' https://*.public.blob.vercel-storage.com ${SS}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
